@@ -1449,7 +1449,7 @@
     }
     function setLat(el, ms, ok){
       if (!el) return;
-      el.textContent = ms + " ms";
+      el.textContent = ok ? ms + " ms" : "— ms";
       el.classList.toggle("ok", ok);
     }
     function fail(which){
