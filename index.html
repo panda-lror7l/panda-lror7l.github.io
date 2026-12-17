@@ -800,6 +800,7 @@
   .panel::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
     background:radial-gradient(520px 220px at 0% 0%,rgba(var(--p1rgb),.14),transparent 64%)}
   .panel > *{position:relative}
+  .panel-note{margin:11px 4px 0;font-size:11px;line-height:1.5;color:#7f8aab}
 
   /* ---------- 라이브 위젯 ---------- */
   .live-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
@@ -1212,6 +1213,7 @@
       <article class="panel reveal" id="liveNotices" aria-live="polite" aria-busy="true">
         <div class="panel-h"><span class="ping" aria-hidden="true" style="background:#ffb7d0;box-shadow:0 0 10px #ffb7d0"></span><b>최신 카페 글</b><span class="cnt" id="liveNoticeCount">확인 중</span></div>
         <div id="noticeBody"><div class="skel" aria-hidden="true"><u></u><u></u><u></u></div></div>
+        <p class="panel-note">멤버 게시판에 새 글이 올라오면 1분 안에 반영됩니다.</p>
       </article>
     </div>
 
@@ -2312,6 +2314,8 @@
       shown.classList.add("v-in");
     }
     currentView = name;
+    var TITLES = {home: "", tools: "웹 도구", bots: "디스코드 봇", timeline: "개발 일지", lab: "놀이터"};
+    document.title = (TITLES[name] ? TITLES[name] + " · " : "") + "대나무뿡땅이";
     if (scroll !== false) window.scrollTo({top:0, behavior: reduce ? "auto" : "smooth"});
     if (name === "home") Live.resume(); else Live.pause();
   }
