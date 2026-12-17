@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>대나무뿡댕이 · panda-lror7l</title>
+<title>대나무뿡땅이 · panda-lror7l</title>
 <meta name="description" content="덕질하다가 필요한 게 없으면 직접 만드는 사람. 스텔라이브 팬 도구(스텔 노트·일정 캘린더·테마 뮤직)와 디스코드 봇을 만들고 있습니다.">
 <meta name="author" content="panda-lror7l">
 <meta name="theme-color" content="#05060f">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="website">
-<meta property="og:title" content="대나무뿡댕이 · panda-lror7l">
+<meta property="og:title" content="대나무뿡땅이 · panda-lror7l">
 <meta property="og:description" content="덕질하다가 필요한 게 없으면 직접 만드는 사람. 스텔라이브 팬 도구와 디스코드 봇.">
 <meta property="og:url" content="https://panda-lror7l.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23a9e5ff'/%3E%3Cstop offset='0.5' stop-color='%23ad97f3'/%3E%3Cstop offset='1' stop-color='%23f4a5c2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3C/svg%3E">
@@ -32,7 +32,7 @@
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
   html,body{margin:0;padding:0}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth;overflow-x:clip}
   body{
     background:var(--bg);
     color:var(--fg);
@@ -49,33 +49,46 @@
 
   /* ---------- 배경: 밤하늘 + 오로라 ---------- */
   .sky{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:
-    radial-gradient(1200px 700px at 78% -18%, rgba(173,151,243,.20), transparent 62%),
-    radial-gradient(900px 600px at 6% 8%, rgba(169,229,255,.13), transparent 60%),
-    radial-gradient(900px 700px at 50% 108%, rgba(244,165,194,.10), transparent 62%),
-    linear-gradient(180deg,#060713 0%,#05060f 45%,#04050c 100%);
+    radial-gradient(1200px 700px at 78% -18%, rgba(173,151,243,.24), transparent 62%),
+    radial-gradient(900px 600px at 6% 8%, rgba(169,229,255,.16), transparent 60%),
+    radial-gradient(900px 700px at 50% 108%, rgba(244,165,194,.13), transparent 62%),
+    linear-gradient(180deg,#070815 0%,#05060f 45%,#04050c 100%);
   }
-  #stars{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:.95}
+  #stars{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:.98}
   .aurora{
-    position:absolute;border-radius:50%;filter:blur(64px);
-    will-change:transform;
+    position:absolute;border-radius:50%;
+    will-change:transform;transform:translateZ(0);
   }
-  .aurora.a1{width:56vmax;height:56vmax;left:-16vmax;top:-22vmax;
-    background:radial-gradient(circle,rgba(173,151,243,.40),rgba(173,151,243,0) 70%);
-    animation:drift1 30s ease-in-out infinite alternate}
-  .aurora.a2{width:48vmax;height:48vmax;right:-14vmax;top:6vmax;
-    background:radial-gradient(circle,rgba(169,229,255,.30),rgba(169,229,255,0) 70%);
-    animation:drift2 38s ease-in-out infinite alternate}
-  .aurora.a3{width:52vmax;height:52vmax;left:22vw;bottom:-26vmax;
-    background:radial-gradient(circle,rgba(244,165,194,.26),rgba(244,165,194,0) 70%);
-    animation:drift3 44s ease-in-out infinite alternate}
-  @keyframes drift1{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(5vmax,4vmax,0) scale(1.12)}}
-  @keyframes drift2{from{transform:translate3d(0,0,0) scale(1.05)}to{transform:translate3d(-6vmax,6vmax,0) scale(.94)}}
-  @keyframes drift3{from{transform:translate3d(0,0,0) scale(.96)}to{transform:translate3d(-4vmax,-5vmax,0) scale(1.1)}}
+  .aurora.a1{width:58vmax;height:58vmax;left:-18vmax;top:-24vmax;
+    background:radial-gradient(circle,rgba(173,151,243,.46),rgba(173,151,243,0) 70%);
+    animation:drift1 26s ease-in-out infinite alternate}
+  .aurora.a2{width:50vmax;height:50vmax;right:-16vmax;top:2vmax;
+    background:radial-gradient(circle,rgba(169,229,255,.36),rgba(169,229,255,0) 70%);
+    animation:drift2 34s ease-in-out infinite alternate}
+  .aurora.a3{width:54vmax;height:54vmax;left:18vw;bottom:-28vmax;
+    background:radial-gradient(circle,rgba(244,165,194,.30),rgba(244,165,194,0) 70%);
+    animation:drift3 40s ease-in-out infinite alternate}
+  .aurora.a4{width:34vmax;height:34vmax;left:44vw;top:-12vmax;opacity:.55;
+    background:radial-gradient(circle at 44% 40%,rgba(140,240,210,.20),rgba(140,240,210,.07) 34%,rgba(140,240,210,0) 68%);
+    animation:drift4 46s ease-in-out infinite alternate}
+  @keyframes drift1{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(6vmax,5vmax,0) scale(1.15)}}
+  @keyframes drift2{from{transform:translate3d(0,0,0) scale(1.06)}to{transform:translate3d(-7vmax,7vmax,0) scale(.92)}}
+  @keyframes drift3{from{transform:translate3d(0,0,0) scale(.94)}to{transform:translate3d(-5vmax,-6vmax,0) scale(1.12)}}
+  @keyframes drift4{from{transform:translate3d(0,0,0) scale(.9)}to{transform:translate3d(-8vmax,4vmax,0) scale(1.2)}}
   .grain{
     position:absolute;inset:-50%;opacity:.05;mix-blend-mode:overlay;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
   }
   .veil{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 0%,transparent 40%,rgba(3,4,10,.55) 100%)}
+
+  /* ---------- 상단 진행 바 ---------- */
+  .bar{
+    position:fixed;left:0;right:0;top:0;height:3px;z-index:60;
+    transform:scaleX(0);transform-origin:0 50%;
+    background:linear-gradient(90deg,#8ee6ff,#ad97f3 34%,#f4a5c2 62%,#8ff0c9 100%);
+    box-shadow:0 0 16px rgba(173,151,243,.85),0 0 4px rgba(169,229,255,.9);
+    pointer-events:none;
+  }
 
   /* ---------- 공통 ---------- */
   .wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 22px}
@@ -87,10 +100,10 @@
   :focus-visible{outline:2px solid rgba(169,229,255,.85);outline-offset:3px;border-radius:8px}
 
   /* ---------- 히어로 ---------- */
-  .hero{position:relative;min-height:92svh;display:flex;align-items:center;padding-top:88px;padding-bottom:40px}
-  .hero-grid{display:grid;grid-template-columns:1fr;gap:44px;align-items:center;width:100%}
+  .hero{position:relative;min-height:94svh;display:flex;align-items:center;padding-top:88px;padding-bottom:40px}
+  .hero-grid{display:grid;grid-template-columns:1fr;gap:44px;align-items:center;width:100%;position:relative}
   @media(min-width:980px){.hero-grid{grid-template-columns:minmax(0,1.08fr) minmax(300px,.7fr);gap:56px}}
-  .hero-inner{max-width:760px}
+  .hero-inner{max-width:760px;position:relative;z-index:1}
   .eyebrow{
     display:inline-flex;align-items:center;gap:9px;
     padding:7px 15px 7px 12px;border-radius:999px;
@@ -115,14 +128,14 @@
   }
   h1.title .shimmer{
     display:inline-block;
-    background-image:linear-gradient(100deg,#a9e5ff 0%,#ad97f3 26%,#f4a5c2 46%,#fdf3ff 54%,#ad97f3 66%,#a9e5ff 100%);
-    background-size:260% 100%;
+    background-image:linear-gradient(100deg,#a9e5ff 0%,#ad97f3 24%,#f4a5c2 42%,#fdf3ff 50%,#f4a5c2 58%,#ad97f3 76%,#a9e5ff 100%);
+    background-size:280% 100%;
     -webkit-background-clip:text;background-clip:text;color:transparent;
     -webkit-text-fill-color:transparent;
-    animation:shine 11s linear infinite;
-    filter:drop-shadow(0 4px 38px rgba(173,151,243,.35));
+    animation:shine 10s linear infinite;
+    filter:drop-shadow(0 4px 42px rgba(173,151,243,.45));
   }
-  @keyframes shine{from{background-position:0% 50%}to{background-position:260% 50%}}
+  @keyframes shine{from{background-position:0% 50%}to{background-position:280% 50%}}
 
   .hero-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:20px;
     animation:rise 1s .2s both cubic-bezier(.2,.75,.25,1)}
@@ -131,9 +144,10 @@
     padding:6px 14px 6px 11px;border-radius:999px;
     background:var(--glass);border:1px solid var(--stroke);
     font-size:13px;color:#c3cdea;letter-spacing:.01em;
-    text-decoration:none;transition:border-color .25s,background .25s,transform .25s;
+    text-decoration:none;transition:border-color .25s,background .25s,transform .25s,box-shadow .25s;
   }
-  .handle:hover{border-color:rgba(173,151,243,.5);background:var(--glass-hi);transform:translateY(-1px)}
+  .handle:hover{border-color:rgba(173,151,243,.5);background:var(--glass-hi);transform:translateY(-1px);
+    box-shadow:0 8px 26px -18px rgba(173,151,243,.9)}
   .handle svg{width:15px;height:15px;flex:none;opacity:.85}
 
   .intro{margin:26px 0 0;max-width:640px;font-size:clamp(15.5px,2.2vw,18px);color:#c6cfe9;
@@ -144,7 +158,7 @@
   .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px;
     animation:rise 1s .36s both cubic-bezier(.2,.75,.25,1)}
   .btn{
-    display:inline-flex;align-items:center;gap:9px;
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
     padding:13px 22px;border-radius:14px;font-size:14.5px;font-weight:600;
     text-decoration:none;border:1px solid transparent;cursor:pointer;
     transition:transform .25s cubic-bezier(.2,.75,.25,1),box-shadow .3s,border-color .3s,background .3s;
@@ -163,6 +177,8 @@
   .btn.ghost:hover{transform:translateY(-2px);border-color:rgba(169,229,255,.45);background:rgba(255,255,255,.075);
     box-shadow:0 12px 30px -18px rgba(169,229,255,.8)}
   .btn:active{transform:translateY(0) scale(.985)}
+  .btn.sm{padding:10px 16px;font-size:13.5px;border-radius:12px}
+  .btn.sm svg{width:15px;height:15px}
 
   .stats{display:flex;flex-wrap:wrap;gap:10px 30px;margin:44px 0 0;
     animation:rise 1s .46s both cubic-bezier(.2,.75,.25,1)}
@@ -170,7 +186,7 @@
   .stat b{font-size:17px;font-weight:700;letter-spacing:-.01em;color:#eef2ff}
   .stat span{font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:#7d89ac}
 
-  .cue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);
+  .cue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:1;
     display:flex;flex-direction:column;align-items:center;gap:6px;
     font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:#6d789b}
   .cue i{display:block;width:1px;height:34px;background:linear-gradient(180deg,rgba(169,229,255,.75),transparent);
@@ -178,9 +194,93 @@
   @keyframes fall{0%{opacity:0;transform:translateY(-8px)}45%{opacity:1}100%{opacity:0;transform:translateY(10px)}}
   @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 
-  /* ---------- 히어로 오른쪽: 지금 돌아가는 것 ---------- */
-  .hero-side{display:none}
-  @media(min-width:980px){.hero-side{display:block;animation:rise 1.1s .5s both cubic-bezier(.2,.75,.25,1)}}
+  /* ---------- 히어로 3D 네온 오브 ---------- */
+  .orb-scene{
+    position:absolute;right:-118px;top:-64px;width:290px;aspect-ratio:1;
+    pointer-events:none;z-index:0;perspective:900px;opacity:.55;
+  }
+  .orb-halo{
+    position:absolute;inset:8%;border-radius:50%;
+    background:radial-gradient(circle at 36% 30%,rgba(169,229,255,.55),rgba(173,151,243,.34) 36%,rgba(244,165,194,.16) 58%,rgba(173,151,243,0) 78%);
+    animation:orbFloat 13s ease-in-out infinite;
+    will-change:transform;
+  }
+  .orb{
+    position:absolute;inset:24%;border-radius:50%;
+    background:
+      radial-gradient(circle at 50% 50%,
+        #ffffff 0%, #e2f7ff 10%, #a9e5ff 26%, #b39bf8 44%, #7c58d6 62%,
+        rgba(90,58,160,.55) 78%, rgba(60,36,120,.16) 90%, rgba(40,24,90,0) 100%);
+    box-shadow:
+      0 0 40px rgba(169,229,255,.75),
+      0 0 110px rgba(173,151,243,.6),
+      0 0 200px rgba(244,165,194,.3);
+    animation:orbFloat 13s ease-in-out infinite;
+    will-change:transform;
+  }
+  .orb::after{
+    content:"";position:absolute;inset:0;border-radius:50%;
+    background:radial-gradient(circle at 42% 36%, rgba(255,255,255,.95), rgba(255,255,255,0) 34%);
+  }
+  .orb::before{
+    content:"";position:absolute;inset:-1px;border-radius:50%;
+    background:conic-gradient(from 200deg, rgba(169,229,255,.55), rgba(244,165,194,.5), rgba(173,151,243,.55), rgba(169,229,255,.55));
+    -webkit-mask:radial-gradient(farthest-side, transparent calc(100% - 1px), #000 calc(100% - 1px));
+    mask:radial-gradient(farthest-side, transparent calc(100% - 1px), #000 calc(100% - 1px));
+    opacity:.75;
+  }
+  @keyframes orbFloat{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(0,-10px,0) scale(1.02)}}
+  .ring{position:absolute;border-radius:50%;will-change:transform;
+    animation:orbit 14s linear infinite}
+  .ring.r1{inset:-2%;--tx:74deg}
+  .ring.r2{inset:10%;--tx:78deg;animation-duration:9s;animation-direction:reverse}
+  .ring.r3{inset:22%;--tx:62deg;animation-duration:21s}
+  @keyframes orbit{
+    from{transform:rotateX(var(--tx,74deg)) rotateZ(0deg)}
+    to{transform:rotateX(var(--tx,74deg)) rotateZ(360deg)}
+  }
+  .ring i{
+    position:absolute;inset:0;border-radius:50%;display:block;will-change:transform;
+    background:conic-gradient(from 0deg,
+      rgba(169,229,255,0) 0deg, rgba(169,229,255,0) 222deg,
+      rgba(169,229,255,.55) 264deg, rgba(244,165,194,.95) 300deg,
+      rgba(255,255,255,1) 314deg, rgba(173,151,243,.85) 328deg,
+      rgba(173,151,243,0) 350deg);
+    -webkit-mask:radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 2px));
+    mask:radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 2px));
+    filter:drop-shadow(0 0 6px rgba(169,229,255,.55));
+  }
+  .ring.r1 i{will-change:auto}
+  .ring.r2 i{will-change:auto}
+  .ring.r3 i{will-change:auto}
+  .ring::after{
+    content:"";position:absolute;inset:0;border-radius:50%;
+    border:1px solid rgba(169,229,255,.10);
+    box-shadow:0 0 22px rgba(173,151,243,.18) inset;
+  }
+  @keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+
+  .orb-star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;
+    box-shadow:0 0 10px rgba(255,255,255,.9),0 0 18px rgba(169,229,255,.8);
+    animation:twinkleOrb 3.4s ease-in-out infinite}
+  .orb-star.s1{left:8%;top:26%;animation-delay:.2s}
+  .orb-star.s2{right:6%;top:34%;animation-delay:1.1s;background:#f4a5c2}
+  .orb-star.s3{left:26%;bottom:4%;animation-delay:2s;background:#a9e5ff}
+  .orb-star.s4{right:22%;bottom:12%;animation-delay:.7s}
+  @keyframes twinkleOrb{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.25)}}
+
+  /* ---------- 히어로 오른쪽: 오브 + 지금 돌아가는 것 ---------- */
+  .hero-side{position:absolute;top:0;right:0;width:0;height:100%;z-index:0;pointer-events:none}
+  .now-wrap{display:none}
+  @media(min-width:980px){
+    .hero-side{
+      position:relative;display:flex;flex-direction:column;align-items:center;gap:26px;
+      width:auto;height:auto;z-index:1;pointer-events:auto;
+      animation:rise 1.1s .5s both cubic-bezier(.2,.75,.25,1);
+    }
+    .orb-scene{position:relative;inset:auto;width:300px;flex:none;align-self:flex-end;margin-right:-6px;opacity:1}
+    .now-wrap{display:block;width:100%}
+  }
   .now-wrap{position:relative;transform:rotate(-1.2deg)}
   .now-wrap::before{
     content:"";position:absolute;inset:-40px;border-radius:50%;z-index:-1;
@@ -226,11 +326,15 @@
 
   /* ---------- 섹션 ---------- */
   section{position:relative}
-  .sec{padding-top:70px}
+  .sec{padding-top:74px}
   .sec-head{margin-bottom:26px}
   .sec-head .kicker{
-    display:block;font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+    display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;
     color:#8b96bb;margin-bottom:10px
+  }
+  .sec-head .kicker::before{
+    content:"";width:5px;height:5px;border-radius:50%;
+    background:#a9e5ff;box-shadow:0 0 12px rgba(169,229,255,.95)
   }
   .sec-head h2{
     margin:0;font-size:clamp(24px,4.4vw,32px);letter-spacing:-.025em;font-weight:750;
@@ -238,7 +342,7 @@
   }
   .sec-head h2::after{
     content:"";flex:1;height:1px;max-width:180px;
-    background:linear-gradient(90deg,rgba(169,229,255,.45),transparent)
+    background:linear-gradient(90deg,rgba(169,229,255,.45),rgba(173,151,243,.22),transparent)
   }
   .sec-head p{margin:10px 0 0;color:#939dbe;font-size:14.5px}
 
@@ -256,7 +360,7 @@
     padding:22px 22px 20px;border-radius:var(--radius);
     text-decoration:none;color:inherit;overflow:hidden;
     background:
-      linear-gradient(158deg,rgba(var(--a),.14),rgba(var(--a),.035) 34%,rgba(255,255,255,.015) 62%,rgba(var(--a),.06)),
+      linear-gradient(158deg,rgba(var(--a),.15),rgba(var(--a),.035) 34%,rgba(255,255,255,.015) 62%,rgba(var(--a),.07)),
       rgba(9,12,22,.52);
     border:1px solid rgba(255,255,255,.085);
     backdrop-filter:blur(14px) saturate(120%);
@@ -266,18 +370,37 @@
     transition:transform .4s cubic-bezier(.2,.75,.25,1),border-color .35s,box-shadow .4s,background .35s;
     -webkit-tap-highlight-color:transparent;
   }
+  a.card > .ico,a.card > .name,a.card > .desc,a.card > .tag{position:relative;z-index:1}
   /* 네온 테두리 */
   a.card::before{
-    content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;
-    background:linear-gradient(145deg,rgba(var(--a),.75),rgba(var(--a),.10) 38%,rgba(255,255,255,.02) 60%,rgba(var(--a),.42));
+    content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;z-index:0;
+    background:conic-gradient(from 214deg,
+      rgba(var(--a),.9), rgba(var(--a),.12) 22%, rgba(255,255,255,.05) 40%,
+      rgba(var(--a),.28) 62%, rgba(244,165,194,.45) 78%, rgba(var(--a),.9) 90%, rgba(var(--a),.9));
     -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
     mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
     -webkit-mask-composite:xor;mask-composite:exclude;
-    opacity:.4;transition:opacity .4s;pointer-events:none;
+    opacity:.5;transition:opacity .4s;pointer-events:none;
+  }
+  /* 흐르는 네온 스윕 */
+  .sweep{
+    position:absolute;inset:0;border-radius:inherit;overflow:hidden;z-index:0;pointer-events:none;
+    opacity:0;
+  }
+  .sweep i{
+    position:absolute;top:-70%;left:0;width:30%;height:240%;display:block;will-change:transform;
+    background:linear-gradient(90deg,rgba(255,255,255,0),rgba(var(--a),.20) 40%,rgba(255,255,255,.34) 50%,rgba(var(--a),.20) 60%,rgba(255,255,255,0));
+    transform:translate3d(-200%,0,0) rotate(16deg);
+    animation:sweep 9s cubic-bezier(.45,.05,.55,.95) infinite;
+    animation-delay:var(--sd,1s);
+  }
+  @keyframes sweep{
+    0%{transform:translate3d(-200%,0,0) rotate(16deg)}
+    55%,100%{transform:translate3d(520%,0,0) rotate(16deg)}
   }
   /* 따라오는 스포트라이트 */
   a.card::after{
-    content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;
     background:radial-gradient(280px circle at var(--mx,50%) var(--my,0%),rgba(var(--a),.22),rgba(var(--a),.07) 42%,transparent 70%);
     opacity:0;transition:opacity .4s;
   }
@@ -285,42 +408,56 @@
     --lift:-6px;
     border-color:rgba(var(--a),.42);
     background:
-      linear-gradient(158deg,rgba(var(--a),.20),rgba(var(--a),.05) 34%,rgba(255,255,255,.025) 62%,rgba(var(--a),.10)),
+      linear-gradient(158deg,rgba(var(--a),.21),rgba(var(--a),.05) 34%,rgba(255,255,255,.025) 62%,rgba(var(--a),.11)),
       rgba(12,16,29,.6);
     box-shadow:
       0 26px 60px -32px rgba(0,0,0,.95),
-      0 0 0 1px rgba(var(--a),.10),
-      0 14px 44px -26px rgba(var(--a),.55),
+      0 0 0 1px rgba(var(--a),.16),
+      0 20px 64px -22px rgba(var(--a),.75),
+      0 0 90px -34px rgba(var(--a),.9),
       inset 0 1px 0 rgba(255,255,255,.09);
   }
-  a.card:hover::before,a.card:focus-visible::before{opacity:.85}
+  a.card:hover::before,a.card:focus-visible::before{opacity:1}
   a.card:hover::after,a.card:focus-visible::after{opacity:1}
+  a.card:hover .sweep,a.card:focus-visible .sweep{opacity:.75}
+  a.card:active{border-color:rgba(var(--a),.6)}
+  @media(hover:none){
+    /* 터치만 있는 기기에서는 호버가 없으니 은은한 글로우를 늘 켜 둔다 */
+    a.card{box-shadow:0 18px 40px -30px rgba(0,0,0,.9),0 0 40px -28px rgba(var(--a),1),inset 0 1px 0 rgba(255,255,255,.07)}
+    a.card::before{opacity:.72}
+    a.card .sweep{opacity:.35}
+  }
 
   .ico{
     display:grid;place-items:center;width:44px;height:44px;border-radius:13px;margin-bottom:16px;
     color:rgba(var(--a),1);
-    background:linear-gradient(155deg,rgba(var(--a),.24),rgba(var(--a),.05));
-    border:1px solid rgba(var(--a),.28);
-    box-shadow:0 0 24px -6px rgba(var(--a),.35),inset 0 1px 0 rgba(255,255,255,.14);
+    background:linear-gradient(155deg,rgba(var(--a),.26),rgba(var(--a),.05));
+    border:1px solid rgba(var(--a),.3);
+    box-shadow:0 0 24px -6px rgba(var(--a),.38),inset 0 1px 0 rgba(255,255,255,.14);
     transition:transform .4s cubic-bezier(.2,.75,.25,1),box-shadow .4s;
   }
   .ico svg{width:22px;height:22px}
   a.card:hover .ico{transform:translateY(-2px) rotate(-4deg) scale(1.05);
-    box-shadow:0 0 34px -4px rgba(var(--a),.55),inset 0 1px 0 rgba(255,255,255,.2)}
+    box-shadow:0 0 34px -4px rgba(var(--a),.6),inset 0 1px 0 rgba(255,255,255,.2)}
 
   .name{margin:0 0 7px;font-size:16.5px;font-weight:700;letter-spacing:-.015em;color:#f2f5ff;
     display:flex;align-items:center;gap:8px}
   .desc{margin:0 0 16px;font-size:13.3px;line-height:1.65;color:#9ba6c7;flex:1}
   .tag{
-    align-self:flex-start;margin-top:auto;
+    align-self:flex-start;margin-top:auto;display:inline-flex;align-items:center;gap:6px;
     font-size:11px;letter-spacing:.05em;color:rgba(var(--a),.95);
-    border:1px solid rgba(var(--a),.26);border-radius:999px;padding:3px 10px;
+    border:1px solid rgba(var(--a),.28);border-radius:999px;padding:3px 10px;
     background:rgba(var(--a),.07);
     transition:border-color .35s,background .35s;
   }
-  a.card:hover .tag{border-color:rgba(var(--a),.5);background:rgba(var(--a),.13)}
+  .tag::before{
+    content:"";width:4px;height:4px;border-radius:50%;background:currentColor;
+    box-shadow:0 0 9px currentColor;animation:tagGlow 2.8s ease-in-out infinite;
+  }
+  @keyframes tagGlow{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+  a.card:hover .tag{border-color:rgba(var(--a),.55);background:rgba(var(--a),.14)}
   .arrow{
-    position:absolute;right:18px;top:20px;font-size:14px;color:rgba(var(--a),.9);
+    position:absolute;right:18px;top:20px;font-size:14px;color:rgba(var(--a),.9);z-index:1;
     opacity:.3;transform:translate(0,0);transition:opacity .35s,transform .35s
   }
   a.card:hover .arrow,a.card:focus-visible .arrow{opacity:1;transform:translate(2px,-2px)}
@@ -333,6 +470,90 @@
     transition-delay:var(--d,0ms);
   }
 
+  /* ---------- 디스코드 봇 ---------- */
+  .bots{display:grid;gap:18px}
+  @media(min-width:880px){.bots{grid-template-columns:1fr 1fr;gap:20px}}
+  .bot{
+    position:relative;display:flex;flex-direction:column;overflow:hidden;
+    padding:24px 24px 22px;border-radius:24px;
+    background:
+      radial-gradient(420px 200px at 88% -10%,rgba(var(--a),.20),transparent 70%),
+      linear-gradient(158deg,rgba(var(--a),.13),rgba(var(--a),.03) 38%,rgba(255,255,255,.012) 66%,rgba(var(--a),.06)),
+      rgba(9,12,22,.58);
+    border:1px solid rgba(var(--a),.2);
+    box-shadow:0 30px 60px -44px #000,0 0 46px -26px rgba(var(--a),.55),inset 0 1px 0 rgba(255,255,255,.07);
+    transition:transform .4s cubic-bezier(.2,.75,.25,1),border-color .35s,box-shadow .4s;
+  }
+  .bot > *:not(.sweep){position:relative;z-index:1}
+  .bot::before{
+    content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;z-index:0;
+    background:conic-gradient(from 200deg,
+      rgba(var(--a),.85),rgba(var(--a),.14) 24%,rgba(255,255,255,.05) 44%,
+      rgba(var(--a),.30) 64%,rgba(244,165,194,.42) 80%,rgba(var(--a),.85) 92%);
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;mask-composite:exclude;
+    opacity:.62;pointer-events:none;transition:opacity .4s;
+  }
+  .bot .sweep{opacity:.55}
+  .bot:hover{transform:translateY(-4px);border-color:rgba(var(--a),.4);
+    box-shadow:0 36px 70px -44px #000,0 0 60px -22px rgba(var(--a),.7),inset 0 1px 0 rgba(255,255,255,.09)}
+  .bot:hover::before{opacity:.95}
+  .bot-top{display:flex;align-items:center;gap:13px}
+  .bot-ava{
+    width:48px;height:48px;border-radius:14px;flex:none;display:grid;place-items:center;
+    color:rgba(var(--a),1);
+    background:linear-gradient(155deg,rgba(var(--a),.3),rgba(var(--a),.06));
+    border:1px solid rgba(var(--a),.34);
+    box-shadow:0 0 26px -6px rgba(var(--a),.55),inset 0 1px 0 rgba(255,255,255,.18);
+  }
+  .bot-ava svg{width:24px;height:24px}
+  .bot-id{min-width:0;flex:1}
+  .bot-id h3{margin:0;font-size:17.5px;font-weight:750;letter-spacing:-.02em;color:#f4f7ff}
+  .bot-id span{display:block;font-size:12.5px;color:#93a0c4;margin-top:1px}
+  .bot-badge{
+    flex:none;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;
+    padding:4px 10px;border-radius:999px;color:rgba(var(--a),1);
+    border:1px solid rgba(var(--a),.36);background:rgba(var(--a),.1);
+    box-shadow:0 0 18px -8px rgba(var(--a),.9)
+  }
+  .bot-badge.beta{color:#ffd9a3;border-color:rgba(255,206,128,.34);background:rgba(255,206,128,.09);
+    box-shadow:0 0 18px -8px rgba(255,206,128,.9)}
+  .bot-desc{margin:16px 0 0;font-size:13.6px;line-height:1.7;color:#a3adcc}
+  .bot-feats{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:9px}
+  .bot-feats li{position:relative;padding-left:20px;font-size:13px;color:#95a1c3;line-height:1.6}
+  .bot-feats li::before{
+    content:"";position:absolute;left:2px;top:8px;width:7px;height:7px;border-radius:2px;
+    background:linear-gradient(140deg,rgba(var(--a),1),rgba(var(--a),.35));
+    box-shadow:0 0 10px rgba(var(--a),.75);transform:rotate(45deg)
+  }
+  .bot-feats b{color:#e6ecff;font-weight:650}
+  .cmds{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0 0}
+  .cmds code{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:11.5px;letter-spacing:-.01em;color:rgba(var(--a),1);
+    padding:4px 9px;border-radius:8px;white-space:nowrap;
+    background:rgba(var(--a),.09);border:1px solid rgba(var(--a),.26);
+  }
+  .mock{
+    margin:18px 0 0;padding:12px 14px;border-radius:12px;
+    background:rgba(5,7,14,.6);border-left:3px solid rgba(var(--a),.85);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.05),0 10px 26px -22px #000;
+  }
+  .mock-top{display:flex;align-items:center;gap:7px;font-size:10.5px;letter-spacing:.06em;
+    color:#7f8caf;text-transform:uppercase}
+  .mock-top i{width:5px;height:5px;border-radius:50%;background:rgba(var(--a),1);
+    box-shadow:0 0 8px rgba(var(--a),.9)}
+  .mock-top em{margin-left:auto;font-style:normal;font-size:9.5px;letter-spacing:.08em;
+    color:#7b87a8;border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:1px 7px}
+  .mock-body{margin-top:7px}
+  .mock-body b{display:block;font-size:13px;font-weight:650;color:#eaf0ff;letter-spacing:-.01em}
+  .mock-body span{display:block;font-size:11.8px;color:#8e9aba;margin-top:3px}
+  .bot-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+  .bot-actions .btn{flex:1 1 auto}
+  .bot-note{margin:9px 0 0;font-size:11.5px;color:#7f8aab}
+  .bots-foot{margin:20px 0 0;font-size:12.5px;color:#7f8aab}
+
   /* ---------- 스택 ---------- */
   .stack{display:grid;gap:12px;margin-top:6px}
   @media(min-width:660px){.stack{grid-template-columns:1fr 1fr}}
@@ -340,9 +561,10 @@
     display:flex;gap:14px;align-items:flex-start;
     padding:17px 18px;border-radius:16px;
     background:rgba(255,255,255,.032);border:1px solid var(--stroke);
-    transition:border-color .3s,background .3s,transform .3s;
+    transition:border-color .3s,background .3s,transform .3s,box-shadow .3s;
   }
-  .tech:hover{border-color:rgba(169,229,255,.28);background:rgba(255,255,255,.055);transform:translateY(-2px)}
+  .tech:hover{border-color:rgba(169,229,255,.3);background:rgba(255,255,255,.055);transform:translateY(-2px);
+    box-shadow:0 14px 34px -26px rgba(169,229,255,.8)}
   .tech .dot2{
     width:9px;height:9px;border-radius:50%;margin-top:8px;flex:none;
     background:linear-gradient(150deg,var(--p1),var(--p2));
@@ -357,16 +579,20 @@
     position:relative;overflow:hidden;border-radius:26px;
     padding:clamp(26px,5vw,44px);
     background:
-      radial-gradient(700px 300px at 12% 0%,rgba(173,151,243,.17),transparent 62%),
-      radial-gradient(600px 300px at 92% 100%,rgba(169,229,255,.14),transparent 60%),
+      radial-gradient(700px 300px at 12% 0%,rgba(173,151,243,.19),transparent 62%),
+      radial-gradient(600px 300px at 92% 100%,rgba(169,229,255,.16),transparent 60%),
       rgba(11,14,26,.6);
     border:1px solid rgba(255,255,255,.10);
     backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
     box-shadow:0 30px 70px -50px #000,inset 0 1px 0 rgba(255,255,255,.08);
   }
+  .contact-card::before{
+    content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    background:linear-gradient(118deg,transparent 22%,rgba(255,255,255,.05) 44%,rgba(173,151,243,.07) 52%,transparent 74%)
+  }
   .contact-card h2{margin:0;font-size:clamp(21px,4vw,27px);letter-spacing:-.025em;font-weight:750}
   .contact-card p.sub{margin:8px 0 26px;color:#98a3c6;font-size:14px}
-  .mailrow{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+  .mailrow{display:flex;flex-wrap:wrap;align-items:center;gap:12px;position:relative;z-index:1}
   .mail{
     display:inline-flex;align-items:center;gap:10px;
     font-size:clamp(15px,3.6vw,20px);font-weight:650;letter-spacing:-.01em;
@@ -392,7 +618,7 @@
   .copy svg{width:15px;height:15px}
   .copy.done{filter:saturate(1.15)}
   .copy .lbl{cursor:pointer}
-  .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;padding-top:22px;border-top:1px solid rgba(255,255,255,.075)}
+  .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;padding-top:22px;border-top:1px solid rgba(255,255,255,.075);position:relative;z-index:1}
   .links a{
     display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:999px;
     font-size:13px;color:#c8d2ee;text-decoration:none;
@@ -401,7 +627,7 @@
   }
   .links a:hover{color:#fff;border-color:rgba(173,151,243,.45);background:rgba(255,255,255,.07);transform:translateY(-1px)}
   .links a svg{width:14px;height:14px;opacity:.85}
-  .note{margin:20px 0 0;font-size:12.8px;color:#7f8aab}
+  .note{margin:20px 0 0;font-size:12.8px;color:#7f8aab;position:relative;z-index:1}
 
   /* ---------- 푸터 ---------- */
   footer{margin-top:64px;padding-top:26px;padding-bottom:54px;border-top:1px solid rgba(255,255,255,.07);
@@ -412,38 +638,62 @@
   @media(min-width:601px) and (max-width:979px){
     .hero{min-height:auto;padding-top:92px;padding-bottom:52px}
     .cue{display:none}
+    .orb-scene{right:-16%;top:-6%;width:min(44vw,300px);opacity:.6}
+  }
+  @media(min-width:980px) and (max-width:1199px){
+    .hero-side{gap:16px}
+    .orb-scene{width:228px}
+    .now{padding:16px}
+    .now-list .ni{width:30px;height:30px;border-radius:9px}
+    .now-list .ni svg{width:15px;height:15px}
+    .now-list a{padding:9px}
   }
   @media(max-width:700px){
     /* 스크롤 많을 때 iOS에서 blur 비용을 줄인다 */
     a.card{
       -webkit-backdrop-filter:none;backdrop-filter:none;
-      background:linear-gradient(158deg,rgba(var(--a),.15),rgba(var(--a),.04) 34%,rgba(255,255,255,.02) 62%,rgba(var(--a),.07)),rgba(10,13,24,.74);
+      background:linear-gradient(158deg,rgba(var(--a),.16),rgba(var(--a),.04) 34%,rgba(255,255,255,.02) 62%,rgba(var(--a),.08)),rgba(10,13,24,.76);
     }
+    a.card::before{opacity:.62}
+    a.card:active::before{opacity:.95}
+    .bot{-webkit-backdrop-filter:none;backdrop-filter:none}
+    .bot .sweep{opacity:.4}
+    .contact-card{-webkit-backdrop-filter:none;backdrop-filter:none}
   }
 
   @media(max-width:600px){
     .hero{min-height:auto;padding-top:64px;padding-bottom:24px}
     .cue{display:none}
-    .aurora{filter:blur(48px)}
+    .orb-scene{width:300px;right:-148px;top:-82px;opacity:.5}
+    .orb-star{display:none}
+    .ring.r3{display:none}
     .stats{gap:8px 22px;margin-top:34px}
+    .grid{gap:14px}
+    a.card{padding:20px 19px 18px}
+    a.card .ico{width:40px;height:40px;margin-bottom:13px}
+    .bot{padding:21px 19px 19px;border-radius:20px}
+    .cmds code{font-size:11px}
   }
   @media(prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;
       transition-duration:.001ms !important}
     .js .reveal{opacity:1;transform:none}
-    .aurora{animation:none}
+    .aurora,.orb,.orb-halo,.ring,.sweep i{animation:none}
+    .sweep{opacity:0}
   }
 </style>
 </head>
 <body>
 <a class="skip" href="#work">본문으로 건너뛰기</a>
+<div class="bar" id="bar" aria-hidden="true"></div>
 
 <div class="sky" aria-hidden="true">
   <canvas id="stars"></canvas>
   <div class="aurora a1"></div>
   <div class="aurora a2"></div>
   <div class="aurora a3"></div>
+  <div class="aurora a4"></div>
   <div class="grain"></div>
   <div class="veil"></div>
 </div>
@@ -454,7 +704,7 @@
     <div class="hero-inner">
       <span class="eyebrow"><span class="pulse" aria-hidden="true"></span>지금은 스텔라이브 팬 도구 만드는 중</span>
 
-      <h1 class="title"><span class="shimmer">대나무뿡댕이</span></h1>
+      <h1 class="title"><span class="shimmer">대나무뿡땅이</span></h1>
 
       <div class="hero-meta">
         <a class="handle" href="https://github.com/panda-lror7l" target="_blank" rel="noopener">
@@ -475,20 +725,32 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/><path d="m17 15 4 3-4 3"/></svg>
           만든 것 보기
         </a>
-        <a class="btn ghost" href="mailto:contact@yongji.is-a.dev">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
-          메일 보내기
+        <a class="btn ghost" href="#bots">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="7" width="17" height="12.5" rx="4"/><path d="M8.5 12.2h.01M15.5 12.2h.01M9.5 16.2h5"/><path d="M12 4v3"/><circle cx="12" cy="3" r="1.2"/></svg>
+          디스코드 봇
         </a>
       </div>
 
       <div class="stats">
         <div class="stat"><b>10</b><span>Tools</span></div>
+        <div class="stat"><b>2</b><span>Discord bots</span></div>
         <div class="stat"><b>0원</b><span>Server cost</span></div>
         <div class="stat"><b>1인</b><span>제작 · 운영</span></div>
       </div>
     </div>
 
     <div class="hero-side">
+      <div class="orb-scene" aria-hidden="true">
+        <div class="ring r1"><i></i></div>
+        <div class="ring r2"><i></i></div>
+        <div class="ring r3"><i></i></div>
+        <div class="orb-halo"></div>
+        <div class="orb"></div>
+        <span class="orb-star s1"></span>
+        <span class="orb-star s2"></span>
+        <span class="orb-star s3"></span>
+        <span class="orb-star s4"></span>
+      </div>
       <div class="now-wrap">
         <div class="now">
           <div class="now-top"><b>지금 돌아가는 것</b><span class="live"><i aria-hidden="true"></i>LIVE</span></div>
@@ -534,8 +796,9 @@
     </div>
 
     <div class="grid">
-      <article class="cell reveal" style="--a:169,229,255;--d:0ms">
+      <article class="cell reveal" style="--a:169,229,255;--d:0ms;--sd:.2s">
         <a class="card" href="https://panda-lror7l.github.io/stelnote/" target="_blank" rel="noopener">
+          <span class="sweep" aria-hidden="true"><i></i></span>
           <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H18a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6.5A1.5 1.5 0 0 1 5 19.5Z"/><path d="M8 3v18"/><path d="m14.4 8.2.8 1.7 1.8.3-1.3 1.3.3 1.8-1.6-.9-1.6.9.3-1.8-1.3-1.3 1.8-.3Z"/></svg></span>
           <h3 class="name">스텔 노트</h3>
           <p class="desc">생일 D-DAY · 멤버 도감 · 입덕 연대기 · 링크 허브를 한 페이지에. 치지직 로그인을 붙이면 팔로우·구독 기록까지 보입니다.</p>
@@ -544,8 +807,9 @@
         </a>
       </article>
 
-      <article class="cell reveal" style="--a:173,151,243;--d:70ms">
+      <article class="cell reveal" style="--a:173,151,243;--d:70ms;--sd:1.4s">
         <a class="card" href="https://panda-lror7l.github.io/stellive-calendar/" target="_blank" rel="noopener">
+          <span class="sweep" aria-hidden="true"><i></i></span>
           <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="8.5" cy="14.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="12.5" cy="14.5" r="1.2" fill="currentColor" stroke="none"/></svg></span>
           <h3 class="name">스텔라이브 캘린더</h3>
           <p class="desc">생일·데뷔 기념일·굿즈 일정과 확정 방송을 내 캘린더에 자동으로 구독하는 iCalendar.</p>
@@ -554,8 +818,9 @@
         </a>
       </article>
 
-      <article class="cell reveal" style="--a:244,165,194;--d:140ms">
+      <article class="cell reveal" style="--a:244,165,194;--d:140ms;--sd:2.6s">
         <a class="card" href="https://panda-lror7l.github.io/stelnote-music/" target="_blank" rel="noopener">
+          <span class="sweep" aria-hidden="true"><i></i></span>
           <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6.5l10-2.3V16"/><circle cx="6.4" cy="18" r="2.6"/><circle cx="16.4" cy="16" r="2.6"/></svg></span>
           <h3 class="name">테마별 뮤직 플레이어</h3>
           <p class="desc">공식 유튜브에 올라온 곡을 테마·멤버별로 골라 듣는 미니 플레이어.</p>
@@ -564,8 +829,9 @@
         </a>
       </article>
 
-      <article class="cell reveal" style="--a:126,231,196;--d:0ms">
+      <article class="cell reveal" style="--a:126,231,196;--d:0ms;--sd:3.8s">
         <a class="card" href="https://panda-lror7l.github.io/stel-song-finder/" target="_blank" rel="noopener">
+          <span class="sweep" aria-hidden="true"><i></i></span>
           <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.4 15.4 4.6 4.6"/><path d="M9 12.4V8.9l4-1v3.5"/><circle cx="7.9" cy="12.6" r="1.15"/></svg></span>
           <h3 class="name">노래 검색</h3>
           <p class="desc">멤버가 부른 곡을 원곡·방송 기준으로 찾아 주는 검색 페이지.</p>
@@ -574,8 +840,9 @@
         </a>
       </article>
 
-      <article class="cell reveal" style="--a:255,206,128;--d:70ms">
+      <article class="cell reveal" style="--a:255,206,128;--d:70ms;--sd:5s">
         <a class="card" href="https://panda-lror7l.github.io/stel-monthly-live/" target="_blank" rel="noopener">
+          <span class="sweep" aria-hidden="true"><i></i></span>
           <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4"/><path d="M4 20h16"/><rect x="7" y="12" width="3.2" height="5" rx="1"/><rect x="12.4" y="8.5" width="3.2" height="8.5" rx="1"/><rect x="17.8" y="14.5" width="3.2" height="2.5" rx="1"/></svg></span>
           <h3 class="name">월별 방송 기록</h3>
           <p class="desc">멤버별 월간 방송 시간을 모아 보는 기록 페이지.</p>
@@ -584,8 +851,9 @@
         </a>
       </article>
 
-      <article class="cell reveal" style="--a:160,196,255;--d:140ms">
+      <article class="cell reveal" style="--a:160,196,255;--d:140ms;--sd:6.2s">
         <a class="card" href="https://panda-lror7l.github.io/stelnote-tools/" target="_blank" rel="noopener">
+          <span class="sweep" aria-hidden="true"><i></i></span>
           <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></span>
           <h3 class="name">도구 모음</h3>
           <p class="desc">위 도구들을 한 페이지에 모아 둔 소개 페이지.</p>
@@ -594,8 +862,9 @@
         </a>
       </article>
 
-      <article class="cell reveal" style="--a:255,176,110;--d:0ms">
+      <article class="cell reveal" style="--a:255,176,110;--d:0ms;--sd:.9s">
         <a class="card" href="https://github.com/panda-lror7l/stelnote-api" target="_blank" rel="noopener">
+          <span class="sweep" aria-hidden="true"><i></i></span>
           <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 4.5 5.2 8.8a1.6 1.6 0 0 0 0 2.3L9.5 15.4"/><path d="m14.5 4.5 4.3 4.3a1.6 1.6 0 0 1 0 2.3L14.5 15.4"/><path d="M4 20h6.5l3-6H20"/><circle cx="20" cy="14" r="1.4" fill="currentColor" stroke="none"/></svg></span>
           <h3 class="name">스텔노트 API</h3>
           <p class="desc">카페 공지·방송 상태·곡 목록을 돌려주는 공개 API. Cloudflare Workers로 돌아갑니다.</p>
@@ -604,8 +873,9 @@
         </a>
       </article>
 
-      <article class="cell reveal" style="--a:180,160,255;--d:70ms">
+      <article class="cell reveal" style="--a:180,160,255;--d:70ms;--sd:2.1s">
         <a class="card" href="https://github.com/panda-lror7l/stelnote-bot" target="_blank" rel="noopener">
+          <span class="sweep" aria-hidden="true"><i></i></span>
           <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8.6a6 6 0 1 0-12 0c0 4.2-1.4 5.6-1.4 5.6h14.8S18 12.8 18 8.6Z"/><path d="M10 18a2.2 2.2 0 0 0 4 0"/><path d="M12 2.6v1.6"/></svg></span>
           <h3 class="name">알림 봇</h3>
           <p class="desc">카페 공지와 치지직 생방송 시작을 디스코드로 알려주는 봇.</p>
@@ -614,8 +884,9 @@
         </a>
       </article>
 
-      <article class="cell reveal" style="--a:120,222,255;--d:140ms">
+      <article class="cell reveal" style="--a:120,222,255;--d:140ms;--sd:3.3s">
         <a class="card" href="https://github.com/panda-lror7l/stelnote-clip-bot" target="_blank" rel="noopener">
+          <span class="sweep" aria-hidden="true"><i></i></span>
           <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="5.5" width="18.4" height="13" rx="2.5"/><path d="M2.8 9.6h18.4M2.8 14.4h18.4M7.6 5.5v13M16.4 5.5v13"/></svg></span>
           <h3 class="name">자동클립 수집 봇</h3>
           <p class="desc">채팅 화력이 튀는 구간을 찾아 다시보기 하이라이트 시점을 알려줍니다.</p>
@@ -624,8 +895,9 @@
         </a>
       </article>
 
-      <article class="cell reveal" style="--a:150,240,190;--d:0ms">
+      <article class="cell reveal" style="--a:150,240,190;--d:0ms;--sd:4.5s">
         <a class="card" href="https://github.com/panda-lror7l/naver-cafe-discord-watch" target="_blank" rel="noopener">
+          <span class="sweep" aria-hidden="true"><i></i></span>
           <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.3"/><circle cx="6" cy="18" r="2.3"/><circle cx="18" cy="12" r="2.3"/><path d="M6 8.3v7.4"/><path d="M8.2 6.9A5.5 5.5 0 0 1 15.7 12"/><path d="M8.2 17.1A5.5 5.5 0 0 0 15.7 12"/></svg></span>
           <h3 class="name">카페 → 디스코드 알림 템플릿</h3>
           <p class="desc">네이버 카페 특정 작성자의 새 글을 디스코드로 보내는 GitHub Actions 템플릿. 누구나 복사해서 쓸 수 있게 공개해 뒀습니다.</p>
@@ -634,6 +906,103 @@
         </a>
       </article>
     </div>
+  </section>
+
+  <section id="bots" class="sec wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Discord Bots</span>
+      <h2>디스코드 봇</h2>
+      <p>카페 공지부터 채팅 화력까지. 필요한 서버에만 초대해서 쓰는 비공식 봇 두 개입니다.</p>
+    </div>
+
+    <div class="bots">
+      <article class="bot reveal" style="--a:180,160,255;--d:0ms;--sd:1.2s">
+        <span class="sweep" aria-hidden="true"><i></i></span>
+        <div class="bot-top">
+          <span class="bot-ava" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8.6a6 6 0 1 0-12 0c0 4.2-1.4 5.6-1.4 5.6h14.8S18 12.8 18 8.6Z"/><path d="M10 18a2.2 2.2 0 0 0 4 0"/><path d="M12 2.6v1.6"/></svg>
+          </span>
+          <div class="bot-id">
+            <h3>스텔노트 알림 봇</h3>
+            <span>카페 공지 · 생방 시작 알림</span>
+          </div>
+          <span class="bot-badge">공개</span>
+        </div>
+        <p class="bot-desc">카페에 새 글이 올라오거나 멤버가 방송을 켜면 정해 둔 채널로 알려 줍니다. 채팅은 읽지 않고 웹훅으로만 보냅니다.</p>
+        <ul class="bot-feats">
+          <li><b>카페 공지 · 생방 시작</b> — 1분마다 확인하고, 멤버나 중요 글만 골라 받을 수 있어요.</li>
+          <li><b>받을 종류 고르기</b> — 카페 공지만, 방송 시작만, 둘 다 중에서 고릅니다.</li>
+          <li><b>제보와 답변</b> — <code>/제보</code>로 보낸 버그·건의는 표에 쌓이고 답장은 DM으로 와요.</li>
+        </ul>
+        <div class="cmds">
+          <code>/공지 설정</code>
+          <code>/공지 보기</code>
+          <code>/상태</code>
+          <code>/제보</code>
+        </div>
+        <div class="mock">
+          <div class="mock-top"><i aria-hidden="true"></i>스텔노트 알림<em>예시</em></div>
+          <div class="mock-body">
+            <b>아라하시 타비 · ⏰ 21:00 방송 · 오늘 방송 공지</b>
+            <span>🕐 3분 전 · 카페 새 글</span>
+          </div>
+        </div>
+        <div class="bot-actions">
+          <a class="btn primary sm" href="https://discord.com/oauth2/authorize?client_id=1581669770468524074&amp;permissions=536890368&amp;scope=bot+applications.commands" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            봇 초대
+          </a>
+          <a class="btn ghost sm" href="https://github.com/panda-lror7l/stelnote-bot" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.55v-2.1c-3.2.7-3.88-1.35-3.88-1.35-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.04 1.78 2.72 1.27 3.38.97.1-.75.4-1.27.73-1.56-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.18-1.49 3.14-1.18 3.14-1.18.63 1.59.24 2.76.12 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.26 5.69.41.36.78 1.06.78 2.14v3.17c0 .3.2.66.8.55A11.5 11.5 0 0 0 23.5 12A11.5 11.5 0 0 0 12 .5Z"/></svg>
+            GitHub
+          </a>
+        </div>
+        <p class="bot-note">초대 권한은 웹훅 관리 · 채널 보기 · 메시지 보내기 · 링크 임베드 네 가지뿐입니다.</p>
+      </article>
+
+      <article class="bot reveal" style="--a:120,222,255;--d:90ms;--sd:4.4s">
+        <span class="sweep" aria-hidden="true"><i></i></span>
+        <div class="bot-top">
+          <span class="bot-ava" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="5.5" width="18.4" height="13" rx="2.5"/><path d="M2.8 9.6h18.4M2.8 14.4h18.4M7.6 5.5v13M16.4 5.5v13"/></svg>
+          </span>
+          <div class="bot-id">
+            <h3>자동클립 수집 봇</h3>
+            <span>채팅 화력 감지 · 다시보기 하이라이트</span>
+          </div>
+          <span class="bot-badge beta">베타</span>
+        </div>
+        <p class="bot-desc">15명 방송의 채팅을 지켜보다가 크게 터진 순간을 다시보기 시점 링크로 바꿔 알려 줍니다.</p>
+        <ul class="bot-feats">
+          <li><b>실시간 화력 감지</b> — 10초 단위로 채팅량을 세어 평소의 몇 배인지 봅니다.</li>
+          <li><b>방종 뒤 하이라이트</b> — 다시보기가 올라오면 TOP 5를 시점 링크로 보내요.</li>
+          <li><b>타임라인 복사</b> — 댓글이나 카페에 붙여넣을 타임라인을 버튼 한 번으로.</li>
+        </ul>
+        <div class="cmds">
+          <code>/하이라이트 설정</code>
+          <code>/하이라이트 보기</code>
+          <code>/live-stats</code>
+          <code>/제보</code>
+        </div>
+        <div class="mock">
+          <div class="mock-top"><i aria-hidden="true"></i>자동클립 수집<em>예시</em></div>
+          <div class="mock-body">
+            <b>지금 채팅이 확 터졌어요</b>
+            <span>평소의 3.4배 · 분당 92건</span>
+            <span>💬 주요 반응 · 레전드 · 미쳤다</span>
+          </div>
+        </div>
+        <div class="bot-actions">
+          <a class="btn ghost sm" href="https://github.com/panda-lror7l/stelnote-clip-bot" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.55v-2.1c-3.2.7-3.88-1.35-3.88-1.35-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.04 1.78 2.72 1.27 3.38.97.1-.75.4-1.27.73-1.56-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.18-1.49 3.14-1.18 3.14-1.18.63 1.59.24 2.76.12 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.26 5.69.41.36.78 1.06.78 2.14v3.17c0 .3.2.66.8.55A11.5 11.5 0 0 0 23.5 12A11.5 11.5 0 0 0 12 .5Z"/></svg>
+            GitHub
+          </a>
+        </div>
+        <p class="bot-note">아직 베타라 코드와 설정 방법만 GitHub에 정리해 두었습니다.</p>
+      </article>
+    </div>
+
+    <p class="bots-foot reveal">두 봇 모두 팬이 개인적으로 만든 <strong style="color:#a9b3d2;font-weight:600">비공식</strong> 봇이고, 스텔라이브와는 관계가 없습니다. 공지·방송 정보의 원문과 권리는 각 원저작자에게 있습니다.</p>
   </section>
 
   <section id="stack" class="sec wrap">
@@ -692,7 +1061,7 @@
 
   <footer class="wrap">
     <span>이 페이지에 소개한 팬 도구들은 스텔라이브와 무관한 <strong>비공식</strong> 개인 제작물입니다.</span>
-    <span>© <span id="year">2026</span> 대나무뿡댕이</span>
+    <span>© <span id="year">2026</span> 대나무뿡땅이</span>
   </footer>
 </main>
 
@@ -700,57 +1069,140 @@
 (function(){
   "use strict";
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var coarse = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
 
-  /* ---------- 별빛 파티클 / 유성 ---------- */
+  /* ---------- 스크롤 진행 바 ---------- */
+  var bar = document.getElementById("bar");
+  if (bar){
+    var q = false;
+    var moveBar = function(){
+      q = false;
+      var d = document.documentElement;
+      var max = d.scrollHeight - window.innerHeight;
+      var p = max > 0 ? d.scrollTop / max : 0;
+      if (p < 0) p = 0; else if (p > 1) p = 1;
+      bar.style.transform = "scaleX(" + p.toFixed(4) + ")";
+    };
+    var askBar = function(){ if (!q){ q = true; window.requestAnimationFrame(moveBar); } };
+    window.addEventListener("scroll", askBar, {passive: true});
+    window.addEventListener("resize", askBar, {passive: true});
+    moveBar();
+  }
+
+  /* ---------- 별빛 · 별자리 · 유성 ---------- */
   var canvas = document.getElementById("stars");
   var ctx = canvas && canvas.getContext ? canvas.getContext("2d") : null;
+  var LINK = coarse ? 98 : 136;
+  var MAX_LINK = coarse ? 14 : 20;
 
   if (ctx){
     var W = 0, H = 0, dpr = 1, stars = [], shots = [], raf = 0, running = false;
-    var lastSpawn = 0, nextSpawn = 2600;
+    var lastSpawn = 0, nextSpawn = 2200;
+    var pointer = {x: -9999, y: -9999, tx: -9999, ty: -9999, last: 0, drift: 0};
 
     function palette(){
-      // 푸른기 / 보라기 / 분홍기 별을 조금 섞어 깊이감을 준다
       return [
         [255,255,255],[255,255,255],[255,255,255],
-        [169,229,255],[173,151,243],[244,165,194]
+        [169,229,255],[173,151,243],[244,165,194],[150,240,205]
       ];
     }
 
     function buildStars(){
-      var count = Math.round(Math.min(250, Math.max(90, (W * H) / 8200)));
+      var area = W * H;
+      var max = coarse ? 130 : 240;
+      var count = Math.round(Math.min(max, Math.max(70, area / (coarse ? 11000 : 8600))));
       stars = [];
       var pal = palette();
       for (var i = 0; i < count; i++){
         var c = pal[(Math.random() * pal.length) | 0];
+        var big = Math.random() < 0.1;
         stars.push({
           x: Math.random() * W,
           y: Math.random() * H,
-          r: Math.random() < 0.88 ? Math.random() * 0.9 + 0.35 : Math.random() * 1.3 + 1.05,
+          r: big ? Math.random() * 1.15 + 1.05 : Math.random() * 0.9 + 0.35,
           a: Math.random() * 0.42 + 0.3,
           ph: Math.random() * Math.PI * 2,
           sp: Math.random() * 1.1 + 0.35,
           vx: (Math.random() - 0.5) * 0.012,
-          vy: Math.random() * 0.016 + 0.004,
+          vy: Math.random() * 0.015 + 0.004,
+          big: big,
           c: c
         });
       }
     }
 
     function resize(){
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, coarse ? 1.75 : 2);
       W = window.innerWidth;
       H = window.innerHeight;
       canvas.width = Math.round(W * dpr);
       canvas.height = Math.round(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       buildStars();
+      if (pointer.x < -1000){ pointer.x = W * 0.52; pointer.y = H * 0.4; }
       if (reduce) paint(0, true);
+    }
+
+    function drawLinks(t){
+      if (pointer.x < -500) return;
+      var R = LINK, R2 = R * R, i, s, dx, dy, d2;
+      var near = [];
+      for (i = 0; i < stars.length && near.length < MAX_LINK; i++){
+        s = stars[i];
+        dx = s.x - pointer.x; dy = s.y - pointer.y; d2 = dx * dx + dy * dy;
+        if (d2 < R2) near.push({x: s.x, y: s.y, d2: d2, c: s.c});
+      }
+      if (!near.length) return;
+
+      var halo = ctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, R * 0.85);
+      halo.addColorStop(0, "rgba(169,229,255,.15)");
+      halo.addColorStop(.45, "rgba(173,151,243,.07)");
+      halo.addColorStop(1, "rgba(173,151,243,0)");
+      ctx.fillStyle = halo;
+      ctx.beginPath();
+      ctx.arc(pointer.x, pointer.y, R * 0.85, 0, 6.2832);
+      ctx.fill();
+
+      ctx.lineWidth = .9;
+      ctx.lineCap = "round";
+      for (i = 0; i < near.length; i++){
+        var a = near[i];
+        var al = (1 - Math.sqrt(a.d2) / R) * .55;
+        ctx.strokeStyle = "rgba(" + a.c[0] + "," + a.c[1] + "," + a.c[2] + "," + al.toFixed(3) + ")";
+        ctx.beginPath();
+        ctx.moveTo(pointer.x, pointer.y);
+        ctx.lineTo(a.x, a.y);
+        ctx.stroke();
+      }
+
+      ctx.lineWidth = .7;
+      var lim = Math.min(near.length, 12);
+      for (i = 0; i < lim; i++){
+        var p = near[i];
+        for (var j = i + 1; j < lim; j++){
+          var b = near[j];
+          var ex = p.x - b.x, ey = p.y - b.y;
+          var ed = Math.sqrt(ex * ex + ey * ey);
+          if (ed < 124){
+            var ea = (1 - ed / 124) * .22;
+            ctx.strokeStyle = "rgba(200,225,255," + ea.toFixed(3) + ")";
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.stroke();
+          }
+        }
+      }
+
+      ctx.beginPath();
+      ctx.fillStyle = "rgba(255,255,255,.92)";
+      ctx.arc(pointer.x, pointer.y, 1.7, 0, 6.2832);
+      ctx.fill();
     }
 
     function paint(t, once){
       ctx.clearRect(0, 0, W, H);
-      var i, s, alpha, tw;
+      var i, s, tw, alpha;
       for (i = 0; i < stars.length; i++){
         s = stars[i];
         if (!once){
@@ -759,55 +1211,79 @@
           if (s.y > H + 2){ s.y = -2; s.x = Math.random() * W; }
           if (s.x < -2) s.x = W + 2; else if (s.x > W + 2) s.x = -2;
         }
+      }
+
+      if (!reduce) drawLinks(t);
+
+      for (i = 0; i < stars.length; i++){
+        s = stars[i];
         tw = Math.sin(t * 0.001 * s.sp + s.ph);
         alpha = s.a + tw * 0.3;
         if (alpha < 0.03) alpha = 0.03;
         else if (alpha > 0.95) alpha = 0.95;
-        ctx.beginPath();
         ctx.fillStyle = "rgba(" + s.c[0] + "," + s.c[1] + "," + s.c[2] + "," + alpha.toFixed(3) + ")";
+        ctx.beginPath();
         ctx.arc(s.x, s.y, s.r, 0, 6.2832);
         ctx.fill();
+
+        if (s.big && tw > 0.78){
+          var sp = (tw - 0.78) * 2.4;
+          ctx.strokeStyle = "rgba(255,255,255," + Math.min(.6, sp).toFixed(3) + ")";
+          ctx.lineWidth = .8;
+          ctx.beginPath();
+          ctx.moveTo(s.x - 4.5, s.y); ctx.lineTo(s.x + 4.5, s.y);
+          ctx.moveTo(s.x, s.y - 4.5); ctx.lineTo(s.x, s.y + 4.5);
+          ctx.stroke();
+        }
       }
 
-      // 유성
       var k, sh;
       for (k = shots.length - 1; k >= 0; k--){
         sh = shots[k];
         var p = sh.age / sh.life;
-        var fade = p < 0.15 ? p / 0.15 : (1 - p);
+        var fade = p < 0.12 ? p / 0.12 : (1 - p);
         var tx = sh.x - sh.dx * sh.len;
         var ty = sh.y - sh.dy * sh.len;
         var grd = ctx.createLinearGradient(sh.x, sh.y, tx, ty);
-        grd.addColorStop(0, "rgba(255,255,255," + (0.85 * fade).toFixed(3) + ")");
-        grd.addColorStop(0.35, "rgba(200,230,255," + (0.34 * fade).toFixed(3) + ")");
+        grd.addColorStop(0, "rgba(255,255,255," + (0.95 * fade).toFixed(3) + ")");
+        grd.addColorStop(0.18, "rgba(210,240,255," + (0.6 * fade).toFixed(3) + ")");
+        grd.addColorStop(0.55, "rgba(173,151,243," + (0.22 * fade).toFixed(3) + ")");
         grd.addColorStop(1, "rgba(173,151,243,0)");
         ctx.strokeStyle = grd;
-        ctx.lineWidth = 1.5;
         ctx.lineCap = "round";
+        ctx.lineWidth = 1.9;
         ctx.beginPath();
         ctx.moveTo(sh.x, sh.y);
         ctx.lineTo(tx, ty);
         ctx.stroke();
+
+        var hg = ctx.createRadialGradient(sh.x, sh.y, 0, sh.x, sh.y, 9);
+        hg.addColorStop(0, "rgba(255,255,255," + (0.55 * fade).toFixed(3) + ")");
+        hg.addColorStop(1, "rgba(169,229,255,0)");
+        ctx.fillStyle = hg;
         ctx.beginPath();
-        ctx.fillStyle = "rgba(255,255,255," + (0.9 * fade).toFixed(3) + ")";
-        ctx.arc(sh.x, sh.y, 1.2, 0, 6.2832);
+        ctx.arc(sh.x, sh.y, 9, 0, 6.2832);
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.fillStyle = "rgba(255,255,255," + (0.95 * fade).toFixed(3) + ")";
+        ctx.arc(sh.x, sh.y, 1.5, 0, 6.2832);
         ctx.fill();
       }
     }
 
     function spawnShot(){
-      var fromLeft = Math.random() < 0.55;
-      var ang = (fromLeft ? 0.42 : Math.PI - 0.42) + (Math.random() - 0.5) * 0.3;
-      var speed = 0.55 + Math.random() * 0.45; // px per ms
+      var fromLeft = Math.random() < 0.6;
+      var ang = (fromLeft ? 0.4 : Math.PI - 0.4) + (Math.random() - 0.5) * 0.34;
       shots.push({
-        x: fromLeft ? Math.random() * W * 0.5 - 60 : W * 0.5 + Math.random() * W * 0.6 + 60,
-        y: Math.random() * H * 0.45,
+        x: fromLeft ? Math.random() * W * 0.45 - 70 : W * 0.55 + Math.random() * W * 0.55 + 70,
+        y: Math.random() * H * 0.4,
         dx: Math.cos(ang),
         dy: Math.sin(ang),
-        speed: speed,
-        len: 120 + Math.random() * 130,
+        speed: 0.58 + Math.random() * 0.5,
+        len: 140 + Math.random() * 160,
         age: 0,
-        life: 460 + Math.random() * 420
+        life: 460 + Math.random() * 400
       });
     }
 
@@ -816,18 +1292,30 @@
       if (!running) return;
       var dt = prev ? Math.min(t - prev, 48) : 16;
       prev = t;
+      var now = t;
+
+      if (now - pointer.last > 2600){
+        var tt = now * 0.00016;
+        var gx = W * (0.5 + 0.33 * Math.sin(tt * 1.1 + 0.6));
+        var gy = H * (0.44 + 0.26 * Math.cos(tt * 0.83));
+        pointer.x += (gx - pointer.x) * 0.018;
+        pointer.y += (gy - pointer.y) * 0.018;
+      } else {
+        pointer.x += (pointer.tx - pointer.x) * 0.16;
+        pointer.y += (pointer.ty - pointer.y) * 0.16;
+      }
 
       for (var k = shots.length - 1; k >= 0; k--){
         var sh = shots[k];
         sh.age += dt;
         sh.x += sh.dx * sh.speed * dt;
         sh.y += sh.dy * sh.speed * dt;
-        if (sh.age >= sh.life || sh.y > H + 60 || sh.x < -80 || sh.x > W + 80) shots.splice(k, 1);
+        if (sh.age >= sh.life || sh.y > H + 80 || sh.x < -100 || sh.x > W + 100) shots.splice(k, 1);
       }
       if (t - lastSpawn > nextSpawn){
         lastSpawn = t;
-        nextSpawn = 2800 + Math.random() * 4200;
-        if (shots.length < 2) spawnShot();
+        nextSpawn = 2300 + Math.random() * 3600;
+        if (shots.length < 3) spawnShot();
       }
 
       paint(t, false);
@@ -845,6 +1333,19 @@
       if (raf) window.cancelAnimationFrame(raf);
       raf = 0;
     }
+
+    function movePointer(e){
+      pointer.tx = e.clientX;
+      pointer.ty = e.clientY;
+      pointer.last = performance.now();
+      if (pointer.x < -1000){ pointer.x = pointer.tx; pointer.y = pointer.ty; }
+    }
+
+    window.addEventListener("pointermove", movePointer, {passive: true});
+    window.addEventListener("pointerdown", movePointer, {passive: true});
+    window.addEventListener("touchmove", function(e){
+      if (e.touches && e.touches[0]) movePointer(e.touches[0]);
+    }, {passive: true});
 
     var rt = 0;
     window.addEventListener("resize", function(){
