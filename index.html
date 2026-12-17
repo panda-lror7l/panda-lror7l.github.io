@@ -1109,8 +1109,8 @@
 
     function buildStars(){
       var area = W * H;
-      var max = coarse ? 130 : 240;
-      var count = Math.round(Math.min(max, Math.max(70, area / (coarse ? 11000 : 8600))));
+      var max = coarse ? 140 : 250;
+      var count = Math.round(Math.min(max, Math.max(coarse ? 85 : 90, area / (coarse ? 9800 : 6800))));
       stars = [];
       var pal = palette();
       for (var i = 0; i < count; i++){
@@ -1155,19 +1155,19 @@
       if (!near.length) return;
 
       var halo = ctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, R * 0.85);
-      halo.addColorStop(0, "rgba(169,229,255,.15)");
-      halo.addColorStop(.45, "rgba(173,151,243,.07)");
+      halo.addColorStop(0, "rgba(169,229,255,.22)");
+      halo.addColorStop(.45, "rgba(173,151,243,.09)");
       halo.addColorStop(1, "rgba(173,151,243,0)");
       ctx.fillStyle = halo;
       ctx.beginPath();
       ctx.arc(pointer.x, pointer.y, R * 0.85, 0, 6.2832);
       ctx.fill();
 
-      ctx.lineWidth = .9;
+      ctx.lineWidth = 1.1;
       ctx.lineCap = "round";
       for (i = 0; i < near.length; i++){
         var a = near[i];
-        var al = (1 - Math.sqrt(a.d2) / R) * .55;
+        var al = (1 - Math.sqrt(a.d2) / R) * .78;
         ctx.strokeStyle = "rgba(" + a.c[0] + "," + a.c[1] + "," + a.c[2] + "," + al.toFixed(3) + ")";
         ctx.beginPath();
         ctx.moveTo(pointer.x, pointer.y);
@@ -1184,7 +1184,7 @@
           var ex = p.x - b.x, ey = p.y - b.y;
           var ed = Math.sqrt(ex * ex + ey * ey);
           if (ed < 124){
-            var ea = (1 - ed / 124) * .22;
+            var ea = (1 - ed / 124) * .3;
             ctx.strokeStyle = "rgba(200,225,255," + ea.toFixed(3) + ")";
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
