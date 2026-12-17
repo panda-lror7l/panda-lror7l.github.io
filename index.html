@@ -2432,20 +2432,28 @@
       busy = true;
       if (btn){ btn.classList.add("spin"); btn.disabled = true; }
       if (stamp) stamp.textContent = "불러오는 중…";
-      var opts = {cache: "no-store"};
-      var p1 = fetch(API + "/api/status", opts).then(function(r){ return r.json(); });
-      var p2 = fetch(API + "/api/notices?limit=3", opts).then(function(r){ return r.json(); });
-      Promise.all([p1, p2]).then(function(res){
-        try { renderStatus(res[0]); } catch(e){ fail("status"); }
-        try { renderNotices(res[1]); } catch(e){ fail("notices"); }
-        if (stamp) stamp.textContent = "마지막 확인 " + clock() + " · 2분마다 자동 갱신";
-      }).catch(function(){
-        fail("status"); fail("notices");
-        if (stamp) stamp.textContent = "연결 실패 · 새로고침을 눌러 주세요";
-      }).then(function(){
+      var left = 2;
+
+      function finish(){
+        if (--left > 0) return;
         busy = false;
         if (btn){ btn.classList.remove("spin"); btn.disabled = false; }
-      });
+        if (stamp) stamp.textContent = "마지막 확인 " + clock() + " · 2분마다 자동 갱신";
+      }
+      function get(path, render, which){
+        var ctrl = window.AbortController ? new AbortController() : null;
+        var tid = window.setTimeout(function(){ if (ctrl) ctrl.abort(); }, 12000);
+        var opts = {cache: "no-store"};
+        if (ctrl) opts.signal = ctrl.signal;
+        fetch(API + path, opts)
+          .then(function(r){ return r.json(); })
+          .then(function(d){ render(d); })
+          .catch(function(){ fail(which); })
+          .then(function(){ window.clearTimeout(tid); finish(); });
+      }
+
+      get("/api/status", renderStatus, "status");
+      get("/api/notices?limit=3", renderNotices, "notices");
     }
 
     if (btn) btn.addEventListener("click", load);
