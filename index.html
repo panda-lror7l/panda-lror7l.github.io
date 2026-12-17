@@ -1,19 +1,19 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-theme="neon">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>대나무뿡땅이 · panda-lror7l</title>
-<meta name="description" content="덕질하다가 필요한 게 없으면 직접 만드는 사람. 스텔라이브 팬 도구(스텔 노트·일정 캘린더·테마 뮤직)와 디스코드 봇을 만들고 있습니다.">
+<meta name="description" content="덕질하다가 필요한 게 없으면 직접 만드는 사람. 스텔라이브 팬 도구(스텔 노트·일정 캘린더·테마 뮤직·노래찾기)와 공개 API, 디스코드 봇 2종을 만들고 있습니다.">
 <meta name="author" content="panda-lror7l">
 <meta name="theme-color" content="#05060f">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="website">
 <meta property="og:title" content="대나무뿡땅이 · panda-lror7l">
-<meta property="og:description" content="덕질하다가 필요한 게 없으면 직접 만드는 사람. 스텔라이브 팬 도구와 디스코드 봇.">
+<meta property="og:description" content="스텔라이브 팬 도구와 공개 API, 디스코드 봇. 만든 것과 개발 일지를 한 페이지에.">
 <meta property="og:url" content="https://panda-lror7l.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23a9e5ff'/%3E%3Cstop offset='0.5' stop-color='%23ad97f3'/%3E%3Cstop offset='1' stop-color='%23f4a5c2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3C/svg%3E">
-<script>document.documentElement.classList.add('js');</script>
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('panda-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <style>
   :root{
     --bg:#05060f;
@@ -683,10 +683,382 @@
     .aurora,.orb,.orb-halo,.ring,.sweep i{animation:none}
     .sweep{opacity:0}
   }
+
+  /* ================= v3 : 테마 · 내비 · 뷰 · 라이브 · 모달 · 놀이터 ================= */
+  :root{
+    --p1:#a9e5ff;--p2:#ad97f3;--p3:#f4a5c2;--p4:#96f0cd;--deep:#7c58d6;
+    --p1rgb:169,229,255;--p2rgb:173,151,243;--p3rgb:244,165,194;--p4rgb:150,240,205;
+    --sky:
+      radial-gradient(1200px 700px at 78% -18%, rgba(173,151,243,.24), transparent 62%),
+      radial-gradient(900px 600px at 6% 8%, rgba(169,229,255,.16), transparent 60%),
+      radial-gradient(900px 700px at 50% 108%, rgba(244,165,194,.13), transparent 62%),
+      linear-gradient(180deg,#070815 0%,#05060f 45%,#04050c 100%);
+  }
+  html[data-theme="rose"]{
+    --p1:#ffc2dc;--p2:#c3a6ff;--p3:#ffe1a8;--p4:#ffb7e3;--deep:#8f55cf;
+    --p1rgb:255,194,220;--p2rgb:195,166,255;--p3rgb:255,225,168;--p4rgb:255,183,227;
+    --sky:
+      radial-gradient(1200px 700px at 80% -16%, rgba(195,166,255,.26), transparent 62%),
+      radial-gradient(900px 620px at 4% 10%, rgba(255,194,220,.18), transparent 60%),
+      radial-gradient(940px 720px at 52% 108%, rgba(255,225,168,.12), transparent 62%),
+      linear-gradient(180deg,#140a18 0%,#0b0610 45%,#07040c 100%);
+  }
+  html[data-theme="mint"]{
+    --p1:#a8f5d6;--p2:#7fd8e8;--p3:#d8f7c0;--p4:#b8ffe4;--deep:#2f9e8c;
+    --p1rgb:168,245,214;--p2rgb:127,216,232;--p3rgb:216,247,192;--p4rgb:184,255,228;
+    --sky:
+      radial-gradient(1200px 700px at 80% -16%, rgba(127,216,232,.22), transparent 62%),
+      radial-gradient(900px 620px at 5% 9%, rgba(168,245,214,.17), transparent 60%),
+      radial-gradient(940px 720px at 52% 108%, rgba(216,247,192,.10), transparent 62%),
+      linear-gradient(180deg,#04130f 0%,#03100d 46%,#020b09 100%);
+  }
+  html[data-theme="gold"]{
+    --p1:#ffe1a8;--p2:#d9a86a;--p3:#ffc98a;--p4:#ffe8b8;--deep:#8a5a2b;
+    --p1rgb:255,225,168;--p2rgb:217,168,106;--p3rgb:255,201,138;--p4rgb:255,232,184;
+    --sky:
+      radial-gradient(1200px 700px at 80% -16%, rgba(217,168,106,.24), transparent 62%),
+      radial-gradient(900px 620px at 5% 9%, rgba(255,225,168,.15), transparent 60%),
+      radial-gradient(940px 720px at 52% 108%, rgba(255,201,138,.12), transparent 62%),
+      linear-gradient(180deg,#14100a 0%,#0d0a07 46%,#080604 100%);
+  }
+  .sky{background:var(--sky)}
+  html[data-theme] .aurora.a1{background:radial-gradient(circle,rgba(var(--p2rgb),.46),rgba(var(--p2rgb),0) 70%)}
+  html[data-theme] .aurora.a2{background:radial-gradient(circle,rgba(var(--p1rgb),.36),rgba(var(--p1rgb),0) 70%)}
+  html[data-theme] .aurora.a3{background:radial-gradient(circle,rgba(var(--p3rgb),.30),rgba(var(--p3rgb),0) 70%)}
+  html[data-theme] .aurora.a4{background:radial-gradient(circle at 44% 40%,rgba(var(--p4rgb),.22),rgba(var(--p4rgb),.07) 34%,rgba(var(--p4rgb),0) 68%)}
+  html[data-theme] .bar{background:linear-gradient(90deg,var(--p1),var(--p2) 34%,var(--p3) 62%,var(--p4) 100%)}
+  html[data-theme] .orb{
+    background:radial-gradient(circle at 50% 50%,#fff 0%,#f2fbff 10%,var(--p1) 26%,var(--p2) 44%,var(--deep) 62%,rgba(var(--p2rgb),.55) 78%,rgba(var(--p2rgb),.16) 90%,rgba(var(--p2rgb),0) 100%);
+    box-shadow:0 0 40px rgba(var(--p1rgb),.75),0 0 110px rgba(var(--p2rgb),.6),0 0 200px rgba(var(--p3rgb),.3);
+  }
+  html[data-theme] .orb-halo{
+    background:radial-gradient(circle at 36% 30%,rgba(var(--p1rgb),.55) 0%,rgba(var(--p2rgb),.34) 22%,rgba(var(--p3rgb),.14) 46%,rgba(var(--p2rgb),0) 100%);
+  }
+  html[data-theme] .orb::before{
+    background:conic-gradient(from 200deg,rgba(var(--p1rgb),.55),rgba(var(--p3rgb),.5),rgba(var(--p2rgb),.55),rgba(var(--p1rgb),.55));
+  }
+  html[data-theme] .ring i{
+    background:conic-gradient(from 0deg,rgba(var(--p1rgb),0) 0deg,rgba(var(--p1rgb),0) 222deg,rgba(var(--p1rgb),.55) 264deg,rgba(var(--p3rgb),.95) 300deg,#fff 314deg,rgba(var(--p2rgb),.85) 328deg,rgba(var(--p2rgb),0) 350deg);
+  }
+  html[data-theme] h1.title .shimmer{
+    background-image:linear-gradient(100deg,var(--p1) 0%,var(--p2) 24%,var(--p3) 42%,#fff 50%,var(--p3) 58%,var(--p2) 76%,var(--p1) 100%);
+    filter:drop-shadow(0 4px 42px rgba(var(--p2rgb),.45));
+  }
+  html[data-theme] .btn.primary{background:linear-gradient(120deg,var(--p1),var(--p2) 52%,var(--p3))}
+  html[data-theme] .eyebrow{border-color:rgba(var(--p1rgb),.24);box-shadow:0 0 24px rgba(var(--p1rgb),.10),inset 0 1px 0 rgba(255,255,255,.06)}
+  html[data-theme] .sec-head .kicker::before{background:var(--p1);box-shadow:0 0 12px rgba(var(--p1rgb),.95)}
+
+  /* ---------- 상단 내비 ---------- */
+  .nav{position:fixed;top:12px;left:0;right:0;z-index:55;padding:0 14px;pointer-events:none}
+  .nav-in{
+    pointer-events:auto;max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:8px;
+    padding:8px 10px;border-radius:18px;
+    background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.025)),rgba(8,11,20,.62);
+    border:1px solid rgba(255,255,255,.12);
+    backdrop-filter:blur(18px) saturate(130%);-webkit-backdrop-filter:blur(18px) saturate(130%);
+    box-shadow:0 18px 48px -34px #000,inset 0 1px 0 rgba(255,255,255,.1);
+  }
+  .brand{display:inline-flex;align-items:center;gap:9px;padding:5px 9px 5px 4px;border-radius:12px;
+    text-decoration:none;color:#eef2ff;font-size:13.5px;font-weight:700;letter-spacing:-.01em;flex:none}
+  .brand:hover{background:rgba(255,255,255,.05)}
+  .brand-mark{width:22px;height:22px;border-radius:7px;display:block;flex:none;
+    background:conic-gradient(from 200deg,var(--p1),var(--p2),var(--p3),var(--p4),var(--p1));
+    box-shadow:0 0 16px -2px rgba(var(--p2rgb),.9),inset 0 1px 0 rgba(255,255,255,.5)}
+  .tabs{display:flex;gap:2px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{position:relative;flex:none;display:inline-flex;align-items:center;padding:8px 13px;border-radius:11px;
+    font-size:13px;font-weight:600;color:#9aa6c8;text-decoration:none;white-space:nowrap;
+    transition:color .25s,background .25s,box-shadow .3s}
+  .tab:hover{color:#e7edff;background:rgba(255,255,255,.055)}
+  .tab[aria-current="page"]{
+    color:#08101c;background:linear-gradient(120deg,var(--p1),var(--p2) 60%,var(--p3));
+    box-shadow:0 8px 24px -14px rgba(var(--p2rgb),.95),inset 0 1px 0 rgba(255,255,255,.5)
+  }
+  .nav-tools{display:flex;gap:6px;flex:none}
+  .icon-btn{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;cursor:pointer;
+    background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);color:#cfdaf5;
+    font-family:inherit;transition:background .25s,border-color .25s,transform .2s,box-shadow .3s}
+  .icon-btn:hover{background:rgba(255,255,255,.1);border-color:rgba(var(--p1rgb),.5);transform:translateY(-1px);
+    box-shadow:0 8px 22px -16px rgba(var(--p1rgb),.9)}
+  .icon-btn:active{transform:scale(.95)}
+  .icon-btn svg{width:17px;height:17px}
+
+  /* ---------- 뷰 ---------- */
+  .view[hidden]{display:none !important}
+  .view.v-in{animation:viewIn .42s cubic-bezier(.2,.75,.25,1) both}
+  @keyframes viewIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  #view-home > .hero{padding-top:118px}
+  .view > .sec:first-child{padding-top:104px}
+  .view > section:first-of-type{padding-top:104px}
+
+  /* ---------- 공통: 패널 ---------- */
+  .panel{position:relative;border-radius:22px;padding:18px 18px 15px;overflow:hidden;
+    background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.02) 55%),rgba(9,12,22,.55);
+    border:1px solid rgba(255,255,255,.1);
+    backdrop-filter:blur(14px) saturate(120%);-webkit-backdrop-filter:blur(14px) saturate(120%);
+    box-shadow:0 24px 60px -46px #000,inset 0 1px 0 rgba(255,255,255,.08)}
+  .panel::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    background:radial-gradient(520px 220px at 0% 0%,rgba(var(--p1rgb),.14),transparent 64%)}
+  .panel > *{position:relative}
+
+  /* ---------- 라이브 위젯 ---------- */
+  .live-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .live-head > div{min-width:0}
+  .live-head h2::after{display:none}
+  .refresh{display:inline-flex;align-items:center;gap:8px;cursor:pointer;flex:none;
+    padding:10px 15px;border-radius:12px;font-size:13px;font-weight:600;font-family:inherit;
+    color:#dbe3fb;background:rgba(255,255,255,.045);border:1px solid var(--stroke);
+    transition:border-color .25s,background .25s,transform .25s,box-shadow .3s}
+  .refresh:hover{border-color:rgba(var(--p1rgb),.45);background:rgba(255,255,255,.08);transform:translateY(-1px)}
+  .refresh svg{width:15px;height:15px}
+  .refresh.spin svg{animation:spin 1s linear infinite}
+  .refresh[disabled]{opacity:.6;cursor:progress}
+  .live-grid{display:grid;gap:16px}
+  .live-grid > *{min-width:0}
+  @media(min-width:900px){.live-grid{grid-template-columns:minmax(0,1.22fr) minmax(0,.98fr)}}
+  .panel-h{display:flex;align-items:center;gap:8px;padding:1px 3px 11px}
+  .panel-h b{font-size:11px;letter-spacing:.17em;text-transform:uppercase;color:#a7b3d4;font-weight:600}
+  .panel-h .cnt{margin-left:auto;font-size:11.5px;color:#8b97b9;font-variant-numeric:tabular-nums}
+  .ping{width:6px;height:6px;border-radius:50%;background:#7bf2c2;box-shadow:0 0 10px #7bf2c2;flex:none;position:relative}
+  .ping::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid rgba(123,242,194,.6);animation:ping 2.4s ease-out infinite}
+  .live-list,.notices{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+  .live-list > li,.notices > li{min-width:0}
+  .live-item a{display:flex;align-items:center;gap:11px;padding:7px 8px;border-radius:13px;text-decoration:none;color:inherit;
+    transition:background .25s,transform .25s}
+  .live-item a:hover{background:rgba(255,255,255,.06);transform:translateX(2px)}
+  .thumb{width:54px;height:32px;border-radius:8px;flex:none;object-fit:cover;background:rgba(255,255,255,.06);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+  .li-body{min-width:0;flex:1}
+  .li-body b{display:block;font-size:13px;font-weight:650;letter-spacing:-.01em;color:#eef2ff;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .li-body span{display:block;font-size:11.3px;color:#8f9aba;margin-top:1px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .viewers{flex:none;display:inline-flex;align-items:center;gap:4px;font-size:11px;font-variant-numeric:tabular-nums;
+    color:#ffd0dc;background:rgba(var(--p3rgb),.12);border:1px solid rgba(var(--p3rgb),.32);
+    padding:3px 7px;border-radius:999px}
+  .viewers::before{content:"";width:4px;height:4px;border-radius:50%;background:currentColor;box-shadow:0 0 7px currentColor}
+  .notice a{display:block;padding:10px 11px;border-radius:13px;text-decoration:none;color:inherit;
+    border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.022);
+    transition:border-color .25s,background .25s,transform .25s}
+  .notice a:hover{border-color:rgba(var(--p1rgb),.35);background:rgba(255,255,255,.055);transform:translateY(-1px)}
+  .notice-top{display:flex;align-items:center;gap:7px;font-size:10.8px;color:#8b97b9}
+  .notice-top .nm{color:rgba(var(--p1rgb),1);font-weight:600}
+  .notice-top .tm{display:inline-flex;align-items:center;gap:4px;padding:1px 7px;border-radius:999px;
+    color:#ffd9a3;background:rgba(255,206,128,.1);border:1px solid rgba(255,206,128,.28);font-variant-numeric:tabular-nums}
+  .notice-top time{margin-left:auto}
+  .notice b{display:block;margin-top:5px;font-size:13px;font-weight:650;color:#e9efff;letter-spacing:-.01em}
+  .live-empty{padding:20px 8px 22px;text-align:center;font-size:12.5px;color:#8b97b9;line-height:1.7}
+  .live-empty b{display:block;font-size:13.5px;color:#cfd8f2;margin-bottom:3px;font-weight:650}
+  .live-foot{display:flex;align-items:center;gap:12px;justify-content:space-between;margin:12px 4px 0;
+    font-size:11.5px;color:#7f8aab;flex-wrap:wrap}
+  .live-foot a{color:#9fb0d6;text-decoration:none;border-bottom:1px solid rgba(159,176,214,.35)}
+  .live-foot a:hover{color:#fff;border-color:#fff}
+  .skel{display:grid;gap:8px;padding:4px 3px 6px}
+  .skel i,.skel u{display:block;border-radius:10px;height:14px;
+    background:linear-gradient(100deg,rgba(255,255,255,.05),rgba(255,255,255,.11),rgba(255,255,255,.05));
+    background-size:220% 100%;animation:shim 1.5s linear infinite}
+  .skel i{height:38px}
+  .skel u{width:62%}
+  @keyframes shim{from{background-position:180% 0}to{background-position:-80% 0}}
+
+  /* ---------- 홈: 추천 4종 ---------- */
+  .hl-grid{display:grid;gap:14px;perspective:1000px}
+  @media(min-width:640px){.hl-grid{grid-template-columns:1fr 1fr}}
+  @media(min-width:1000px){.hl-grid{grid-template-columns:repeat(4,1fr)}}
+  .hl-grid a.card{padding:18px 17px 16px;border-radius:18px}
+  .hl-grid .ico{width:38px;height:38px;border-radius:11px;margin-bottom:12px}
+  .hl-grid .ico svg{width:19px;height:19px}
+  .hl-grid .name{font-size:14.5px;margin-bottom:5px}
+  .hl-grid .desc{font-size:12.4px;line-height:1.6;margin-bottom:12px}
+  .hl-grid .tag{font-size:10.5px}
+
+  /* ---------- 홈: 일지 미리보기 ---------- */
+  .log-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .log-list a{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:14px;text-decoration:none;color:inherit;
+    background:rgba(255,255,255,.028);border:1px solid rgba(255,255,255,.075);
+    transition:border-color .25s,background .25s,transform .25s}
+  .log-list a:hover{border-color:rgba(var(--p1rgb),.35);background:rgba(255,255,255,.055);transform:translateX(3px)}
+  .log-list time{flex:none;font-size:11.5px;letter-spacing:.04em;color:rgba(var(--p1rgb),.95);font-variant-numeric:tabular-nums;
+    min-width:78px}
+  .log-list b{font-size:13.5px;font-weight:650;color:#eaf0ff;letter-spacing:-.01em}
+  .log-list span{display:block;font-size:11.8px;color:#8d98b9;margin-top:2px}
+  .log-more{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:13px;color:#b9c6e6;
+    text-decoration:none;border-bottom:1px solid rgba(185,198,230,.35);padding-bottom:1px}
+  .log-more:hover{color:#fff;border-color:#fff}
+
+  /* ---------- 필터 ---------- */
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+  .filters button{display:inline-flex;align-items:center;gap:7px;cursor:pointer;font-family:inherit;
+    padding:8px 14px;border-radius:999px;font-size:12.8px;font-weight:600;color:#9dabce;
+    background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09);
+    transition:color .25s,background .25s,border-color .25s,transform .2s}
+  .filters button:hover{color:#e7edff;border-color:rgba(var(--p1rgb),.35);transform:translateY(-1px)}
+  .filters button em{font-style:normal;font-size:10.8px;color:#7d89aa;font-variant-numeric:tabular-nums}
+  .filters button.is-on{color:#08101c;background:linear-gradient(120deg,var(--p1),var(--p2) 62%,var(--p3));
+    border-color:transparent;box-shadow:0 8px 24px -16px rgba(var(--p2rgb),.95)}
+  .filters button.is-on em{color:rgba(8,16,28,.62)}
+  .cell[hidden]{display:none}
+  .grid.flip{animation:gridFade .35s ease both}
+  @keyframes gridFade{from{opacity:.35;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  /* ---------- 카드 클릭 안내 ---------- */
+  a.card[data-tool]{cursor:pointer}
+  .is-click{cursor:pointer}
+
+  /* ---------- 타임라인 ---------- */
+  .tl{list-style:none;margin:26px 0 0;padding:0;position:relative}
+  .tl::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:2px;border-radius:2px;
+    background:linear-gradient(180deg,rgba(var(--p1rgb),.95),rgba(var(--p2rgb),.75) 42%,rgba(var(--p3rgb),.55) 74%,rgba(var(--p3rgb),0));
+    box-shadow:0 0 18px rgba(var(--p2rgb),.5)}
+  .tl-item{--a:var(--p1rgb);position:relative;padding:0 0 20px 40px}
+  .tl-item::before{content:"";position:absolute;left:5px;top:9px;width:14px;height:14px;border-radius:50%;
+    background:radial-gradient(circle at 40% 34%,#fff,rgba(var(--a),1) 44%,rgba(var(--a),.25) 72%);
+    box-shadow:0 0 0 3px rgba(5,7,14,.92),0 0 18px rgba(var(--a),.85)}
+  .tl-item.now::before{animation:tlPing 2.6s ease-out infinite}
+  @keyframes tlPing{0%{box-shadow:0 0 0 3px rgba(5,7,14,.92),0 0 18px rgba(var(--a),.85),0 0 0 0 rgba(var(--a),.5)}
+    70%{box-shadow:0 0 0 3px rgba(5,7,14,.92),0 0 18px rgba(var(--a),.6),0 0 0 14px rgba(var(--a),0)}
+    100%{box-shadow:0 0 0 3px rgba(5,7,14,.92),0 0 18px rgba(var(--a),.6),0 0 0 0 rgba(var(--a),0)}}
+  .tl-card{padding:15px 17px;border-radius:16px;
+    background:linear-gradient(158deg,rgba(var(--a),.14),rgba(var(--a),.03) 42%,rgba(255,255,255,.014)),rgba(9,12,22,.5);
+    border:1px solid rgba(var(--a),.18);
+    box-shadow:0 20px 50px -44px #000,inset 0 1px 0 rgba(255,255,255,.06);
+    transition:border-color .3s,transform .3s,box-shadow .35s}
+  .tl-card:hover{border-color:rgba(var(--a),.42);transform:translateY(-2px);
+    box-shadow:0 26px 56px -44px #000,0 0 46px -30px rgba(var(--a),.9),inset 0 1px 0 rgba(255,255,255,.08)}
+  .tl-card time{font-size:11px;letter-spacing:.1em;color:rgba(var(--a),.95);font-variant-numeric:tabular-nums}
+  .tl-card h3{margin:4px 0 6px;font-size:15.5px;font-weight:700;letter-spacing:-.015em;color:#f2f6ff}
+  .tl-card p{margin:0;font-size:12.9px;line-height:1.68;color:#9aa5c6}
+  .tl-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .tl-tags span{font-size:10.5px;color:#93a0c2;border:1px solid rgba(255,255,255,.1);
+    padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.03)}
+  .tl-foot{margin-top:6px;font-size:12.5px;color:#7f8aab}
+  @media(min-width:900px){
+    .tl::before{left:50%;transform:translateX(-1px)}
+    .tl-item{width:50%;padding:0 34px 24px 0}
+    .tl-item:nth-child(even){margin-left:50%;padding:0 0 24px 34px}
+    .tl-item::before{left:auto;right:-7px;top:20px}
+    .tl-item:nth-child(even)::before{left:-7px;right:auto}
+  }
+
+  /* ---------- 놀이터 ---------- */
+  .lab-grid{display:grid;gap:16px}
+  @media(min-width:820px){.lab-grid{grid-template-columns:1fr 1fr}}
+  .lab-card{position:relative;padding:20px 20px 18px;border-radius:20px;
+    background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.018) 58%),rgba(9,12,22,.52);
+    border:1px solid rgba(255,255,255,.09);box-shadow:0 22px 54px -46px #000,inset 0 1px 0 rgba(255,255,255,.07)}
+  .lab-card.wide{grid-column:1/-1}
+  .lab-card h3{margin:0 0 5px;font-size:15px;font-weight:700;letter-spacing:-.015em;color:#f1f5ff;
+    display:flex;align-items:center;gap:8px}
+  .lab-card h3 svg{width:18px;height:18px;color:rgba(var(--p1rgb),1)}
+  .lab-card p{margin:0 0 15px;font-size:12.7px;line-height:1.68;color:#909cbe}
+  .lab-card p:last-child{margin-bottom:0}
+  .lab-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .lab-status{font-size:12px;color:#8fe6c4;font-variant-numeric:tabular-nums}
+  .lab-sub{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8b97b9;margin:16px 0 8px}
+  .themes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .swatch{display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:12px;cursor:pointer;
+    font-family:inherit;font-size:12.4px;font-weight:600;color:#c7d1ec;text-align:left;
+    background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.085);
+    transition:border-color .25s,background .25s,color .25s,transform .2s}
+  .swatch:hover{transform:translateY(-1px);color:#fff}
+  .swatch i{width:22px;height:22px;border-radius:7px;flex:none;
+    background:linear-gradient(135deg,var(--sw1),var(--sw2));
+    box-shadow:0 0 14px -3px var(--sw2),inset 0 1px 0 rgba(255,255,255,.4)}
+  .swatch.is-on{color:#fff;border-color:rgba(var(--p1rgb),.55);background:rgba(var(--p1rgb),.1);
+    box-shadow:0 0 24px -18px rgba(var(--p1rgb),1)}
+  .seg{display:inline-flex;padding:3px;border-radius:12px;gap:2px;margin-right:8px;
+    background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.085)}
+  .seg button{padding:6px 12px;border-radius:9px;border:0;background:transparent;cursor:pointer;
+    font-family:inherit;font-size:12px;font-weight:600;color:#9aa6c8;transition:background .25s,color .25s}
+  .seg button:hover{color:#e7edff}
+  .seg button.is-on{color:#08101c;background:linear-gradient(120deg,var(--p1),var(--p2))}
+  kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;
+    padding:1px 6px;border-radius:5px;background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.15);color:#dfe7ff;white-space:nowrap}
+
+  /* ---------- 상세 모달 ---------- */
+  body.modal-open{overflow:hidden}
+  .modal{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:16px}
+  .modal[hidden]{display:none}
+  .modal-back{position:absolute;inset:0;background:rgba(3,4,10,.74);
+    backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);animation:fadeIn .28s both}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  .modal-card{position:relative;width:min(580px,100%);max-height:min(86svh,780px);overflow:auto;
+    overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+    padding:26px 24px 22px;border-radius:24px;
+    background:
+      radial-gradient(420px 200px at 88% -8%,rgba(var(--a),.22),transparent 70%),
+      linear-gradient(160deg,rgba(var(--a),.13),rgba(255,255,255,.02) 46%),rgba(9,12,22,.94);
+    border:1px solid rgba(var(--a),.3);
+    box-shadow:0 50px 120px -60px #000,0 0 90px -46px rgba(var(--a),.9),inset 0 1px 0 rgba(255,255,255,.09);
+    animation:pop .32s cubic-bezier(.2,.8,.3,1) both}
+  @keyframes pop{from{opacity:0;transform:translateY(16px) scale(.975)}to{opacity:1;transform:none}}
+  .modal-x{position:absolute;right:14px;top:14px;width:34px;height:34px;border-radius:11px;cursor:pointer;
+    display:grid;place-items:center;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);
+    color:#cbd6f2;font-family:inherit;font-size:15px;line-height:1;transition:background .2s,transform .2s}
+  .modal-x:hover{background:rgba(255,255,255,.12);transform:rotate(90deg)}
+  .m-top{display:flex;align-items:flex-start;gap:14px;padding-right:44px}
+  .m-ico{width:46px;height:46px;border-radius:13px;flex:none;display:grid;place-items:center;
+    color:rgba(var(--a),1);background:linear-gradient(155deg,rgba(var(--a),.28),rgba(var(--a),.06));
+    border:1px solid rgba(var(--a),.32);box-shadow:0 0 26px -8px rgba(var(--a),.8),inset 0 1px 0 rgba(255,255,255,.16)}
+  .m-ico svg{width:23px;height:23px}
+  .m-top h2{margin:0;font-size:19.5px;font-weight:750;letter-spacing:-.02em;color:#f6f8ff}
+  .m-top p{margin:3px 0 0;font-size:12.6px;color:#96a1c2}
+  .m-badges{display:flex;flex-wrap:wrap;gap:7px;margin:15px 0 0}
+  .m-badge{font-size:10.8px;letter-spacing:.04em;color:rgba(var(--a),1);padding:3px 9px;border-radius:999px;
+    border:1px solid rgba(var(--a),.3);background:rgba(var(--a),.08)}
+  .m-badge.uno{color:#ffd0a6;border-color:rgba(255,206,128,.3);background:rgba(255,206,128,.07)}
+  .m-sec{margin-top:18px}
+  .m-sec h4{margin:0 0 7px;font-size:10.8px;letter-spacing:.16em;text-transform:uppercase;color:#8b97b9;font-weight:600}
+  .m-sec p{margin:0;font-size:13.2px;line-height:1.72;color:#b3bdd9}
+  .m-sec ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+  .m-sec li{position:relative;padding-left:17px;font-size:12.8px;line-height:1.62;color:#a6b0cd}
+  .m-sec li::before{content:"";position:absolute;left:2px;top:8px;width:6px;height:6px;border-radius:2px;
+    background:linear-gradient(140deg,rgba(var(--a),1),rgba(var(--a),.35));transform:rotate(45deg);
+    box-shadow:0 0 8px rgba(var(--a),.7)}
+  .m-sec code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;
+    color:rgba(var(--a),1);background:rgba(var(--a),.1);border:1px solid rgba(var(--a),.24);
+    padding:1px 6px;border-radius:6px;white-space:nowrap}
+  .m-chips{display:flex;flex-wrap:wrap;gap:6px}
+  .m-chips span{font-size:11.3px;color:#a9b5d4;padding:4px 10px;border-radius:999px;
+    background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09)}
+  .m-cmds{display:flex;flex-wrap:wrap;gap:6px}
+  .m-cmds code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.3px;
+    color:rgba(var(--a),1);padding:4px 9px;border-radius:8px;white-space:nowrap;
+    background:rgba(var(--a),.09);border:1px solid rgba(var(--a),.24)}
+  .m-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.09)}
+  .m-actions .btn{flex:1 1 auto}
+  .m-note{margin:12px 0 0;font-size:11.5px;color:#7f8aab}
+
+  /* ---------- v3 반응형 ---------- */
+  @media(max-width:760px){
+    .nav{top:8px;padding:0 10px}
+    .nav-in{padding:7px 8px;border-radius:16px;flex-wrap:wrap;gap:6px}
+    .brand{order:1;padding:4px 6px 4px 3px}
+    .brand-txt{display:none}
+    .nav-tools{order:2;margin-left:auto}
+    .tabs{order:3;flex-basis:100%;padding-top:2px;gap:1px}
+    .tab{padding:7px 9px;font-size:12px}
+    .icon-btn{width:32px;height:32px;border-radius:10px}
+    #view-home > .hero{padding-top:140px}
+    .view > .sec:first-child,.view > section:first-of-type{padding-top:120px}
+    .live-sec{padding-top:64px}
+    .orb-scene{opacity:.32;right:-118px;top:-96px}
+    .stats{display:grid;grid-template-columns:1fr 1fr;gap:16px 22px}
+    .live-head{align-items:flex-start}
+    .tl-item{padding-left:36px}
+    .themes{grid-template-columns:1fr}
+    .modal{padding:10px}
+    .modal-card{padding:22px 18px 18px;border-radius:20px;max-height:88svh}
+    .m-actions .btn{flex:1 1 100%}
+  }
+  @media(max-width:700px){
+    .panel{backdrop-filter:none;-webkit-backdrop-filter:none}
+  }
 </style>
 </head>
 <body>
-<a class="skip" href="#work">본문으로 건너뛰기</a>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
 <div class="bar" id="bar" aria-hidden="true"></div>
 
 <div class="sky" aria-hidden="true">
@@ -699,8 +1071,33 @@
   <div class="veil"></div>
 </div>
 
-<main>
-  <header class="hero wrap">
+<nav class="nav" aria-label="페이지 이동">
+  <div class="nav-in">
+    <a class="brand" href="#home" aria-label="홈으로">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-txt">대나무뿡땅이</span>
+    </a>
+    <div class="tabs" aria-label="페이지">
+      <a class="tab" href="#home" data-view="home" aria-current="page">홈</a>
+      <a class="tab" href="#tools" data-view="tools">웹 도구</a>
+      <a class="tab" href="#bots" data-view="bots">디스코드 봇</a>
+      <a class="tab" href="#timeline" data-view="timeline">개발 일지</a>
+      <a class="tab" href="#lab" data-view="lab">놀이터</a>
+    </div>
+    <div class="nav-tools">
+      <button class="icon-btn" id="navMeteor" type="button" aria-label="유성우 소환" title="유성우 소환">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 3.5 6 11l3.5.6L8 20l7.5-7.6-3.6-.6Z"/><path d="M18.5 2.5 17 5.5M21 7l-2.6 1.2"/></svg>
+      </button>
+      <button class="icon-btn" id="navTheme" type="button" aria-label="테마 바꾸기" title="테마 바꾸기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17"/><path d="M12 12a8.5 8.5 0 0 0 8.5 8.5" opacity=".4"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+  <div class="view" id="view-home">
+<header class="hero wrap">
     <div class="hero-grid">
     <div class="hero-inner">
       <span class="eyebrow"><span class="pulse" aria-hidden="true"></span>지금은 스텔라이브 팬 도구 만드는 중</span>
@@ -712,7 +1109,7 @@
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.55v-2.1c-3.2.7-3.88-1.35-3.88-1.35-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.04 1.78 2.72 1.27 3.38.97.1-.75.4-1.27.73-1.56-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.18-1.49 3.14-1.18 3.14-1.18.63 1.59.24 2.76.12 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.26 5.69.41.36.78 1.06.78 2.14v3.17c0 .3.2.66.8.55A11.5 11.5 0 0 0 23.5 12A11.5 11.5 0 0 0 12 .5Z"/></svg>
           @panda-lror7l
         </a>
-        <a class="handle" href="#work">만든 것 10개</a>
+        <a class="handle" href="#tools">만든 것 10개</a>
       </div>
 
       <p class="intro">
@@ -722,7 +1119,7 @@
       </p>
 
       <div class="cta">
-        <a class="btn primary" href="#work">
+        <a class="btn primary" href="#tools">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/><path d="m17 15 4 3-4 3"/></svg>
           만든 것 보기
         </a>
@@ -730,6 +1127,10 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="7" width="17" height="12.5" rx="4"/><path d="M8.5 12.2h.01M15.5 12.2h.01M9.5 16.2h5"/><path d="M12 4v3"/><circle cx="12" cy="3" r="1.2"/></svg>
           디스코드 봇
         </a>
+        <button class="btn ghost" id="heroMeteor" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 3.5 6 11l3.5.6L8 20l7.5-7.6-3.6-.6Z"/><path d="M18.5 2.5 17 5.5M21 7l-2.6 1.2"/></svg>
+          유성우 소환
+        </button>
       </div>
 
       <div class="stats">
@@ -789,127 +1190,266 @@
     <div class="cue" aria-hidden="true"><span>Scroll</span><i></i></div>
   </header>
 
-  <section id="work" class="sec wrap">
-    <div class="sec-head reveal">
-      <span class="kicker">Projects</span>
-      <h2>만드는 것</h2>
-      <p>전부 혼자 만들고, 서버비 0원으로 굴러갑니다. 카드를 누르면 바로 열려요.</p>
+  <section id="live" class="sec wrap live-sec">
+    <div class="sec-head reveal live-head">
+      <div>
+        <span class="kicker">Live</span>
+        <h2>지금 스텔라이브</h2>
+        <p>치지직 생방과 카페 새 글을 그때그때 받아 옵니다. 비공식 API예요.</p>
+      </div>
+      <button class="refresh" id="liveRefresh" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4.5V10h-5.4"/></svg>
+        새로고침
+      </button>
     </div>
 
-    <div class="grid">
-      <article class="cell reveal" style="--a:169,229,255;--d:0ms;--sd:.2s">
-        <a class="card" href="https://panda-lror7l.github.io/stelnote/" target="_blank" rel="noopener">
+    <div class="live-grid">
+      <article class="panel reveal" id="liveOnAir" aria-live="polite" aria-busy="true">
+        <div class="panel-h"><span class="ping" aria-hidden="true"></span><b>생방 중</b><span class="cnt" id="liveCount">확인 중</span></div>
+        <div id="onAirBody"><div class="skel" aria-hidden="true"><i></i><i></i><i></i></div></div>
+      </article>
+
+      <article class="panel reveal" id="liveNotices" aria-live="polite" aria-busy="true">
+        <div class="panel-h"><span class="ping" aria-hidden="true" style="background:#ffb7d0;box-shadow:0 0 10px #ffb7d0"></span><b>최신 카페 글</b><span class="cnt" id="liveNoticeCount">확인 중</span></div>
+        <div id="noticeBody"><div class="skel" aria-hidden="true"><u></u><u></u><u></u></div></div>
+      </article>
+    </div>
+
+    <div class="live-foot">
+      <span id="liveStamp">불러오는 중…</span>
+      <a href="https://stelnote-api.stelnote.workers.dev/api" target="_blank" rel="noopener">API 살펴보기 ↗</a>
+    </div>
+  </section>
+
+
+  <section class="sec wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Picks</span>
+      <h2>먼저 볼 것</h2>
+      <p>처음 왔다면 이 네 개부터. 카드를 누르면 설명이 열립니다.</p>
+    </div>
+    <div class="hl-grid">
+      <article class="cell reveal" style="--a:169,229,255">
+        <a class="card" href="https://panda-lror7l.github.io/stelnote/" target="_blank" rel="noopener" data-tool="stelnote" aria-haspopup="dialog">
           <span class="sweep" aria-hidden="true"><i></i></span>
           <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H18a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6.5A1.5 1.5 0 0 1 5 19.5Z"/><path d="M8 3v18"/><path d="m14.4 8.2.8 1.7 1.8.3-1.3 1.3.3 1.8-1.6-.9-1.6.9.3-1.8-1.3-1.3 1.8-.3Z"/></svg></span>
           <h3 class="name">스텔 노트</h3>
-          <p class="desc">생일 D-DAY · 멤버 도감 · 입덕 연대기 · 링크 허브를 한 페이지에. 치지직 로그인을 붙이면 팔로우·구독 기록까지 보입니다.</p>
-          <span class="tag">비공식 팬 도구</span>
-          <span class="arrow" aria-hidden="true">↗</span>
+          <p class="desc">생일·기록·링크를 한 장에 모은 중심 사이트.</p>
+          <span class="tag">팬 사이트</span>
+          <span class="arrow" aria-hidden="true">›</span>
         </a>
       </article>
-
-      <article class="cell reveal" style="--a:173,151,243;--d:70ms;--sd:1.4s">
-        <a class="card" href="https://panda-lror7l.github.io/stellive-calendar/" target="_blank" rel="noopener">
-          <span class="sweep" aria-hidden="true"><i></i></span>
-          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="8.5" cy="14.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="12.5" cy="14.5" r="1.2" fill="currentColor" stroke="none"/></svg></span>
-          <h3 class="name">스텔라이브 캘린더</h3>
-          <p class="desc">생일·데뷔 기념일·굿즈 일정과 확정 방송을 내 캘린더에 자동으로 구독하는 iCalendar.</p>
-          <span class="tag">iCalendar</span>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </a>
-      </article>
-
-      <article class="cell reveal" style="--a:244,165,194;--d:140ms;--sd:2.6s">
-        <a class="card" href="https://panda-lror7l.github.io/stelnote-music/" target="_blank" rel="noopener">
-          <span class="sweep" aria-hidden="true"><i></i></span>
-          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6.5l10-2.3V16"/><circle cx="6.4" cy="18" r="2.6"/><circle cx="16.4" cy="16" r="2.6"/></svg></span>
-          <h3 class="name">테마별 뮤직 플레이어</h3>
-          <p class="desc">공식 유튜브에 올라온 곡을 테마·멤버별로 골라 듣는 미니 플레이어.</p>
-          <span class="tag">YouTube</span>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </a>
-      </article>
-
-      <article class="cell reveal" style="--a:126,231,196;--d:0ms;--sd:3.8s">
-        <a class="card" href="https://panda-lror7l.github.io/stel-song-finder/" target="_blank" rel="noopener">
+      <article class="cell reveal" style="--a:126,231,196">
+        <a class="card" href="https://panda-lror7l.github.io/stel-song-finder/" target="_blank" rel="noopener" data-tool="song-finder" aria-haspopup="dialog">
           <span class="sweep" aria-hidden="true"><i></i></span>
           <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.4 15.4 4.6 4.6"/><path d="M9 12.4V8.9l4-1v3.5"/><circle cx="7.9" cy="12.6" r="1.15"/></svg></span>
           <h3 class="name">노래 검색</h3>
-          <p class="desc">멤버가 부른 곡을 원곡·방송 기준으로 찾아 주는 검색 페이지.</p>
-          <span class="tag">YouTube Data API</span>
-          <span class="arrow" aria-hidden="true">↗</span>
+          <p class="desc">"이 곡 언제 불렀더라"를 바로 찾는 검색.</p>
+          <span class="tag">검색</span>
+          <span class="arrow" aria-hidden="true">›</span>
         </a>
       </article>
-
-      <article class="cell reveal" style="--a:255,206,128;--d:70ms;--sd:5s">
-        <a class="card" href="https://panda-lror7l.github.io/stel-monthly-live/" target="_blank" rel="noopener">
+      <article class="cell reveal" style="--a:173,151,243">
+        <a class="card" href="https://panda-lror7l.github.io/stellive-calendar/" target="_blank" rel="noopener" data-tool="calendar" aria-haspopup="dialog">
           <span class="sweep" aria-hidden="true"><i></i></span>
-          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4"/><path d="M4 20h16"/><rect x="7" y="12" width="3.2" height="5" rx="1"/><rect x="12.4" y="8.5" width="3.2" height="8.5" rx="1"/><rect x="17.8" y="14.5" width="3.2" height="2.5" rx="1"/></svg></span>
-          <h3 class="name">월별 방송 기록</h3>
-          <p class="desc">멤버별 월간 방송 시간을 모아 보는 기록 페이지.</p>
-          <span class="tag">개인용</span>
-          <span class="arrow" aria-hidden="true">↗</span>
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="8.5" cy="14.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="12.5" cy="14.5" r="1.2" fill="currentColor" stroke="none"/></svg></span>
+          <h3 class="name">일정 캘린더</h3>
+          <p class="desc">생일·기념일을 내 캘린더에 자동 구독.</p>
+          <span class="tag">iCalendar</span>
+          <span class="arrow" aria-hidden="true">›</span>
         </a>
       </article>
-
-      <article class="cell reveal" style="--a:160,196,255;--d:140ms;--sd:6.2s">
-        <a class="card" href="https://panda-lror7l.github.io/stelnote-tools/" target="_blank" rel="noopener">
-          <span class="sweep" aria-hidden="true"><i></i></span>
-          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></span>
-          <h3 class="name">도구 모음</h3>
-          <p class="desc">위 도구들을 한 페이지에 모아 둔 소개 페이지.</p>
-          <span class="tag">안내</span>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </a>
-      </article>
-
-      <article class="cell reveal" style="--a:255,176,110;--d:0ms;--sd:.9s">
-        <a class="card" href="https://github.com/panda-lror7l/stelnote-api" target="_blank" rel="noopener">
+      <article class="cell reveal" style="--a:255,176,110">
+        <a class="card" href="https://github.com/panda-lror7l/stelnote-api" target="_blank" rel="noopener" data-tool="api" aria-haspopup="dialog">
           <span class="sweep" aria-hidden="true"><i></i></span>
           <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 4.5 5.2 8.8a1.6 1.6 0 0 0 0 2.3L9.5 15.4"/><path d="m14.5 4.5 4.3 4.3a1.6 1.6 0 0 1 0 2.3L14.5 15.4"/><path d="M4 20h6.5l3-6H20"/><circle cx="20" cy="14" r="1.4" fill="currentColor" stroke="none"/></svg></span>
           <h3 class="name">스텔노트 API</h3>
-          <p class="desc">카페 공지·방송 상태·곡 목록을 돌려주는 공개 API. Cloudflare Workers로 돌아갑니다.</p>
-          <span class="tag">Cloudflare Workers</span>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </a>
-      </article>
-
-      <article class="cell reveal" style="--a:180,160,255;--d:70ms;--sd:2.1s">
-        <a class="card" href="https://github.com/panda-lror7l/stelnote-bot" target="_blank" rel="noopener">
-          <span class="sweep" aria-hidden="true"><i></i></span>
-          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8.6a6 6 0 1 0-12 0c0 4.2-1.4 5.6-1.4 5.6h14.8S18 12.8 18 8.6Z"/><path d="M10 18a2.2 2.2 0 0 0 4 0"/><path d="M12 2.6v1.6"/></svg></span>
-          <h3 class="name">알림 봇</h3>
-          <p class="desc">카페 공지와 치지직 생방송 시작을 디스코드로 알려주는 봇.</p>
-          <span class="tag">Discord</span>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </a>
-      </article>
-
-      <article class="cell reveal" style="--a:120,222,255;--d:140ms;--sd:3.3s">
-        <a class="card" href="https://github.com/panda-lror7l/stelnote-clip-bot" target="_blank" rel="noopener">
-          <span class="sweep" aria-hidden="true"><i></i></span>
-          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="5.5" width="18.4" height="13" rx="2.5"/><path d="M2.8 9.6h18.4M2.8 14.4h18.4M7.6 5.5v13M16.4 5.5v13"/></svg></span>
-          <h3 class="name">자동클립 수집 봇</h3>
-          <p class="desc">채팅 화력이 튀는 구간을 찾아 다시보기 하이라이트 시점을 알려줍니다.</p>
-          <span class="tag">Discord</span>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </a>
-      </article>
-
-      <article class="cell reveal" style="--a:150,240,190;--d:0ms;--sd:4.5s">
-        <a class="card" href="https://github.com/panda-lror7l/naver-cafe-discord-watch" target="_blank" rel="noopener">
-          <span class="sweep" aria-hidden="true"><i></i></span>
-          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.3"/><circle cx="6" cy="18" r="2.3"/><circle cx="18" cy="12" r="2.3"/><path d="M6 8.3v7.4"/><path d="M8.2 6.9A5.5 5.5 0 0 1 15.7 12"/><path d="M8.2 17.1A5.5 5.5 0 0 0 15.7 12"/></svg></span>
-          <h3 class="name">카페 → 디스코드 알림 템플릿</h3>
-          <p class="desc">네이버 카페 특정 작성자의 새 글을 디스코드로 보내는 GitHub Actions 템플릿. 누구나 복사해서 쓸 수 있게 공개해 뒀습니다.</p>
-          <span class="tag">GitHub Actions</span>
-          <span class="arrow" aria-hidden="true">↗</span>
+          <p class="desc">공지·생방 상태를 JSON으로 돌려주는 공개 API.</p>
+          <span class="tag">Open API</span>
+          <span class="arrow" aria-hidden="true">›</span>
         </a>
       </article>
     </div>
   </section>
 
-  <section id="bots" class="sec wrap">
+
+  <section class="sec wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Log</span>
+      <h2>개발 일지</h2>
+      <p>11월 말 첫 저장소에서 지금까지, 만든 것들이 늘어난 순서.</p>
+    </div>
+    <ol class="log-list reveal">
+      <li><a href="#timeline" data-go="timeline"><time>2026.12.13</time><span><b>API와 봇을 공개로</b><span>키 없이 부를 수 있는 스텔노트 API와 알림 봇.</span></span></a></li>
+      <li><a href="#timeline" data-go="timeline"><time>2026.12.09</time><span><b>노래찾기와 월별 기록</b><span>찾기 힘들던 곡과 방송 시간을 따로 꺼냄.</span></span></a></li>
+      <li><a href="#timeline" data-go="timeline"><time>2026.11.30</time><span><b>첫 저장소, 카페 알림</b><span>카페 새 글을 디스코드로 보내는 첫 자동화.</span></span></a></li>
+    </ol>
+    <a class="log-more reveal" href="#timeline" data-go="timeline">전체 일지 보기 →</a>
+  </section>
+
+  </div>
+
+  <div class="view" id="view-tools" hidden>
+
+  <section class="sec wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Projects</span>
+      <h2>만든 것</h2>
+      <p>전부 혼자 만들고, 서버비 0원으로 굴러갑니다. 카드를 누르면 만든 이유와 기능이 열립니다.</p>
+    </div>
+
+    <div class="filters reveal" role="group" aria-label="카테고리 필터">
+      <button type="button" data-filter="all" class="is-on" aria-pressed="true">전체 <em>10</em></button>
+      <button type="button" data-filter="fan" aria-pressed="false">팬 사이트 <em>4</em></button>
+      <button type="button" data-filter="cal" aria-pressed="false">캘린더·뮤직 <em>2</em></button>
+      <button type="button" data-filter="api" aria-pressed="false">API·자동화 <em>4</em></button>
+    </div>
+
+    <div class="grid">
+
+      <article class="cell reveal" data-cat="fan" style="--a:169,229,255;--d:0ms;--sd:.2s">
+        <a class="card" href="https://panda-lror7l.github.io/stelnote/" target="_blank" rel="noopener" data-tool="stelnote" aria-haspopup="dialog">
+          <span class="sweep" aria-hidden="true"><i></i></span>
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H18a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6.5A1.5 1.5 0 0 1 5 19.5Z"/><path d="M8 3v18"/><path d="m14.4 8.2.8 1.7 1.8.3-1.3 1.3.3 1.8-1.6-.9-1.6.9.3-1.8-1.3-1.3 1.8-.3Z"/></svg></span>
+          <h3 class="name">스텔 노트</h3>
+          <p class="desc">생일 D-DAY · 멤버 도감 · 입덕 연대기 · 링크 허브를 한 페이지에. 치지직 로그인을 붙이면 팔로우·구독 기록까지 보입니다.</p>
+          <span class="tag">비공식 팬 도구</span>
+          <span class="arrow" aria-hidden="true">›</span>
+        </a>
+      </article>
+
+      <article class="cell reveal" data-cat="cal" style="--a:173,151,243;--d:70ms;--sd:1.4s">
+        <a class="card" href="https://panda-lror7l.github.io/stellive-calendar/" target="_blank" rel="noopener" data-tool="calendar" aria-haspopup="dialog">
+          <span class="sweep" aria-hidden="true"><i></i></span>
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="8.5" cy="14.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="12.5" cy="14.5" r="1.2" fill="currentColor" stroke="none"/></svg></span>
+          <h3 class="name">스텔라이브 캘린더</h3>
+          <p class="desc">생일·데뷔 기념일·굿즈 일정과 확정 방송을 내 캘린더에 자동으로 구독하는 iCalendar.</p>
+          <span class="tag">iCalendar</span>
+          <span class="arrow" aria-hidden="true">›</span>
+        </a>
+      </article>
+
+      <article class="cell reveal" data-cat="cal" style="--a:244,165,194;--d:140ms;--sd:2.6s">
+        <a class="card" href="https://panda-lror7l.github.io/stelnote-music/" target="_blank" rel="noopener" data-tool="music" aria-haspopup="dialog">
+          <span class="sweep" aria-hidden="true"><i></i></span>
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6.5l10-2.3V16"/><circle cx="6.4" cy="18" r="2.6"/><circle cx="16.4" cy="16" r="2.6"/></svg></span>
+          <h3 class="name">테마별 뮤직 플레이어</h3>
+          <p class="desc">공식 유튜브에 올라온 곡을 테마·멤버별로 골라 듣는 미니 플레이어.</p>
+          <span class="tag">YouTube</span>
+          <span class="arrow" aria-hidden="true">›</span>
+        </a>
+      </article>
+
+      <article class="cell reveal" data-cat="fan" style="--a:126,231,196;--d:0ms;--sd:3.8s">
+        <a class="card" href="https://panda-lror7l.github.io/stel-song-finder/" target="_blank" rel="noopener" data-tool="song-finder" aria-haspopup="dialog">
+          <span class="sweep" aria-hidden="true"><i></i></span>
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.4 15.4 4.6 4.6"/><path d="M9 12.4V8.9l4-1v3.5"/><circle cx="7.9" cy="12.6" r="1.15"/></svg></span>
+          <h3 class="name">노래 검색</h3>
+          <p class="desc">멤버가 부른 곡을 원곡·방송 기준으로 찾아 주는 검색 페이지.</p>
+          <span class="tag">YouTube Data API</span>
+          <span class="arrow" aria-hidden="true">›</span>
+        </a>
+      </article>
+
+      <article class="cell reveal" data-cat="fan" style="--a:255,206,128;--d:70ms;--sd:5s">
+        <a class="card" href="https://panda-lror7l.github.io/stel-monthly-live/" target="_blank" rel="noopener" data-tool="monthly-live" aria-haspopup="dialog">
+          <span class="sweep" aria-hidden="true"><i></i></span>
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4"/><path d="M4 20h16"/><rect x="7" y="12" width="3.2" height="5" rx="1"/><rect x="12.4" y="8.5" width="3.2" height="8.5" rx="1"/><rect x="17.8" y="14.5" width="3.2" height="2.5" rx="1"/></svg></span>
+          <h3 class="name">월별 방송 기록</h3>
+          <p class="desc">멤버별 월간 방송 시간을 모아 보는 기록 페이지.</p>
+          <span class="tag">개인용</span>
+          <span class="arrow" aria-hidden="true">›</span>
+        </a>
+      </article>
+
+      <article class="cell reveal" data-cat="fan" style="--a:160,196,255;--d:140ms;--sd:6.2s">
+        <a class="card" href="https://panda-lror7l.github.io/stelnote-tools/" target="_blank" rel="noopener" data-tool="tools" aria-haspopup="dialog">
+          <span class="sweep" aria-hidden="true"><i></i></span>
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></span>
+          <h3 class="name">도구 모음</h3>
+          <p class="desc">위 도구들을 한 페이지에 모아 둔 소개 페이지.</p>
+          <span class="tag">안내</span>
+          <span class="arrow" aria-hidden="true">›</span>
+        </a>
+      </article>
+
+      <article class="cell reveal" data-cat="api" style="--a:255,176,110;--d:0ms;--sd:.9s">
+        <a class="card" href="https://github.com/panda-lror7l/stelnote-api" target="_blank" rel="noopener" data-tool="api" aria-haspopup="dialog">
+          <span class="sweep" aria-hidden="true"><i></i></span>
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 4.5 5.2 8.8a1.6 1.6 0 0 0 0 2.3L9.5 15.4"/><path d="m14.5 4.5 4.3 4.3a1.6 1.6 0 0 1 0 2.3L14.5 15.4"/><path d="M4 20h6.5l3-6H20"/><circle cx="20" cy="14" r="1.4" fill="currentColor" stroke="none"/></svg></span>
+          <h3 class="name">스텔노트 API</h3>
+          <p class="desc">카페 공지·방송 상태·곡 목록을 돌려주는 공개 API. Cloudflare Workers로 돌아갑니다.</p>
+          <span class="tag">Cloudflare Workers</span>
+          <span class="arrow" aria-hidden="true">›</span>
+        </a>
+      </article>
+
+      <article class="cell reveal" data-cat="api" style="--a:180,160,255;--d:70ms;--sd:2.1s">
+        <a class="card" href="https://github.com/panda-lror7l/stelnote-bot" target="_blank" rel="noopener" data-tool="bot-alert" aria-haspopup="dialog">
+          <span class="sweep" aria-hidden="true"><i></i></span>
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8.6a6 6 0 1 0-12 0c0 4.2-1.4 5.6-1.4 5.6h14.8S18 12.8 18 8.6Z"/><path d="M10 18a2.2 2.2 0 0 0 4 0"/><path d="M12 2.6v1.6"/></svg></span>
+          <h3 class="name">알림 봇</h3>
+          <p class="desc">카페 공지와 치지직 생방송 시작을 디스코드로 알려주는 봇.</p>
+          <span class="tag">Discord</span>
+          <span class="arrow" aria-hidden="true">›</span>
+        </a>
+      </article>
+
+      <article class="cell reveal" data-cat="api" style="--a:120,222,255;--d:140ms;--sd:3.3s">
+        <a class="card" href="https://github.com/panda-lror7l/stelnote-clip-bot" target="_blank" rel="noopener" data-tool="clip-bot" aria-haspopup="dialog">
+          <span class="sweep" aria-hidden="true"><i></i></span>
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="5.5" width="18.4" height="13" rx="2.5"/><path d="M2.8 9.6h18.4M2.8 14.4h18.4M7.6 5.5v13M16.4 5.5v13"/></svg></span>
+          <h3 class="name">자동클립 수집 봇</h3>
+          <p class="desc">채팅 화력이 튀는 구간을 찾아 다시보기 하이라이트 시점을 알려줍니다.</p>
+          <span class="tag">Discord</span>
+          <span class="arrow" aria-hidden="true">›</span>
+        </a>
+      </article>
+
+      <article class="cell reveal" data-cat="api" style="--a:150,240,190;--d:0ms;--sd:4.5s">
+        <a class="card" href="https://github.com/panda-lror7l/naver-cafe-discord-watch" target="_blank" rel="noopener" data-tool="cafe-watch" aria-haspopup="dialog">
+          <span class="sweep" aria-hidden="true"><i></i></span>
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.3"/><circle cx="6" cy="18" r="2.3"/><circle cx="18" cy="12" r="2.3"/><path d="M6 8.3v7.4"/><path d="M8.2 6.9A5.5 5.5 0 0 1 15.7 12"/><path d="M8.2 17.1A5.5 5.5 0 0 0 15.7 12"/></svg></span>
+          <h3 class="name">카페 → 디스코드 알림 템플릿</h3>
+          <p class="desc">네이버 카페 특정 작성자의 새 글을 디스코드로 보내는 GitHub Actions 템플릿. 누구나 복사해서 쓸 수 있게 공개해 뒀습니다.</p>
+          <span class="tag">GitHub Actions</span>
+          <span class="arrow" aria-hidden="true">›</span>
+        </a>
+      </article>
+    </div>
+
+    <p class="bots-foot reveal">모두 팬이 개인적으로 만든 <strong style="color:#a9b3d2;font-weight:600">비공식</strong> 도구이고, 스텔라이브와는 관계가 없습니다. 원문과 권리는 각 원저작자에게 있습니다.</p>
+  </section>
+
+
+    <div class="sec-head reveal">
+      <span class="kicker">Stack</span>
+      <h2>쓰는 것</h2>
+    </div>
+    <div class="stack">
+      <div class="tech reveal" style="--d:0ms">
+        <span class="dot2" aria-hidden="true"></span>
+        <div><b>HTML · CSS · JavaScript</b><span>대부분의 페이지는 라이브러리 없이 직접 씁니다</span></div>
+      </div>
+      <div class="tech reveal" style="--d:60ms">
+        <span class="dot2" aria-hidden="true"></span>
+        <div><b>Cloudflare Workers + KV</b><span>봇과 API</span></div>
+      </div>
+      <div class="tech reveal" style="--d:120ms">
+        <span class="dot2" aria-hidden="true"></span>
+        <div><b>Python</b><span>수집 스크립트</span></div>
+      </div>
+      <div class="tech reveal" style="--d:180ms">
+        <span class="dot2" aria-hidden="true"></span>
+        <div><b>GitHub Actions · GitHub Pages</b><span>자동 실행과 배포</span></div>
+      </div>
+    </div>
+  
+  </div>
+
+  <div class="view" id="view-bots" hidden>
+    <section class="sec wrap">
+
     <div class="sec-head reveal">
       <span class="kicker">Discord Bots</span>
       <h2>디스코드 봇</h2>
@@ -917,7 +1457,7 @@
     </div>
 
     <div class="bots">
-      <article class="bot reveal" style="--a:180,160,255;--d:0ms;--sd:1.2s">
+      <article class="bot reveal is-click" data-tool="bot-alert" aria-haspopup="dialog" style="--a:180,160,255;--d:0ms;--sd:1.2s">
         <span class="sweep" aria-hidden="true"><i></i></span>
         <div class="bot-top">
           <span class="bot-ava" aria-hidden="true">
@@ -953,6 +1493,10 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
             봇 초대
           </a>
+          <button class="btn ghost sm" type="button" data-tool="bot-alert">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6h.01"/></svg>
+            상세 보기
+          </button>
           <a class="btn ghost sm" href="https://github.com/panda-lror7l/stelnote-bot" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.55v-2.1c-3.2.7-3.88-1.35-3.88-1.35-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.04 1.78 2.72 1.27 3.38.97.1-.75.4-1.27.73-1.56-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.18-1.49 3.14-1.18 3.14-1.18.63 1.59.24 2.76.12 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.26 5.69.41.36.78 1.06.78 2.14v3.17c0 .3.2.66.8.55A11.5 11.5 0 0 0 23.5 12A11.5 11.5 0 0 0 12 .5Z"/></svg>
             GitHub
@@ -961,7 +1505,7 @@
         <p class="bot-note">초대 권한은 웹훅 관리 · 채널 보기 · 메시지 보내기 · 링크 임베드 네 가지뿐입니다.</p>
       </article>
 
-      <article class="bot reveal" style="--a:120,222,255;--d:90ms;--sd:4.4s">
+      <article class="bot reveal is-click" data-tool="clip-bot" aria-haspopup="dialog" style="--a:120,222,255;--d:90ms;--sd:4.4s">
         <span class="sweep" aria-hidden="true"><i></i></span>
         <div class="bot-top">
           <span class="bot-ava" aria-hidden="true">
@@ -994,6 +1538,10 @@
           </div>
         </div>
         <div class="bot-actions">
+          <button class="btn ghost sm" type="button" data-tool="clip-bot">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6h.01"/></svg>
+            상세 보기
+          </button>
           <a class="btn ghost sm" href="https://github.com/panda-lror7l/stelnote-clip-bot" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.55v-2.1c-3.2.7-3.88-1.35-3.88-1.35-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.04 1.78 2.72 1.27 3.38.97.1-.75.4-1.27.73-1.56-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.18-1.49 3.14-1.18 3.14-1.18.63 1.59.24 2.76.12 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.26 5.69.41.36.78 1.06.78 2.14v3.17c0 .3.2.66.8.55A11.5 11.5 0 0 0 23.5 12A11.5 11.5 0 0 0 12 .5Z"/></svg>
             GitHub
@@ -1004,34 +1552,179 @@
     </div>
 
     <p class="bots-foot reveal">두 봇 모두 팬이 개인적으로 만든 <strong style="color:#a9b3d2;font-weight:600">비공식</strong> 봇이고, 스텔라이브와는 관계가 없습니다. 공지·방송 정보의 원문과 권리는 각 원저작자에게 있습니다.</p>
-  </section>
+  
+    </section>
+  </div>
 
-  <section id="stack" class="sec wrap">
+  <div class="view" id="view-timeline" hidden>
+
+  <section class="sec wrap">
     <div class="sec-head reveal">
-      <span class="kicker">Stack</span>
-      <h2>쓰는 것</h2>
+      <span class="kicker">Timeline</span>
+      <h2>개발 일지</h2>
+      <p>필요한 게 없으면 직접 만들기로 한 날부터, 지금까지.</p>
     </div>
-    <div class="stack">
-      <div class="tech reveal" style="--d:0ms">
-        <span class="dot2" aria-hidden="true"></span>
-        <div><b>HTML · CSS · JavaScript</b><span>대부분의 페이지는 라이브러리 없이 직접 씁니다</span></div>
-      </div>
-      <div class="tech reveal" style="--d:60ms">
-        <span class="dot2" aria-hidden="true"></span>
-        <div><b>Cloudflare Workers + KV</b><span>봇과 API</span></div>
-      </div>
-      <div class="tech reveal" style="--d:120ms">
-        <span class="dot2" aria-hidden="true"></span>
-        <div><b>Python</b><span>수집 스크립트</span></div>
-      </div>
-      <div class="tech reveal" style="--d:180ms">
-        <span class="dot2" aria-hidden="true"></span>
-        <div><b>GitHub Actions · GitHub Pages</b><span>자동 실행과 배포</span></div>
-      </div>
+
+    <ol class="tl">
+      <li class="tl-item reveal" style="--a:169,229,255">
+        <div class="tl-card">
+          <time datetime="2026-11-30">2026.11.30</time>
+          <h3>첫 저장소, 카페 알림</h3>
+          <p>GitHub 계정 <b>@panda-lror7l</b>을 열고 첫 저장소 <code>tabi-cafe-watch</code>를 만들었습니다. 타비 카페에 새 글이 올라오면 디스코드로 알려 주는, 첫 자동화였어요. 서버비 0원으로 굴리는 습관도 여기서 시작했습니다.</p>
+          <div class="tl-tags"><span>GitHub Actions</span><span>네이버 카페</span><span>Discord</span></div>
+        </div>
+      </li>
+      <li class="tl-item reveal" style="--a:173,151,243">
+        <div class="tl-card">
+          <time datetime="2026-12-01">2026.12.01</time>
+          <h3>첫 팬 도구 두 개</h3>
+          <p>일정 캘린더와 테마별 뮤직 플레이어를 같은 날 냈습니다. 공식 프로필로 확인한 생일 14명·기념일·굿즈 일정은 <code>.ics</code> 구독으로, 공식 유튜브 76곡은 테마별 플레이어로 정리했습니다.</p>
+          <div class="tl-tags"><span>iCalendar</span><span>YouTube</span><span>GitHub Pages</span></div>
+        </div>
+      </li>
+      <li class="tl-item reveal" style="--a:244,165,194">
+        <div class="tl-card">
+          <time datetime="2026-12-01">2026.12.01</time>
+          <h3>스텔 노트가 이름을 얻다</h3>
+          <p>흩어져 있던 도구들을 한 페이지로 모은 올인원 포털이 <b>스텔 노트</b>가 됐습니다. 멤버 15명 프로필, 생일 D-DAY, 입덕 연대기, 링크 허브까지. 이름은 공식으로 보이지 않게 스텔라이브가 아니라 스텔노트로 지었습니다.</p>
+          <div class="tl-tags"><span>StelNote</span><span>15명 도감</span></div>
+        </div>
+      </li>
+      <li class="tl-item reveal" style="--a:126,231,196">
+        <div class="tl-card">
+          <time datetime="2026-12-03">2026.12.03</time>
+          <h3>치지직과 연결</h3>
+          <p>로그인하면 내 팔로우·구독 기록이 보이도록 붙였습니다. 공식 API에 없는 값은 비공식 <code>profile-card</code> 응답을 써서 채웠고, 없는 값(후원 금액)은 아예 표시하지 않는 쪽을 골랐습니다.</p>
+          <div class="tl-tags"><span>치지직</span><span>로그인 연동</span></div>
+        </div>
+      </li>
+      <li class="tl-item reveal" style="--a:160,196,255">
+        <div class="tl-card">
+          <time datetime="2026-12-05">2026.12.05</time>
+          <h3>이름과 주소를 한 줄로</h3>
+          <p>저장소 이름을 <code>stelnote</code>·<code>stelnote-music</code>·<code>stelnote-tools</code>로 통일하고, 홈 화면에 추가하는 PWA와 관리자 모드를 붙였습니다. "공식 도구처럼 보이면 안 된다"는 기준으로 표기까지 다시 손봤습니다.</p>
+          <div class="tl-tags"><span>PWA</span><span>관리자 모드</span><span>이름 정리</span></div>
+        </div>
+      </li>
+      <li class="tl-item reveal" style="--a:255,206,128">
+        <div class="tl-card">
+          <time datetime="2026-12-09">2026.12.09</time>
+          <h3>노래찾기</h3>
+          <p>다시보기를 뒤져 곡을 찾는 게 지겨워서 검색 사이트를 따로 만들었습니다. YouTube Data API로 멤버·원곡·방송을 기준으로 찾고, 매일 새벽에 자동으로 갱신됩니다.</p>
+          <div class="tl-tags"><span>YouTube Data API</span><span>GitHub Actions</span></div>
+        </div>
+      </li>
+      <li class="tl-item reveal" style="--a:255,176,110">
+        <div class="tl-card">
+          <time datetime="2026-12-10">2026.12.10</time>
+          <h3>월별 방송 기록</h3>
+          <p>이번 달에 라이브를 얼마나 했는지 보고 싶어서 개인용 사이트를 하나 더 만들었습니다. 37개월치 공개 다시보기로 월간 랭킹·일별 히트맵·누적 추이를 그립니다. 검색에는 노출되지 않게 막아 뒀습니다.</p>
+          <div class="tl-tags"><span>VOD 수집</span><span>히트맵</span></div>
+        </div>
+      </li>
+      <li class="tl-item reveal" style="--a:180,160,255">
+        <div class="tl-card">
+          <time datetime="2026-12-13">2026.12.13</time>
+          <h3>API와 봇을 공개로</h3>
+          <p>사이트마다 같은 데이터를 각자 긁으면 느리고 자주 깨져서, 한 곳에서 정리해 JSON으로 내주는 <b>스텔노트 API</b>를 열었습니다. 같은 날 카페 공지·생방 알림 봇도 카페에 배포할 수 있게 만들었습니다.</p>
+          <div class="tl-tags"><span>Cloudflare Workers</span><span>Open API</span><span>Discord 봇</span></div>
+        </div>
+      </li>
+      <li class="tl-item reveal" style="--a:120,222,255">
+        <div class="tl-card">
+          <time datetime="2026-12-14">2026.12.14</time>
+          <h3>자동클립 수집 봇 (베타)</h3>
+          <p>15명 방송의 채팅을 10초 단위로 세다가 크게 터진 구간을 찾아, 방종 뒤 다시보기 하이라이트 시점으로 알려 주는 봇을 붙였습니다. 처음엔 ㅋㅋ만 세다가, 활발한 채팅과 <code>?</code>가 몰리는 순간까지 잡도록 기준을 넓혔습니다.</p>
+          <div class="tl-tags"><span>채팅 화력 감지</span><span>SillyDev</span></div>
+        </div>
+      </li>
+      <li class="tl-item reveal" style="--a:150,240,190">
+        <div class="tl-card">
+          <time datetime="2026-12-16">2026.12.16</time>
+          <h3>첫 제보, 그리고 첫 수정</h3>
+          <p>다른 서버에서 "방송 시작이랑 카페 공지를 따로 받을 수 있나요"라는 제보가 왔습니다. 알림 종류를 고르는 옵션을 붙이고, 제보에 답장하면 DM으로 돌아가게 만들었습니다. 처음으로 남이 쓰는 걸 보고 고친 날이에요.</p>
+          <div class="tl-tags"><span>피드백</span><span>/제보</span><span>/답변</span></div>
+        </div>
+      </li>
+      <li class="tl-item reveal now" style="--a:255,255,255">
+        <div class="tl-card">
+          <time datetime="2026-12-17">2026.12.17</time>
+          <h3>이 페이지</h3>
+          <p>만든 것들을 한 장에 모아 두던 페이지를, 탭으로 나뉜 개발자 포털로 다시 지었습니다. 지금 보고 있는 페이지가 여기예요. 다음 칸은 아직 비어 있습니다.</p>
+          <div class="tl-tags"><span>지금</span></div>
+        </div>
+      </li>
+    </ol>
+
+    <p class="tl-foot reveal">여기 적힌 건 공개된 프로젝트와 <b>@panda-lror7l</b> 핸들뿐입니다. 팬 도구는 모두 비공식 개인 제작물이에요.</p>
+  </section>
+
+  </div>
+
+  <div class="view" id="view-lab" hidden>
+
+  <section class="sec wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Lab</span>
+      <h2>놀이터</h2>
+      <p>페이지 뒤에서 돌아가는 것들을 직접 만져 보세요. 저장되니까 새로고침해도 그대로예요.</p>
+    </div>
+
+    <div class="lab-grid">
+      <article class="lab-card wide reveal">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 3.5 6 11l3.5.6L8 20l7.5-7.6-3.6-.6Z"/><path d="M18.5 2.5 17 5.5M21 7l-2.6 1.2"/></svg>유성우 소환</h3>
+        <p>누르면 유성이 한꺼번에 쏟아집니다. 어느 탭에서든 키보드 <kbd>M</kbd>을 눌러도 돼요.</p>
+        <div class="lab-row">
+          <button class="btn primary" id="labMeteor" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 3.5 6 11l3.5.6L8 20l7.5-7.6-3.6-.6Z"/></svg>
+            유성우 소환
+          </button>
+          <button class="btn ghost" id="labMeteorBig" type="button">한 번 더, 더 세게</button>
+          <span class="lab-status" id="meteorStatus" role="status" aria-live="polite"></span>
+        </div>
+      </article>
+
+      <article class="lab-card reveal">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17"/></svg>오로라 테마</h3>
+        <p>배경·글로우·별 색이 같이 바뀝니다.</p>
+        <div class="themes" role="group" aria-label="테마 선택">
+          <button type="button" class="swatch is-on" data-theme-name="neon" style="--sw1:#a9e5ff;--sw2:#ad97f3" aria-pressed="true"><i aria-hidden="true"></i>네온 보라·시안</button>
+          <button type="button" class="swatch" data-theme-name="rose" style="--sw1:#ffc2dc;--sw2:#c3a6ff" aria-pressed="false"><i aria-hidden="true"></i>스텔 핑크·라벤더</button>
+          <button type="button" class="swatch" data-theme-name="mint" style="--sw1:#a8f5d6;--sw2:#7fd8e8" aria-pressed="false"><i aria-hidden="true"></i>에메랄드 민트</button>
+          <button type="button" class="swatch" data-theme-name="gold" style="--sw1:#ffe1a8;--sw2:#d9a86a" aria-pressed="false"><i aria-hidden="true"></i>골드 나이트</button>
+        </div>
+      </article>
+
+      <article class="lab-card reveal">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="6" r="1.6"/><circle cx="19" cy="9" r="1.6"/><circle cx="9" cy="18" r="1.6"/><path d="m6.4 6.7 11.1 1.8M6.2 7.4l2.2 9.1M17.9 10.3 10.4 17"/></svg>별자리 손보기</h3>
+        <p>별 개수와 연결 반경, 흐르는 속도를 바꿉니다.</p>
+        <div class="lab-sub">별 밀도</div>
+        <div class="seg" role="group" aria-label="별 밀도">
+          <button type="button" data-den="0.6">적게</button>
+          <button type="button" data-den="1" class="is-on">보통</button>
+          <button type="button" data-den="1.6">많이</button>
+        </div>
+        <div class="lab-sub" style="margin-top:14px">흐르는 속도</div>
+        <div class="seg" role="group" aria-label="흐르는 속도">
+          <button type="button" data-spd="0.5">느리게</button>
+          <button type="button" data-spd="1" class="is-on">보통</button>
+          <button type="button" data-spd="1.8">빠르게</button>
+        </div>
+      </article>
+
+      <article class="lab-card wide reveal">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4"/><path d="M4 20h16"/><rect x="7" y="12" width="3.2" height="5" rx="1"/><rect x="12.4" y="8.5" width="3.2" height="8.5" rx="1"/><rect x="17.8" y="14.5" width="3.2" height="2.5" rx="1"/></svg>이 페이지는 이렇게 돌아갑니다</h3>
+        <p>서버 없이 브라우저에서 그리는 캔버스 한 장, 해시로 나뉜 다섯 개의 뷰, 그리고 <b style="color:#dfe7ff;font-weight:600">스텔노트 API</b>에서 받아 오는 실시간 데이터. 라이브러리는 쓰지 않았습니다.</p>
+        <div class="m-chips" style="margin-top:4px">
+          <span>HTML · CSS · JS</span><span>Canvas 2D</span><span>fetch + CORS</span><span>localStorage</span><span>GitHub Pages</span>
+        </div>
+      </article>
     </div>
   </section>
 
-  <section id="contact" class="contact wrap">
+  </div>
+
+<section id="contact" class="contact wrap">
     <div class="contact-card reveal">
       <h2>연락</h2>
       <p class="sub">버그 제보, 기능 건의, 그냥 하고 싶은 말 다 좋아요.</p>
@@ -1060,11 +1753,35 @@
     </div>
   </section>
 
-  <footer class="wrap">
+<footer class="wrap">
     <span>이 페이지에 소개한 팬 도구들은 스텔라이브와 무관한 <strong>비공식</strong> 개인 제작물입니다.</span>
     <span>© <span id="year">2026</span> 대나무뿡땅이</span>
   </footer>
 </main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" aria-describedby="mSub" hidden>
+  <div class="modal-back" data-close></div>
+  <div class="modal-card" id="mCard" style="--a:169,229,255">
+    <button class="modal-x" id="mClose" type="button" aria-label="닫기">✕</button>
+    <div class="m-top">
+      <span class="m-ico" id="mIco" aria-hidden="true"></span>
+      <div>
+        <h2 id="mTitle">제목</h2>
+        <p id="mSub">설명</p>
+      </div>
+    </div>
+    <div class="m-badges" id="mBadges"></div>
+
+    <div class="m-sec"><h4>만든 이유</h4><p id="mWhy"></p></div>
+    <div class="m-sec" id="mFeatSec"><h4>핵심 기능</h4><ul id="mFeats"></ul></div>
+    <div class="m-sec" id="mCmdSec" hidden><h4>명령어</h4><div class="m-cmds" id="mCmds"></div></div>
+    <div class="m-sec"><h4>사용한 것</h4><div class="m-chips" id="mStack"></div></div>
+    <div class="m-sec"><h4>사용 팁</h4><ul id="mTips"></ul></div>
+
+    <div class="m-actions" id="mActions"></div>
+    <p class="m-note" id="mNote"></p>
+  </div>
+</div>
 
 <script>
 (function(){
@@ -1101,17 +1818,35 @@
     var lastSpawn = 0, nextSpawn = 2200;
     var pointer = {x: -9999, y: -9999, tx: -9999, ty: -9999, last: 0, drift: 0};
 
+    var C = {p1:[169,229,255],p2:[173,151,243],p3:[244,165,194],p4:[150,240,205]};
+    var densityMul = 1, speedMul = 1, boostTimer = 0;
+
+    function rgba(c, a){ return "rgba(" + c[0] + "," + c[1] + "," + c[2] + "," + a + ")"; }
+
+    function readTheme(){
+      var s = getComputedStyle(document.documentElement);
+      function pick(name, fb){
+        var v = (s.getPropertyValue(name) || "").trim();
+        var m = /^#([0-9a-f]{6})$/i.exec(v);
+        if (!m) return fb;
+        var n = parseInt(m[1], 16);
+        return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+      }
+      C.p1 = pick("--p1", C.p1);
+      C.p2 = pick("--p2", C.p2);
+      C.p3 = pick("--p3", C.p3);
+      C.p4 = pick("--p4", C.p4);
+    }
+    readTheme();
+
     function palette(){
-      return [
-        [255,255,255],[255,255,255],[255,255,255],
-        [169,229,255],[173,151,243],[244,165,194],[150,240,205]
-      ];
+      return [[255,255,255],[255,255,255],[255,255,255],C.p1,C.p2,C.p3,C.p4];
     }
 
     function buildStars(){
       var area = W * H;
       var max = coarse ? 140 : 250;
-      var count = Math.round(Math.min(max, Math.max(coarse ? 85 : 90, area / (coarse ? 9800 : 6800))));
+      var count = Math.round(Math.min(max, Math.max(coarse ? 85 : 90, area / (coarse ? 9800 : 6800))) * densityMul);
       stars = [];
       var pal = palette();
       for (var i = 0; i < count; i++){
@@ -1156,9 +1891,9 @@
       if (!near.length) return;
 
       var halo = ctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, R * 0.85);
-      halo.addColorStop(0, "rgba(169,229,255,.22)");
-      halo.addColorStop(.45, "rgba(173,151,243,.09)");
-      halo.addColorStop(1, "rgba(173,151,243,0)");
+      halo.addColorStop(0, rgba(C.p1, .22));
+      halo.addColorStop(.45, rgba(C.p2, .09));
+      halo.addColorStop(1, rgba(C.p2, 0));
       ctx.fillStyle = halo;
       ctx.beginPath();
       ctx.arc(pointer.x, pointer.y, R * 0.85, 0, 6.2832);
@@ -1247,23 +1982,23 @@
         var ty = sh.y - sh.dy * sh.len;
         var grd = ctx.createLinearGradient(sh.x, sh.y, tx, ty);
         grd.addColorStop(0, "rgba(255,255,255," + (0.95 * fade).toFixed(3) + ")");
-        grd.addColorStop(0.18, "rgba(210,240,255," + (0.6 * fade).toFixed(3) + ")");
-        grd.addColorStop(0.55, "rgba(173,151,243," + (0.22 * fade).toFixed(3) + ")");
-        grd.addColorStop(1, "rgba(173,151,243,0)");
+        grd.addColorStop(0.18, "rgba(" + C.p1[0] + "," + C.p1[1] + "," + C.p1[2] + "," + (0.72 * fade).toFixed(3) + ")");
+        grd.addColorStop(0.55, "rgba(" + C.p2[0] + "," + C.p2[1] + "," + C.p2[2] + "," + (0.22 * fade).toFixed(3) + ")");
+        grd.addColorStop(1, "rgba(" + C.p2[0] + "," + C.p2[1] + "," + C.p2[2] + ",0)");
         ctx.strokeStyle = grd;
         ctx.lineCap = "round";
-        ctx.lineWidth = 1.9;
+        ctx.lineWidth = 2.4;
         ctx.beginPath();
         ctx.moveTo(sh.x, sh.y);
         ctx.lineTo(tx, ty);
         ctx.stroke();
 
-        var hg = ctx.createRadialGradient(sh.x, sh.y, 0, sh.x, sh.y, 9);
+        var hg = ctx.createRadialGradient(sh.x, sh.y, 0, sh.x, sh.y, 12);
         hg.addColorStop(0, "rgba(255,255,255," + (0.55 * fade).toFixed(3) + ")");
-        hg.addColorStop(1, "rgba(169,229,255,0)");
+        hg.addColorStop(1, rgba(C.p1, 0));
         ctx.fillStyle = hg;
         ctx.beginPath();
-        ctx.arc(sh.x, sh.y, 9, 0, 6.2832);
+        ctx.arc(sh.x, sh.y, 12, 0, 6.2832);
         ctx.fill();
 
         ctx.beginPath();
@@ -1309,13 +2044,13 @@
       for (var k = shots.length - 1; k >= 0; k--){
         var sh = shots[k];
         sh.age += dt;
-        sh.x += sh.dx * sh.speed * dt;
-        sh.y += sh.dy * sh.speed * dt;
+        sh.x += sh.dx * sh.speed * speedMul * dt;
+        sh.y += sh.dy * sh.speed * speedMul * dt;
         if (sh.age >= sh.life || sh.y > H + 80 || sh.x < -100 || sh.x > W + 100) shots.splice(k, 1);
       }
       if (t - lastSpawn > nextSpawn){
         lastSpawn = t;
-        nextSpawn = 2300 + Math.random() * 3600;
+        nextSpawn = (2300 + Math.random() * 3600) / speedMul;
         if (shots.length < 3) spawnShot();
       }
 
@@ -1323,8 +2058,9 @@
       raf = window.requestAnimationFrame(frame);
     }
 
-    function start(){
-      if (running || reduce) return;
+    function start(force){
+      if (running) return;
+      if (reduce && !force) return;
       running = true;
       prev = 0;
       raf = window.requestAnimationFrame(frame);
@@ -1334,6 +2070,51 @@
       if (raf) window.cancelAnimationFrame(raf);
       raf = 0;
     }
+
+    function spray(count, wide){
+      for (var i = 0; i < count; i++){
+        var fromLeft = Math.random() < 0.66;
+        var ang = (fromLeft ? 0.44 : Math.PI - 0.44) + (Math.random() - 0.5) * 0.5;
+        var off = wide ? 220 : 90;
+        shots.push({
+          x: fromLeft ? -24 - Math.random() * off : W + 24 + Math.random() * off,
+          y: -24 - Math.random() * (wide ? H * 0.46 : H * 0.14),
+          dx: Math.cos(ang),
+          dy: Math.sin(ang),
+          speed: 1.2 + Math.random() * 1.7,
+          len: 150 + Math.random() * 250,
+          age: 0,
+          life: 700 + Math.random() * 520
+        });
+      }
+    }
+
+    function burst(n){
+      n = Math.max(1, Math.min(26, n || 12));
+      var first = Math.ceil(n * 0.65);
+      if (!running) start(true);
+      spray(first, false);
+      window.setTimeout(function(){ spray(n - first, true); }, 240);
+      window.clearTimeout(boostTimer);
+      boostTimer = window.setTimeout(function(){ if (reduce) stop(); }, 2600);
+    }
+
+    window.SkyAPI = {
+      burst: burst,
+      density: function(v){
+        densityMul = Math.max(0.3, Math.min(2, v || 1));
+        LINK = (coarse ? 98 : 136) * Math.min(1.5, Math.max(0.8, densityMul));
+        buildStars();
+        if (!running) paint(performance.now(), true);
+      },
+      speed: function(v){ speedMul = Math.max(0.2, Math.min(3, v || 1)); },
+      count: function(){ return shots.length; },
+      theme: function(){
+        readTheme();
+        buildStars();
+        if (!running) paint(performance.now(), true);
+      }
+    };
 
     function movePointer(e){
       pointer.tx = e.clientX;
@@ -1464,6 +2245,505 @@
   /* ---------- 연도 ---------- */
   var y = document.getElementById("year");
   if (y) y.textContent = String(new Date().getFullYear());
+})();
+</script>
+<script>
+/* ============ v3: 라우팅 · 라이브 · 필터 · 모달 · 놀이터 ============ */
+(function(){
+  "use strict";
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- 테마 ---------- */
+  var THEMES = {neon:"네온", rose:"핑크", mint:"민트", gold:"골드"};
+  function applyTheme(name, save){
+    if (!THEMES[name]) name = "neon";
+    document.documentElement.setAttribute("data-theme", name);
+    var sws = document.querySelectorAll("[data-theme-name]");
+    for (var i = 0; i < sws.length; i++){
+      var on = sws[i].getAttribute("data-theme-name") === name;
+      sws[i].classList.toggle("is-on", on);
+      sws[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+    if (window.SkyAPI && window.SkyAPI.theme) window.SkyAPI.theme();
+    if (save){ try { localStorage.setItem("panda-theme", name); } catch(e){} }
+  }
+  try { applyTheme(localStorage.getItem("panda-theme") || "neon", false); } catch(e){ applyTheme("neon", false); }
+
+  var themeBtns = document.querySelectorAll("[data-theme-name]");
+  for (var ti = 0; ti < themeBtns.length; ti++){
+    themeBtns[ti].addEventListener("click", function(){ applyTheme(this.getAttribute("data-theme-name"), true); });
+  }
+  var themeCycle = document.getElementById("navTheme");
+  if (themeCycle){
+    themeCycle.addEventListener("click", function(){
+      var keys = Object.keys(THEMES);
+      var now = document.documentElement.getAttribute("data-theme") || "neon";
+      var next = keys[(keys.indexOf(now) + 1) % keys.length];
+      applyTheme(next, true);
+    });
+  }
+
+  /* ---------- 뷰 라우팅 ---------- */
+  var VIEWS = ["home", "tools", "bots", "timeline", "lab"];
+  var currentView = null;
+  function viewEl(name){ return document.getElementById("view-" + name); }
+  function go(name, scroll){
+    if (VIEWS.indexOf(name) < 0) name = "home";
+    for (var i = 0; i < VIEWS.length; i++){
+      var el = viewEl(VIEWS[i]);
+      if (!el) continue;
+      var on = VIEWS[i] === name;
+      el.hidden = !on;
+      if (on){
+        var rev = el.querySelectorAll(".reveal");
+        for (var r = 0; r < rev.length; r++) rev[r].classList.add("in");
+      }
+    }
+    var tabs = document.querySelectorAll(".tab");
+    for (var t = 0; t < tabs.length; t++){
+      var sel = tabs[t].getAttribute("data-view") === name;
+      if (sel) tabs[t].setAttribute("aria-current", "page");
+      else tabs[t].removeAttribute("aria-current");
+    }
+    var shown = viewEl(name);
+    if (shown){
+      shown.classList.remove("v-in");
+      void shown.offsetWidth;
+      shown.classList.add("v-in");
+    }
+    currentView = name;
+    if (scroll !== false) window.scrollTo({top:0, behavior: reduce ? "auto" : "smooth"});
+    if (name === "home") Live.resume(); else Live.pause();
+  }
+  function hashView(){
+    var h = (location.hash || "").replace("#", "").trim();
+    return VIEWS.indexOf(h) >= 0 ? h : "home";
+  }
+  window.addEventListener("hashchange", function(){ go(hashView()); });
+  document.addEventListener("click", function(e){
+    var a = e.target.closest ? e.target.closest("[data-go]") : null;
+    if (!a) return;
+    e.preventDefault();
+    var name = a.getAttribute("data-go");
+    if (location.hash !== "#" + name) history.replaceState(null, "", "#" + name);
+    go(name);
+  });
+
+  /* ---------- 라이브 위젯 ---------- */
+  var API = "https://stelnote-api.stelnote.workers.dev";
+  var Live = (function(){
+    var onAir = document.getElementById("liveOnAir");
+    var notes = document.getElementById("liveNotices");
+    var body = document.getElementById("onAirBody");
+    var nBody = document.getElementById("noticeBody");
+    var count = document.getElementById("liveCount");
+    var nCount = document.getElementById("liveNoticeCount");
+    var stamp = document.getElementById("liveStamp");
+    var btn = document.getElementById("liveRefresh");
+    var busy = false, timer = 0, seen = false;
+
+    function esc(s){
+      return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+        return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];
+      });
+    }
+    function num(n){ return Number(n || 0).toLocaleString("ko-KR"); }
+    function ago(ms){
+      if (!ms) return "";
+      var d = Math.max(0, Date.now() - ms);
+      var m = Math.floor(d / 60000);
+      if (m < 1) return "방금";
+      if (m < 60) return m + "분 전";
+      var h = Math.floor(m / 60);
+      if (h < 24) return h + "시간 전";
+      return Math.floor(h / 24) + "일 전";
+    }
+    function clock(){
+      var d = new Date();
+      function p(n){ return n < 10 ? "0" + n : "" + n; }
+      return p(d.getHours()) + ":" + p(d.getMinutes()) + ":" + p(d.getSeconds());
+    }
+    function emptyBox(title, body){
+      return '<div class="live-empty"><b>' + esc(title) + "</b>" + esc(body) + "</div>";
+    }
+
+    function renderStatus(d){
+      if (!d || !d.ok || !d.members){ throw new Error("bad status"); }
+      var live = [];
+      for (var i = 0; i < d.members.length; i++){
+        if (d.members[i].status === "LIVE" && d.members[i].live) live.push(d.members[i]);
+      }
+      live.sort(function(a, b){ return (b.live.viewers || 0) - (a.live.viewers || 0); });
+      var total = d.summary ? d.summary.total : d.members.length;
+      count.textContent = live.length + " / " + total + "명";
+      onAir.setAttribute("aria-busy", "false");
+      if (!live.length){
+        var sum = d.summary || {};
+        body.innerHTML = emptyBox("지금은 다들 쉬는 중", "오늘 방송 " + num(sum.endedToday) + "건 · 대기 " + num(sum.standby) + "명");
+        return;
+      }
+      var out = '<ul class="live-list">';
+      var lim = Math.min(live.length, 6);
+      for (var j = 0; j < lim; j++){
+        var m = live[j], l = m.live;
+        out += '<li class="live-item"><a href="' + esc(m.chzzkUrl) + '" target="_blank" rel="noopener">';
+        if (l.thumbnail) out += '<img class="thumb" src="' + esc(l.thumbnail) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">';
+        out += '<span class="li-body"><b>' + esc(m.memberName) + "</b><span>" + esc(l.title || "방송 중") + "</span></span>";
+        out += '<span class="viewers">' + num(l.viewers) + "</span></a></li>";
+      }
+      out += "</ul>";
+      if (live.length > lim){
+        out += '<p class="live-foot" style="margin:8px 4px 0;justify-content:flex-end">외 ' + (live.length - lim) + '명 더 방송 중</p>';
+      }
+      body.innerHTML = out;
+    }
+
+    function renderNotices(d){
+      if (!d || !d.ok || !d.notices){ throw new Error("bad notices"); }
+      nCount.textContent = "최근 " + (d.notices.length || 0) + "건";
+      notes.setAttribute("aria-busy", "false");
+      if (!d.notices.length){
+        nBody.innerHTML = emptyBox("새 글이 아직 없어요", "멤버들이 글을 올리면 여기에 바로 뜹니다.");
+        return;
+      }
+      var out = '<ul class="notices">';
+      for (var i = 0; i < d.notices.length; i++){
+        var n = d.notices[i];
+        out += '<li class="notice"><a href="' + esc(n.url) + '" target="_blank" rel="noopener">';
+        out += '<span class="notice-top"><span class="nm">' + esc(n.memberName) + "</span>";
+        if (n.broadcastTime) out += '<span class="tm">🕐 ' + esc(n.broadcastTime) + " 방송</span>";
+        out += "<time>" + esc(ago(n.timestampMs)) + "</time></span>";
+        out += "<b>" + esc(n.title) + "</b></a></li>";
+      }
+      out += "</ul>";
+      nBody.innerHTML = out;
+    }
+
+    function fail(which){
+      var box = which === "status" ? onAir : notes;
+      if (!box) return;
+      box.setAttribute("aria-busy", "false");
+      if (which === "status"){ count.textContent = "연결 실패"; body.innerHTML = emptyBox("지금은 불러오지 못했어요", "API가 잠깐 조용한가 봅니다. 위 새로고침을 눌러 주세요."); }
+      else { nCount.textContent = "연결 실패"; nBody.innerHTML = emptyBox("지금은 불러오지 못했어요", "API가 잠깐 조용한가 봅니다. 위 새로고침을 눌러 주세요."); }
+    }
+
+    function load(){
+      if (busy) return;
+      busy = true;
+      if (btn){ btn.classList.add("spin"); btn.disabled = true; }
+      if (stamp) stamp.textContent = "불러오는 중…";
+      var opts = {cache: "no-store"};
+      var p1 = fetch(API + "/api/status", opts).then(function(r){ return r.json(); });
+      var p2 = fetch(API + "/api/notices?limit=3", opts).then(function(r){ return r.json(); });
+      Promise.all([p1, p2]).then(function(res){
+        try { renderStatus(res[0]); } catch(e){ fail("status"); }
+        try { renderNotices(res[1]); } catch(e){ fail("notices"); }
+        if (stamp) stamp.textContent = "마지막 확인 " + clock() + " · 2분마다 자동 갱신";
+      }).catch(function(){
+        fail("status"); fail("notices");
+        if (stamp) stamp.textContent = "연결 실패 · 새로고침을 눌러 주세요";
+      }).then(function(){
+        busy = false;
+        if (btn){ btn.classList.remove("spin"); btn.disabled = false; }
+      });
+    }
+
+    if (btn) btn.addEventListener("click", load);
+
+    return {
+      start: function(){
+        if (seen) return;
+        seen = true;
+        load();
+      },
+      resume: function(){
+        this.start();
+        if (!timer) timer = window.setInterval(load, 120000);
+      },
+      pause: function(){
+        if (timer){ window.clearInterval(timer); timer = 0; }
+      }
+    };
+  })();
+
+  document.addEventListener("visibilitychange", function(){
+    if (document.hidden) Live.pause();
+    else if (currentView === "home") Live.resume();
+  });
+
+  /* ---------- 카테고리 필터 ---------- */
+  var grid = document.querySelector("#view-tools .grid");
+  var fbtns = document.querySelectorAll("[data-filter]");
+  for (var fi = 0; fi < fbtns.length; fi++){
+    fbtns[fi].addEventListener("click", function(){
+      var want = this.getAttribute("data-filter");
+      for (var i = 0; i < fbtns.length; i++){
+        var on = fbtns[i] === this;
+        fbtns[i].classList.toggle("is-on", on);
+        fbtns[i].setAttribute("aria-pressed", on ? "true" : "false");
+      }
+      if (grid){
+        var cells = grid.querySelectorAll(".cell");
+        for (var c = 0; c < cells.length; c++){
+          var cat = cells[c].getAttribute("data-cat");
+          cells[c].hidden = want !== "all" && cat !== want;
+        }
+        grid.classList.remove("flip");
+        void grid.offsetWidth;
+        grid.classList.add("flip");
+      }
+    });
+  }
+
+  /* ---------- 상세 모달 ---------- */
+  var DATA = {
+    "stelnote": {
+      name: "스텔 노트", sub: "생일·기록·링크 허브", tag: "팬 사이트", a: "169,229,255",
+      why: "멤버 생일도, 데뷔 기념일도, 좋아하는 링크도 전부 다른 데 흩어져 있었습니다. 한 장에서 다 보이면 좋겠다는 생각 하나로 시작했어요.",
+      feats: ["생일 D-DAY와 데뷔 기념일을 한 화면에", "멤버 15명 프로필 도감과 입덕 연대기", "치지직 로그인으로 내 팔로우·구독 기록", "최근 7일 방송 기록과 즐겨찾기 퀵바", "홈 화면에 추가하는 PWA와 관리자 모드"],
+      stack: ["HTML · CSS · JS", "GitHub Pages", "Cloudflare Workers", "치지직 비공식 API", "Service Worker"],
+      tips: ["공유 메뉴에서 홈 화면에 추가하면 앱처럼 열립니다.", "★ 버튼으로 최애를 고정해 두면 맨 위에 붙어요.", "팔로우·구독 기록은 치지직 로그인을 붙여야 보입니다."],
+      links: [{t: "사이트 열기", h: "https://panda-lror7l.github.io/stelnote/", p: 1}, {t: "GitHub", h: "https://github.com/panda-lror7l/stelnote"}],
+      note: "스텔라이브와 관계없는 팬이 만든 비공식 도구입니다."
+    },
+    "calendar": {
+      name: "스텔라이브 캘린더", sub: "생일·기념일을 내 캘린더로", tag: "캘린더·뮤직", a: "173,151,243",
+      why: "생일을 놓치는 게 싫어서 만들었습니다. 내 캘린더에 자동으로 꽂히면 알림까지 알아서 해 주니까요.",
+      feats: ["공식 프로필로 확인한 생일 14명", "데뷔 기념일과 굿즈 일정", "구글·애플용 .ics 구독 주소 3종", "매일 09:00 자동 갱신"],
+      stack: ["iCalendar (.ics)", "Python 수집", "GitHub Actions", "GitHub Pages"],
+      tips: ["구글 캘린더에서 원클릭 추가가 막히면 'URL로 추가'를 쓰면 됩니다.", "구독이라 원본이 갱신되면 내 캘린더도 따라 바뀝니다."],
+      links: [{t: "사이트 열기", h: "https://panda-lror7l.github.io/stellive-calendar/", p: 1}, {t: "GitHub", h: "https://github.com/panda-lror7l/stellive-calendar"}],
+      note: "공식 일정이 아니라 공개된 정보를 모은 비공식 캘린더입니다."
+    },
+    "music": {
+      name: "테마별 뮤직 플레이어", sub: "테마·멤버별로 골라 듣기", tag: "캘린더·뮤직", a: "244,165,194",
+      why: "공식 유튜브에 올라온 곡을 테마별로 골라 듣고 싶었는데, 그런 화면이 없어서 직접 만들었습니다.",
+      feats: ["오리지널 19곡·커버 57곡, 총 76곡 확인", "테마와 멤버로 거르는 필터", "웹에서 바로 재생 + 유튜브로 열기", "처음 쓰는 사람을 위한 6단계 안내"],
+      stack: ["YouTube oEmbed", "YouTube IFrame", "GitHub Pages"],
+      tips: ["재생이 막히면 '유튜브로 열기' 버튼을 쓰세요.", "영상 모드로 바꾸면 뮤직비디오 화면으로도 볼 수 있습니다."],
+      links: [{t: "사이트 열기", h: "https://panda-lror7l.github.io/stelnote-music/", p: 1}, {t: "GitHub", h: "https://github.com/panda-lror7l/stelnote-music"}]
+    },
+    "song-finder": {
+      name: "노래 검색", sub: "이 곡, 언제 불렀더라", tag: "팬 사이트", a: "126,231,196",
+      why: "다시보기를 하나하나 뒤져서 곡을 찾는 게 제일 힘들었습니다. 곡 이름만 넣으면 방송까지 알려 주는 검색을 만들었어요.",
+      feats: ["멤버·원곡·방송을 기준으로 찾기", "유튜브 전체 검색과 비슷한 곡 추천", "매일 새벽 4시 자동 갱신", "검색 노출은 막아 둔 개인용 도구"],
+      stack: ["YouTube Data API v3", "Python 수집", "GitHub Actions"],
+      tips: ["원곡 제목으로도 찾을 수 있습니다.", "커버만 보고 싶으면 멤버를 먼저 고르면 빨라요."],
+      links: [{t: "사이트 열기", h: "https://panda-lror7l.github.io/stel-song-finder/", p: 1}, {t: "GitHub", h: "https://github.com/panda-lror7l/stel-song-finder"}]
+    },
+    "monthly-live": {
+      name: "월별 방송 기록", sub: "이번 달엔 얼마나 했나", tag: "개인용", a: "255,206,128",
+      why: "한 달에 라이브를 얼마나 했는지 숫자로 보고 싶어서 만든 개인용 기록 사이트입니다.",
+      feats: ["월간 방송 시간 랭킹", "멤버별 일별 히트맵", "누적 추이 그래프", "3시간마다 증분 수집, 매일 04:40 전체 재수집"],
+      stack: ["치지직 공개 VOD", "Python", "GitHub Actions", "GitHub Pages"],
+      tips: ["삭제된 방송은 기록에서 빠집니다.", "개인용이라 검색에는 노출되지 않습니다."],
+      links: [{t: "사이트 열기", h: "https://panda-lror7l.github.io/stel-monthly-live/", p: 1}, {t: "GitHub", h: "https://github.com/panda-lror7l/stel-monthly-live"}]
+    },
+    "tools": {
+      name: "도구 모음", sub: "만든 것을 한 장에", tag: "안내", a: "160,196,255",
+      why: "만든 게 늘어나니 주소만 던져 두면 흩어져 보여서, 한 장에 정리한 안내 페이지를 따로 뒀습니다.",
+      feats: ["지금 쓰는 도구 소개와 바로가기", "공식이 아니라는 안내", "모바일에서도 한 화면에 들어오는 카드"],
+      stack: ["HTML · CSS", "GitHub Pages"],
+      tips: ["여기 있는 주소가 바뀌면 이 페이지부터 고칩니다."],
+      links: [{t: "사이트 열기", h: "https://panda-lror7l.github.io/stelnote-tools/", p: 1}, {t: "GitHub", h: "https://github.com/panda-lror7l/stelnote-tools"}]
+    },
+    "api": {
+      name: "스텔노트 API", sub: "공지·생방 상태를 JSON으로", tag: "API·자동화", a: "255,176,110",
+      why: "사이트마다 같은 데이터를 각자 긁으면 느리고 자주 깨집니다. 한 곳에서 모아 정리해 JSON으로 내주는 API를 만들었습니다.",
+      feats: ["/api/notices — 멤버 카페 글 통합", "/api/status — 15명 생방·방종·휴방·대기", "/api/songs — 곡 77개", "/api/live/chat-stats — 실시간 채팅 화력", "키 없이 호출, CORS 허용"],
+      stack: ["Cloudflare Workers", "KV 캐시", "45~300초 캐시"],
+      tips: ["주소만 열면 어떤 엔드포인트가 있는지 그대로 보여 줍니다.", "캐시가 짧아 자주 부르면 값이 잘 안 바뀔 수 있어요.", "인증이 없으니 개인 정보는 넣지 않았습니다."],
+      links: [{t: "API 열기", h: "https://stelnote-api.stelnote.workers.dev/api", p: 1}, {t: "GitHub", h: "https://github.com/panda-lror7l/stelnote-api"}],
+      note: "멤버 개인 게시판 글을 모은 비공식 API이고, 스텔라이브와 관계가 없습니다."
+    },
+    "bot-alert": {
+      name: "스텔노트 알림 봇", sub: "카페 공지 · 생방 시작 알림", tag: "API·자동화", a: "180,160,255",
+      why: "카페도 치지직도 매번 들어가 확인하기 귀찮아서, 새 글과 방송 시작만 디스코드로 받도록 만들었습니다.",
+      feats: ["카페 새 글·생방 시작을 1분마다 확인", "받을 종류를 카페 공지 / 방송 시작 / 둘 다로 선택", "멤버별로 골라 받기", "/제보로 보낸 버그·건의에 DM으로 답장"],
+      cmds: ["/공지 설정", "/공지 보기", "/상태", "/제보", "/대시보드"],
+      stack: ["Discord", "Cloudflare Workers", "stelnote-api"],
+      tips: ["채팅은 읽지 않고 웹훅으로만 보냅니다.", "초대 권한은 웹훅 관리·채널 보기·메시지 보내기·링크 임베드 네 가지뿐이에요."],
+      links: [{t: "봇 초대", h: "https://discord.com/oauth2/authorize?client_id=1581669770468524074&permissions=536890368&scope=bot+applications.commands", p: 1}, {t: "GitHub", h: "https://github.com/panda-lror7l/stelnote-bot"}],
+      note: "팬이 개인적으로 만든 비공식 봇입니다."
+    },
+    "clip-bot": {
+      name: "자동클립 수집 봇", sub: "채팅 화력 감지 · 다시보기 하이라이트", tag: "베타", a: "120,222,255",
+      why: "방송이 끝나고 '아까 그 장면'을 다시 찾는 게 오래 걸려서, 채팅이 터진 순간을 자동으로 표시해 두는 봇을 만들었습니다.",
+      feats: ["10초 단위로 채팅량을 세어 평소와 비교", "급등·질문 몰림·활발한 채팅 세 갈래로 감지", "방종 뒤 다시보기 TOP 5를 시점 링크로", "타임라인 복사 버튼"],
+      cmds: ["/하이라이트 설정", "/하이라이트 보기", "/live-stats", "/제보"],
+      stack: ["Discord", "치지직 채팅 소켓", "Node.js", "SillyDev 무료 호스팅"],
+      tips: ["방송 시작 10분은 워밍업이라 알림을 보내지 않습니다.", "5분 쿨타임이 있어 같은 구간이 반복되지 않아요."],
+      links: [{t: "GitHub", h: "https://github.com/panda-lror7l/stelnote-clip-bot", p: 1}],
+      note: "아직 베타라 설정 방법과 코드만 GitHub에 정리해 두었습니다."
+    },
+    "cafe-watch": {
+      name: "카페 → 디스코드 알림 템플릿", sub: "복사해서 쓰는 GitHub Actions", tag: "API·자동화", a: "150,240,190",
+      why: "처음 만든 자동화를 다른 사람도 그대로 쓸 수 있게 템플릿으로 풀었습니다. 비밀키만 넣으면 자기 서버에서 바로 돌아갑니다.",
+      feats: ["네이버 카페 특정 작성자의 새 글 감지", "GitHub Actions로 서버 없이 실행", "디스코드 웹훅으로 전송", "복사해서 쓰는 공개 템플릿"],
+      stack: ["GitHub Actions", "Python", "Discord Webhook"],
+      tips: ["저장소를 복사한 뒤 웹훅 주소만 Secrets에 넣으면 됩니다.", "카페 구조가 바뀌면 파서도 같이 손봐야 해요."],
+      links: [{t: "GitHub", h: "https://github.com/panda-lror7l/naver-cafe-discord-watch", p: 1}]
+    }
+  };
+
+  var modal = document.getElementById("modal");
+  var mCard = document.getElementById("mCard");
+  var mTitle = document.getElementById("mTitle");
+  var mSub = document.getElementById("mSub");
+  var mIco = document.getElementById("mIco");
+  var mBadges = document.getElementById("mBadges");
+  var mWhy = document.getElementById("mWhy");
+  var mFeats = document.getElementById("mFeats");
+  var mCmdSec = document.getElementById("mCmdSec");
+  var mCmds = document.getElementById("mCmds");
+  var mStack = document.getElementById("mStack");
+  var mTips = document.getElementById("mTips");
+  var mActions = document.getElementById("mActions");
+  var mNote = document.getElementById("mNote");
+  var mClose = document.getElementById("mClose");
+  var lastFocus = null;
+
+  function li(items){
+    var out = "";
+    for (var i = 0; i < items.length; i++) out += "<li>" + items[i] + "</li>";
+    return out;
+  }
+  function openModal(id, trigger){
+    var d = DATA[id];
+    if (!d || !modal) return;
+    lastFocus = trigger || document.activeElement;
+    mCard.style.setProperty("--a", d.a || "169,229,255");
+    mTitle.textContent = d.name;
+    mSub.textContent = d.sub || "";
+    var ic = trigger && trigger.querySelector ? trigger.querySelector(".ico") : null;
+    if (!ic && trigger && trigger.querySelector) ic = trigger.querySelector(".bot-ava");
+    mIco.innerHTML = ic ? ic.innerHTML : "";
+    mBadges.innerHTML = '<span class="m-badge uno">비공식</span><span class="m-badge">' + (d.tag || "") + "</span>";
+    mWhy.textContent = d.why || "";
+    mFeats.innerHTML = li(d.feats || []);
+    if (d.cmds && d.cmds.length){
+      mCmdSec.hidden = false;
+      var cs = "";
+      for (var i = 0; i < d.cmds.length; i++) cs += "<code>" + d.cmds[i] + "</code>";
+      mCmds.innerHTML = cs;
+    } else {
+      mCmdSec.hidden = true;
+      mCmds.innerHTML = "";
+    }
+    var st = "";
+    for (var s = 0; s < (d.stack || []).length; s++) st += "<span>" + d.stack[s] + "</span>";
+    mStack.innerHTML = st;
+    mTips.innerHTML = li(d.tips || []);
+    var acts = "";
+    for (var k = 0; k < (d.links || []).length; k++){
+      var l = d.links[k];
+      acts += '<a class="btn ' + (l.p ? "primary" : "ghost") + ' sm" href="' + l.h + '" target="_blank" rel="noopener">' + l.t + " ↗</a>";
+    }
+    mActions.innerHTML = acts;
+    mNote.textContent = d.note || "";
+    mNote.style.display = d.note ? "" : "none";
+
+    modal.hidden = false;
+    document.body.classList.add("modal-open");
+    mCard.scrollTop = 0;
+    if (mClose) mClose.focus();
+  }
+  function closeModal(){
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    document.body.classList.remove("modal-open");
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  if (modal){
+    modal.addEventListener("click", function(e){
+      if (e.target.hasAttribute("data-close")) closeModal();
+    });
+    if (mClose) mClose.addEventListener("click", closeModal);
+    document.addEventListener("keydown", function(e){
+      if (e.key === "Escape") closeModal();
+      if (e.key === "Tab" && !modal.hidden){
+        var f = modal.querySelectorAll('button, a[href], [tabindex]:not([tabindex="-1"])');
+        if (!f.length) return;
+        var first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+      }
+    });
+  }
+
+  var triggers = document.querySelectorAll("[data-tool]");
+  for (var q = 0; q < triggers.length; q++){
+    triggers[q].addEventListener("click", function(e){
+      var inner = e.target.closest ? e.target.closest('a[href]:not([data-tool]), button:not([data-tool]), input, select, textarea') : null;
+      if (inner && inner !== this) return;
+      e.preventDefault();
+      e.stopPropagation();
+      openModal(this.getAttribute("data-tool"), this);
+    });
+  }
+
+  /* ---------- 놀이터 ---------- */
+  function burst(n, el){
+    if (window.SkyAPI && window.SkyAPI.burst){
+      window.SkyAPI.burst(n || 12);
+      if (el) el.textContent = "유성 " + (n || 12) + "개 소환!";
+      var st = document.getElementById("meteorStatus");
+      if (st) st.textContent = "☄ 유성 " + (n || 12) + "개 지나가는 중";
+      window.setTimeout(function(){
+        var s2 = document.getElementById("meteorStatus");
+        if (s2) s2.textContent = "";
+      }, 2200);
+    }
+  }
+  function bindBurst(id, n){
+    var b = document.getElementById(id);
+    if (b) b.addEventListener("click", function(){ burst(n, null); });
+  }
+  bindBurst("heroMeteor", 12);
+  bindBurst("navMeteor", 10);
+  bindBurst("labMeteor", 12);
+  bindBurst("labMeteorBig", 20);
+
+  document.addEventListener("keydown", function(e){
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var tag = (e.target && e.target.tagName) || "";
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (e.target && e.target.isContentEditable)) return;
+    if (e.key === "m" || e.key === "M") burst(14, null);
+  });
+
+  var denBtns = document.querySelectorAll("[data-den]");
+  for (var di = 0; di < denBtns.length; di++){
+    denBtns[di].addEventListener("click", function(){
+      var v = parseFloat(this.getAttribute("data-den")) || 1;
+      for (var i = 0; i < denBtns.length; i++){
+        denBtns[i].classList.toggle("is-on", denBtns[i] === this);
+        denBtns[i].setAttribute("aria-pressed", denBtns[i] === this ? "true" : "false");
+      }
+      if (window.SkyAPI && window.SkyAPI.density) window.SkyAPI.density(v);
+      try { localStorage.setItem("panda-density", String(v)); } catch(e){}
+    });
+  }
+  var spdBtns = document.querySelectorAll("[data-spd]");
+  for (var si = 0; si < spdBtns.length; si++){
+    spdBtns[si].addEventListener("click", function(){
+      var v = parseFloat(this.getAttribute("data-spd")) || 1;
+      for (var i = 0; i < spdBtns.length; i++){
+        spdBtns[i].classList.toggle("is-on", spdBtns[i] === this);
+        spdBtns[i].setAttribute("aria-pressed", spdBtns[i] === this ? "true" : "false");
+      }
+      if (window.SkyAPI && window.SkyAPI.speed) window.SkyAPI.speed(v);
+      try { localStorage.setItem("panda-speed", String(v)); } catch(e){}
+    });
+  }
+  try {
+    var dv = parseFloat(localStorage.getItem("panda-density"));
+    if (dv && window.SkyAPI && window.SkyAPI.density) window.SkyAPI.density(dv);
+    var sv = parseFloat(localStorage.getItem("panda-speed"));
+    if (sv && window.SkyAPI && window.SkyAPI.speed) window.SkyAPI.speed(sv);
+  } catch(e){}
+
+  /* ---------- 시작 ---------- */
+  go(hashView(), false);
 })();
 </script>
 </body>
