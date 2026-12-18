@@ -197,6 +197,14 @@
   .status-badge.bad{border-color:rgba(240,180,41,.28);background:rgba(240,180,41,.08);color:#f3cf8b}
   .status-badge.bad i{background:var(--warn);box-shadow:0 0 0 3px rgba(240,180,41,.14)}
   .ver{color:var(--mute);font-family:var(--mono);font-size:11px;letter-spacing:.02em}
+  .visit-badge{
+    display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 9px;
+    border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.025);
+    font-size:11.5px;color:var(--dim);white-space:nowrap;
+  }
+  .visit-badge svg{width:13px;height:13px;flex:none;color:var(--mute)}
+  .visit-badge b{font-weight:500;color:#e7e7ec}
+  .visit-badge .sep{color:#4b4b55}
   h1{
     font-size:clamp(2.5rem,5.4vw,3.9rem);
     line-height:1.04;letter-spacing:-.045em;font-weight:640;
@@ -644,6 +652,12 @@
             <span class="ver">v1.10</span>
             <span class="ver">·</span>
             <span class="ver">2026</span>
+            <span class="visit-badge" id="visitBadge" hidden title="오늘 · 누적 방문자">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.6"/></svg>
+              <span>오늘 <b class="mono" id="visitToday">–</b></span>
+              <span class="sep" aria-hidden="true">·</span>
+              <span>누적 <b class="mono" id="visitTotal">–</b></span>
+            </span>
           </div>
 
           <h1>대나무뿡댕이</h1>
@@ -1929,6 +1943,45 @@
     copyMail.addEventListener("click", function(){ copyText("contact@yongji.is-a.dev"); });
   }
 
+  /* ---------------- visitor counter ---------------- */
+  var Visits = (function(){
+    var box = $("#visitBadge"), todayEl = $("#visitToday"), totalEl = $("#visitTotal");
+    if (!box || !todayEl || !totalEl) return { start: function(){} };
+    var KEY = "panda_visit_hit";
+    function seen(){
+      try { return window.sessionStorage.getItem(KEY) === "1"; } catch (e){ return false; }
+    }
+    function mark(){
+      try { window.sessionStorage.setItem(KEY, "1"); } catch (e){}
+    }
+    function num(n){ return Number(n || 0).toLocaleString("ko-KR"); }
+    function start(){
+      var first = !seen();
+      var url = "https://tabi-my-bot.stelnote.workers.dev/api/visits?page=home" + (first ? "" : "&hit=0");
+      var ctrl = window.AbortController ? new AbortController() : null;
+      var tid = window.setTimeout(function(){ if (ctrl) ctrl.abort(); }, 8000);
+      var opts = { cache:"no-store" };
+      if (ctrl) opts.signal = ctrl.signal;
+      fetch(url, opts)
+        .then(function(r){
+          if (!r.ok) throw new Error("http " + r.status);
+          return r.json();
+        })
+        .then(function(d){
+          if (!d || !d.ok) throw new Error("bad visits");
+          todayEl.textContent = num(d.today);
+          totalEl.textContent = num(d.total);
+          box.hidden = false;
+          if (first) mark();
+        })
+        .catch(function(){
+          box.hidden = true;
+        })
+        .then(function(){ window.clearTimeout(tid); });
+    }
+    return { start: start };
+  })();
+
   /* ---------------- boot ---------------- */
   var yr = $("#year");
   if (yr) yr.textContent = String(new Date().getFullYear());
@@ -1936,6 +1989,7 @@
   observeReveals();
   Live.start();
   Live.resume();
+  Visits.start();
 })();
 </script>
 </body>
