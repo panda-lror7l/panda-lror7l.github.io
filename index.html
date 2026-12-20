@@ -1,20 +1,20 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>대나무뿡댕이 · panda-lror7l</title>
-<meta name="description" content="덕질하다가 필요한 게 없으면 직접 만드는 사람. 스텔라이브 팬 도구와 공개 API, 디스코드 봇 2종을 만들고 운영합니다.">
+<title>panda-lror7l — Developer Portfolio · Edge APIs, Real-Time Bots &amp; PWAs</title>
+<meta name="description" content="Software developer building edge REST APIs on Cloudflare Workers, real-time Discord bots over WebSocket, GitHub Actions automation, and offline-first PWAs. Open-source projects and system architecture.">
 <meta name="author" content="panda-lror7l">
 <meta name="theme-color" content="#09090b">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="website">
-<meta property="og:title" content="대나무뿡댕이 · panda-lror7l">
-<meta property="og:description" content="스텔라이브 팬 도구, 공개 API, 디스코드 봇. 만든 것과 변경 기록을 한 페이지에.">
+<meta property="og:title" content="panda-lror7l — Developer Portfolio">
+<meta property="og:description" content="Edge APIs on Cloudflare Workers, real-time Discord bots, GitHub Actions pipelines, and offline-first PWAs. Open source.">
 <meta property="og:url" content="https://panda-lror7l.github.io/">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309090b'/%3E%3Crect x='.75' y='.75' width='62.5' height='62.5' rx='13.4' fill='none' stroke='%23ffffff' stroke-opacity='.16' stroke-width='1.5'/%3E%3Cpath d='M23 45V19h9.9c5.5 0 8.9 2.7 8.9 7.4s-3.4 7.6-8.9 7.6H28.6V45Zm5.6-15.3h3.6c2.5 0 3.9-1.1 3.9-3.2s-1.4-3.2-3.9-3.2h-3.6Z' fill='%23ededf0'/%3E%3C/svg%3E">
-<script>document.documentElement.className += " js";</script>
+<script>try{if(localStorage.getItem("pl7_lang")==="kr"){document.documentElement.setAttribute("data-lang","kr");document.documentElement.lang="ko";}}catch(e){}document.documentElement.className+=" js";</script>
 <style>
   /* ============ tokens ============ */
   :root{
@@ -100,7 +100,7 @@
     backdrop-filter:saturate(180%) blur(14px);
     border-bottom:1px solid var(--line);
   }
-  .bar-in{height:56px;display:flex;align-items:center;gap:18px}
+  .bar-in{height:56px;display:flex;align-items:center;gap:16px}
   .brand{display:flex;align-items:center;gap:9px;flex:none}
   .mark{
     width:20px;height:20px;border-radius:6px;flex:none;display:grid;place-items:center;
@@ -120,6 +120,14 @@
   .tabs a:hover{color:var(--fg);background:rgba(255,255,255,.045)}
   .tabs a[aria-current="page"]{color:var(--fg);background:rgba(255,255,255,.075);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
   .bar-right{display:flex;align-items:center;gap:8px;flex:none;margin-left:auto}
+  .lang-toggle{
+    display:inline-flex;align-items:center;height:32px;padding:2px;
+    border:1px solid var(--line);border-radius:8px;background:rgba(255,255,255,.02);
+    font-family:var(--mono);font-size:11px;letter-spacing:.02em;
+  }
+  .lang-toggle button{height:26px;padding:0 8px;border-radius:6px;color:var(--mute);transition:color .16s,background .16s}
+  .lang-toggle button:hover{color:var(--dim)}
+  .lang-toggle button.on{background:rgba(255,255,255,.1);color:var(--fg)}
   .cmdk{
     display:flex;align-items:center;gap:8px;height:32px;padding:0 8px 0 10px;
     border:1px solid var(--line);border-radius:8px;background:rgba(255,255,255,.02);
@@ -187,7 +195,7 @@
   /* ============ hero / bento ============ */
   .bento{display:grid;gap:12px;grid-template-columns:repeat(12,minmax(0,1fr));padding-top:40px}
   .card-hero{grid-column:span 7;grid-row:span 2;padding:34px 32px 26px;display:flex;flex-direction:column}
-  .statusline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+  .statusline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:20px}
   .status-badge{
     display:inline-flex;align-items:center;gap:7px;height:24px;padding:0 9px;
     border:1px solid rgba(62,207,142,.26);border-radius:999px;background:rgba(62,207,142,.07);
@@ -205,8 +213,12 @@
   .visit-badge svg{width:13px;height:13px;flex:none;color:var(--mute)}
   .visit-badge b{font-weight:500;color:#e7e7ec}
   .visit-badge .sep{color:#4b4b55}
+  .hero-role{
+    margin:-4px 0 10px;font-family:var(--mono);font-size:11.5px;letter-spacing:.07em;
+    text-transform:uppercase;color:var(--dim);
+  }
   h1{
-    font-size:clamp(2.5rem,5.4vw,3.9rem);
+    font-size:clamp(2.4rem,5.2vw,3.75rem);
     line-height:1.04;letter-spacing:-.045em;font-weight:640;
     background:linear-gradient(180deg,#ffffff 18%,#d2d2da 100%);
     -webkit-background-clip:text;background-clip:text;color:transparent;
@@ -220,7 +232,7 @@
   .handle:hover{color:var(--fg)}
   .handle svg{width:14px;height:14px;flex:none;opacity:.85}
   .handle-sep{width:1px;height:12px;background:var(--line);display:inline-block}
-  .intro{margin-top:20px;font-size:15.5px;line-height:1.72;color:var(--dim);max-width:44ch}
+  .intro{margin-top:20px;font-size:15.5px;line-height:1.72;color:var(--dim);max-width:52ch}
   .intro b{color:#e7e7ec;font-weight:600}
   .intro .faint{color:var(--mute)}
   .cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
@@ -282,7 +294,7 @@
   @keyframes sh{0%{background-position:200% 0}100%{background-position:-40% 0}}
 
   /* small bottom cards */
-  .card-stack,.card-api,.card-quick{grid-column:span 4;padding:18px 18px 16px;display:flex;flex-direction:column}
+  .card-stack,.card-api,.card-repos{grid-column:span 4;padding:18px 18px 16px;display:flex;flex-direction:column}
   .card-title{display:flex;align-items:center;gap:8px;margin-bottom:12px}
   .card-title h3{font-size:12.5px;font-weight:600;color:var(--fg)}
   .card-title .chip{margin-left:auto}
@@ -316,7 +328,30 @@
     margin-top:auto;padding-top:12px;border-top:1px solid var(--line-2);
     font-size:11px;color:var(--mute);
   }
+  .quick-foot a{color:var(--dim);transition:color .16s}
+  .quick-foot a:hover{color:#fff}
   .quick-foot .mono{color:var(--dim)}
+
+  /* ============ architecture ============ */
+  .card-arch{margin-top:12px;padding:28px 28px 22px}
+  .arch-head .kicker{margin-bottom:10px}
+  .arch-head h2{font-size:clamp(1.35rem,2.4vw,1.75rem);letter-spacing:-.03em;font-weight:620;line-height:1.25}
+  .arch-head p{font-size:13.5px;color:var(--mute);max-width:66ch;margin-top:8px}
+  .arch{margin-top:22px}
+  .arch-layer{display:grid;grid-template-columns:190px minmax(0,1fr);gap:22px;align-items:start;padding:16px 0;border-top:1px solid var(--line-2)}
+  .arch-layer:first-of-type{border-top:0;padding-top:4px}
+  .arch-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding-top:3px}
+  .arch-label b{display:block;font-family:var(--sans);font-size:13.5px;font-weight:600;letter-spacing:-.01em;color:var(--fg);text-transform:none;margin-bottom:2px}
+  .arch-items{display:flex;flex-wrap:wrap;gap:6px}
+  .arch-items span{
+    display:inline-flex;align-items:center;height:27px;padding:0 9px;
+    border:1px solid var(--line);border-radius:7px;background:rgba(255,255,255,.025);
+    font-family:var(--mono);font-size:11px;color:#c9c9d3;
+  }
+  .arch-sep{width:1px;height:14px;margin-left:20px;background:linear-gradient(180deg,var(--line-hi),var(--line-2))}
+  .arch-foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:20px;padding-top:14px;border-top:1px solid var(--line-2);font-size:11.5px;color:var(--mute)}
+  .arch-foot a{color:var(--dim);transition:color .16s}
+  .arch-foot a:hover{color:#fff}
 
   /* ============ sections ============ */
   .sec{padding:64px 0 8px}
@@ -326,7 +361,7 @@
     text-transform:uppercase;color:var(--mute);margin-bottom:10px;
   }
   .sec-head h2{font-size:clamp(1.45rem,2.6vw,1.9rem);letter-spacing:-.03em;font-weight:620;line-height:1.25}
-  .sec-head p{font-size:13.5px;color:var(--mute);max-width:52ch;margin-top:6px}
+  .sec-head p{font-size:13.5px;color:var(--mute);max-width:56ch;margin-top:6px}
   .sec-head .aside{margin-left:auto;display:flex;align-items:center;gap:8px}
 
   /* filters */
@@ -344,7 +379,7 @@
   /* project grid */
   .grid{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
   .card.proj{padding:0}
-  .proj-link{display:flex;flex-direction:column;height:100%;min-height:200px;padding:18px 18px 15px}
+  .proj-link{display:flex;flex-direction:column;height:100%;min-height:210px;padding:18px 18px 15px}
   .proj-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px}
   .ico{
     width:30px;height:30px;display:grid;place-items:center;border-radius:8px;
@@ -427,7 +462,7 @@
   .contact{margin-top:56px;padding:26px 26px 24px;display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap}
   .contact-l{flex:1;min-width:240px}
   .contact h2{font-size:1.15rem;letter-spacing:-.02em;font-weight:620;margin-top:2px}
-  .contact p{font-size:13px;color:var(--mute);margin-top:6px;max-width:44ch}
+  .contact p{font-size:13px;color:var(--mute);margin-top:6px;max-width:46ch}
   .contact-r{display:flex;flex-direction:column;gap:7px;min-width:min(100%,320px)}
   .mailbtn{
     display:flex;align-items:center;gap:9px;height:40px;padding:0 12px;
@@ -440,7 +475,7 @@
   .contact-links{display:flex;gap:6px;flex-wrap:wrap}
 
   /* footer */
-  #contact,#main{scroll-margin-top:78px}
+  #contact,#main,#architecture{scroll-margin-top:78px}
   footer{padding:34px 0 44px;border-top:1px solid var(--line-2);margin-top:40px}
   .foot-in{display:flex;gap:12px;flex-wrap:wrap;align-items:center;font-size:11.5px;color:#5b5b66}
   .foot-in .mono{color:#6f6f7a}
@@ -556,8 +591,8 @@
   @media (max-width:1080px){
     .card-hero{grid-column:span 12;grid-row:auto}
     .card-live{grid-column:span 12;grid-row:auto}
-    .card-stack,.card-api,.card-quick{grid-column:span 6}
-    .card-quick{grid-column:span 12}
+    .card-stack,.card-api,.card-repos{grid-column:span 6}
+    .card-repos{grid-column:span 12}
     .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   }
   @media (max-width:860px){
@@ -574,20 +609,23 @@
     .metrics{padding-top:20px}
     .metric b{font-size:15px}
     .metric span{font-size:10.5px}
-    .card-stack,.card-api,.card-quick{grid-column:span 12}
+    .card-stack,.card-api,.card-repos{grid-column:span 12}
+    .card-arch{padding:20px 18px 18px}
+    .arch-layer{grid-template-columns:1fr;gap:8px;padding:14px 0}
+    .arch-sep{display:none}
     .grid{grid-template-columns:1fr}
     .sec{padding:48px 0 4px}
     .cmdk span{display:none}
     .cmdk{padding:0 7px}
     .icon-link{display:none}
-    .bar-in{gap:10px;height:52px}
+    .bar-in{gap:9px;height:52px}
     .wordmark{font-size:12.5px}
     .tabs a{font-size:12.5px;padding:0 8px}
     .contact{padding:20px;gap:16px}
     .sheet-top{padding:14px 16px;gap:10px}
     .sheet-body{padding:16px 16px 20px}
     .palette{padding:8vh 12px 12px}
-    h1{font-size:clamp(2rem,8.6vw,2.7rem)}
+    h1{font-size:clamp(1.95rem,8.8vw,2.6rem)}
     .intro{font-size:14.5px}
   }
   @media (max-width:680px){
@@ -596,7 +634,7 @@
     .tabs{order:3;flex:1 1 100%;gap:0;margin:0 0 8px;padding-bottom:1px}
     .tabs a{font-size:12.5px;padding:0 9px;height:28px}
     .wordmark{font-size:12.5px}
-    #contact,#main{scroll-margin-top:104px}
+    #contact,#main,#architecture{scroll-margin-top:104px}
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
@@ -606,7 +644,7 @@
 </style>
 </head>
 <body>
-<a class="skip" href="#main">본문으로 건너뛰기</a>
+<a class="skip" href="#main" data-i18n="ui.skip">Skip to content</a>
 
 <div class="backdrop" aria-hidden="true">
   <div class="ambient"></div>
@@ -616,20 +654,24 @@
 
 <header class="topbar">
   <div class="wrap bar-in">
-    <a class="brand" href="#home" aria-label="개요로">
+    <a class="brand" href="#home" aria-label="Overview" data-i18n-attr="aria-label:ui.brandAria">
       <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7.6 19V5h5.2c3.1 0 5.1 1.6 5.1 4.5S15.9 14 12.8 14H10.7v5Zm3.1-7.6h1.7c1.5 0 2.4-.7 2.4-1.9s-.9-1.9-2.4-1.9h-1.7Z"/></svg></span>
       <span class="wordmark">panda-lror7l</span>
     </a>
-    <nav class="tabs" aria-label="페이지 이동">
-      <a href="#home" data-view="home" aria-current="page">개요</a>
-      <a href="#tools" data-view="tools">프로젝트</a>
-      <a href="#bots" data-view="bots">디스코드 봇</a>
-      <a href="#timeline" data-view="timeline">변경 기록</a>
+    <nav class="tabs" aria-label="Primary" data-i18n-attr="aria-label:ui.navAria">
+      <a href="#home" data-view="home" aria-current="page" data-i18n="nav.overview">Overview</a>
+      <a href="#tools" data-view="tools" data-i18n="nav.projects">Projects</a>
+      <a href="#bots" data-view="bots" data-i18n="nav.bots">Discord Bots</a>
+      <a href="#timeline" data-view="timeline" data-i18n="nav.changelog">Changelog</a>
     </nav>
     <div class="bar-right">
+      <div class="lang-toggle" role="group" aria-label="Language" data-i18n-attr="aria-label:ui.langAria">
+        <button type="button" id="langEn" class="on" aria-pressed="true">EN</button>
+        <button type="button" id="langKr" aria-pressed="false">KR</button>
+      </div>
       <button class="cmdk" id="openPalette" type="button" aria-haspopup="dialog" aria-keyshortcuts="Meta+K Control+K">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
-        <span>검색</span>
+        <span data-i18n="ui.search">Search</span>
         <kbd>⌘K</kbd>
       </button>
       <a class="icon-link" href="https://github.com/panda-lror7l" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
@@ -641,7 +683,7 @@
 
 <main id="main">
 
-  <!-- ================= 개요 ================= -->
+  <!-- ================= overview ================= -->
   <div class="view" id="view-home">
     <div class="wrap">
       <div class="bento">
@@ -649,18 +691,19 @@
         <section class="card card-hero reveal">
           <div class="statusline">
             <span class="status-badge" id="sysBadge"><i aria-hidden="true"></i><span id="sysText">Operational</span></span>
-            <span class="ver">v1.10</span>
+            <span class="ver">v2.0</span>
             <span class="ver">·</span>
             <span class="ver">2026</span>
-            <span class="visit-badge" id="visitBadge" hidden title="오늘 · 누적 방문자">
+            <span class="visit-badge" id="visitBadge" hidden title="Today · total visitors" data-i18n-attr="title:ui.visitTitle">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.6"/></svg>
-              <span>오늘 <b class="mono" id="visitToday">–</b></span>
+              <span><span data-i18n="ui.visitToday">Today</span> <b class="mono" id="visitToday">–</b></span>
               <span class="sep" aria-hidden="true">·</span>
-              <span>누적 <b class="mono" id="visitTotal">–</b></span>
+              <span><span data-i18n="ui.visitTotal">Total</span> <b class="mono" id="visitTotal">–</b></span>
             </span>
           </div>
 
-          <h1>대나무뿡댕이</h1>
+          <p class="hero-role" data-i18n="hero.role">Software Developer · Edge APIs · Real-Time Bots · PWAs</p>
+          <h1>panda-lror7l</h1>
 
           <div class="handle-row">
             <a class="handle" href="https://github.com/panda-lror7l" target="_blank" rel="noopener">
@@ -668,18 +711,14 @@
               @panda-lror7l
             </a>
             <span class="handle-sep" aria-hidden="true"></span>
-            <a class="handle" href="#tools">만든 것 10개</a>
+            <a class="handle" href="#tools" data-i18n="hero.handleSub">10 open-source projects</a>
           </div>
 
-          <p class="intro">
-            덕질하다가 <b>필요한 게 없으면 직접 만드는 편</b>입니다.
-            스텔라이브 팬 도구와 공개 API, 디스코드 봇을 만들고 있어요.
-            <span class="faint">라이브러리 없이 손으로 쓰고, 서버비는 0원으로 돌아갑니다.</span>
-          </p>
+          <p class="intro" data-i18n="hero.intro">I design, build, and operate my own software end to end — <b>REST APIs on Cloudflare Workers with KV edge caching</b>, <b>real-time Discord bots over WebSocket</b>, <b>GitHub Actions automation pipelines</b>, and <b>offline-first PWAs on GitHub Pages</b>. Everything is open source and runs on free-tier infrastructure.</p>
 
           <div class="cta">
             <a class="btn solid" href="#tools">
-              프로젝트 보기
+              <span data-i18n="hero.ctaProjects">View projects</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
             <a class="btn ghost" href="https://github.com/panda-lror7l" target="_blank" rel="noopener">
@@ -688,119 +727,173 @@
             </a>
             <button class="btn ghost" id="heroPalette" type="button">
               <kbd>⌘K</kbd>
-              빠른 검색
+              <span data-i18n="hero.ctaSearch">Quick search</span>
             </button>
           </div>
 
           <div class="metrics">
-            <div class="metric"><b>10</b><span>Projects</span></div>
-            <div class="metric"><b>2</b><span>Bots</span></div>
-            <div class="metric"><b>15</b><span>Members</span></div>
-            <div class="metric"><b>₩0</b><span>Server</span></div>
+            <div class="metric"><b id="statRepos">16</b><span data-i18n="metric.repos">Public repos</span></div>
+            <div class="metric"><b id="statCommits">452</b><span data-i18n="metric.commits">Commits</span></div>
+            <div class="metric"><b>2</b><span data-i18n="metric.bots">Discord bots</span></div>
+            <div class="metric"><b>$0</b><span data-i18n="metric.infra">Monthly infra</span></div>
           </div>
         </section>
 
         <section class="card card-live reveal" aria-labelledby="liveTitle">
           <div class="live-head">
-            <span class="live-tag" id="liveTitle"><span class="dot live" aria-hidden="true"></span>stelnote-api</span>
-            <span class="chip mono" id="latStatus" title="status 응답 시간">— ms</span>
+            <span class="live-tag" id="liveTitle"><span class="dot live" aria-hidden="true"></span><span data-i18n="live.tag">stelnote-api · production</span></span>
+            <span class="chip mono" id="latStatus" title="status response time">— ms</span>
             <div class="right">
-              <button class="mini" id="liveRefresh" type="button" aria-label="새로고침" title="새로고침">
+              <button class="mini" id="liveRefresh" type="button" aria-label="Refresh" title="Refresh" data-i18n-attr="aria-label:live.refresh;title:live.refresh">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4.5V10h-5.4"/></svg>
               </button>
             </div>
           </div>
 
           <div class="live-block">
-            <div class="block-head"><h3>지금 생방 중</h3><span class="chip mono" id="liveCount">확인 중</span></div>
+            <div class="block-head"><h3 data-i18n="live.statusHead">Live status</h3><span class="chip mono" id="liveCount" data-i18n="live.checking">checking</span></div>
             <div id="onAirBody" aria-live="polite" aria-busy="true">
               <div class="skel" aria-hidden="true"><i></i><i></i><i></i></div>
             </div>
           </div>
 
           <div class="live-block">
-            <div class="block-head"><h3>최신 카페 글</h3><span class="chip mono" id="liveNoticeCount">확인 중</span></div>
+            <div class="block-head"><h3 data-i18n="live.noticesHead">Latest notices</h3><span class="chip mono" id="liveNoticeCount" data-i18n="live.checking">checking</span></div>
             <div id="noticeBody" aria-live="polite" aria-busy="true">
               <div class="skel" aria-hidden="true"><i></i><i></i></div>
             </div>
           </div>
 
           <div class="live-foot">
-            <span id="liveStamp">불러오는 중…</span>
+            <span id="liveStamp" data-i18n="live.loading">Loading…</span>
             <a href="https://stelnote-api.stelnote.workers.dev/api" target="_blank" rel="noopener">API ↗</a>
           </div>
         </section>
 
         <section class="card card-stack reveal">
-          <div class="card-title"><h3>스택</h3><span class="chip mono">2026</span></div>
-          <div class="kv"><b>Cloudflare Workers</b><span>API · 봇 런타임</span><em>edge</em></div>
-          <div class="kv"><b>GitHub Pages</b><span>정적 호스팅</span><em>static</em></div>
-          <div class="kv"><b>GitHub Actions</b><span>정기 수집 · 배포</span><em>cron</em></div>
-          <div class="kv"><b>Discord API</b><span>웹훅 · 슬래시 커맨드</span><em>v10</em></div>
-          <div class="kv"><b>Python</b><span>수집 스크립트</span><em>3.x</em></div>
-          <div class="kv"><b>YouTube Data API</b><span>곡 색인</span><em>v3</em></div>
+          <div class="card-title"><h3 data-i18n="stack.title">Tech stack</h3><span class="chip mono">2026</span></div>
+          <div class="kv"><b>JavaScript (ES2022)</b><span data-i18n="stack.js">Node.js 20+ &amp; browser</span><em>esm</em></div>
+          <div class="kv"><b>Cloudflare Workers</b><span data-i18n="stack.workers">REST APIs · KV · Cron</span><em>edge</em></div>
+          <div class="kv"><b>Discord.js v14</b><span data-i18n="stack.djs">Slash commands · WebSocket</span><em>bots</em></div>
+          <div class="kv"><b>WebSocket (ws)</b><span data-i18n="stack.ws">Real-time chat ingestion</span><em>stream</em></div>
+          <div class="kv"><b>GitHub Actions</b><span data-i18n="stack.actions">Scheduled collectors · CI</span><em>cron</em></div>
+          <div class="kv"><b>Python 3</b><span data-i18n="stack.py">Scrapers &amp; data pipelines</span><em>etl</em></div>
+          <div class="kv"><b>PWA · Service Worker</b><span data-i18n="stack.pwa">Offline-first static apps</span><em>web</em></div>
+          <div class="kv"><b>iCalendar (RFC 5545)</b><span data-i18n="stack.ics">Automated .ics feeds</span><em>ics</em></div>
         </section>
 
         <section class="card card-api reveal">
-          <div class="card-title"><h3>stelnote-api</h3><span class="chip mono" id="latNotices" title="notices 응답 시간">— ms</span></div>
-          <div class="code"><span class="p">$</span>curl -s <span class="u">stelnote-api.stelnote.workers.dev/api</span></div>
+          <div class="card-title"><h3>stelnote-api</h3><span class="chip mono" id="latNotices" title="notices response time">— ms</span></div>
+          <div class="code"><span class="p">$</span>curl -s <span class="u">stelnote-api.stelnote.workers.dev/api/status</span></div>
           <div class="eps">
-            <a href="https://stelnote-api.stelnote.workers.dev/api/status" target="_blank" rel="noopener"><code>/api/status</code><span>생방 상태</span></a>
-            <a href="https://stelnote-api.stelnote.workers.dev/api/notices" target="_blank" rel="noopener"><code>/api/notices</code><span>카페 공지</span></a>
-            <a href="https://stelnote-api.stelnote.workers.dev/api/songs" target="_blank" rel="noopener"><code>/api/songs</code><span>곡 목록</span></a>
-            <a href="https://stelnote-api.stelnote.workers.dev/api/live/chat-stats" target="_blank" rel="noopener"><code>/api/live/chat-stats</code><span>채팅 화력</span></a>
+            <a href="https://stelnote-api.stelnote.workers.dev/api/status" target="_blank" rel="noopener"><code>/api/status</code><span data-i18n="api.epStatus">Live status · 15 members</span></a>
+            <a href="https://stelnote-api.stelnote.workers.dev/api/notices" target="_blank" rel="noopener"><code>/api/notices</code><span data-i18n="api.epNotices">Aggregated cafe notices</span></a>
+            <a href="https://stelnote-api.stelnote.workers.dev/api/songs" target="_blank" rel="noopener"><code>/api/songs</code><span data-i18n="api.epSongs">77 indexed songs</span></a>
+            <a href="https://stelnote-api.stelnote.workers.dev/api/live/chat-stats" target="_blank" rel="noopener"><code>/api/live/chat-stats</code><span data-i18n="api.epChat">Chat rate per minute</span></a>
           </div>
-          <a class="more-link" href="https://stelnote-api.stelnote.workers.dev/" target="_blank" rel="noopener">문서 열기 ↗</a>
+          <a class="more-link" href="https://stelnote-api.stelnote.workers.dev/" target="_blank" rel="noopener" data-i18n="api.docs">Open API docs ↗</a>
         </section>
 
-        <section class="card card-quick reveal">
-          <div class="card-title"><h3>지금 돌아가는 것</h3><span class="chip ok">4</span></div>
+        <section class="card card-repos reveal">
+          <div class="card-title"><h3 data-i18n="repos.title">Open source</h3><span class="chip mono">GitHub</span></div>
           <div class="rows">
-            <a class="row" href="https://panda-lror7l.github.io/stelnote/" target="_blank" rel="noopener">
+            <a class="row" href="https://github.com/panda-lror7l/stelnote-api" target="_blank" rel="noopener">
               <span class="dot live" aria-hidden="true"></span>
-              <span class="r-name">스텔 노트</span>
-              <span class="r-sub">생일·기록·링크 허브</span>
-              <span class="r-num">↗</span>
-            </a>
-            <a class="row" href="https://panda-lror7l.github.io/stellive-calendar/" target="_blank" rel="noopener">
-              <span class="dot live" aria-hidden="true"></span>
-              <span class="r-name">일정 캘린더</span>
-              <span class="r-sub">생일·기념일 .ics</span>
+              <span class="r-name">stelnote-api</span>
+              <span class="r-sub" data-i18n="repos.api">Cloudflare Workers · KV cache</span>
               <span class="r-num">↗</span>
             </a>
             <a class="row" href="https://github.com/panda-lror7l/stelnote-bot" target="_blank" rel="noopener">
               <span class="dot live" aria-hidden="true"></span>
-              <span class="r-name">알림 봇</span>
-              <span class="r-sub">카페·치지직 알림</span>
+              <span class="r-name">stelnote-bot</span>
+              <span class="r-sub" data-i18n="repos.bot">Alert bot · Workers + Cron</span>
               <span class="r-num">↗</span>
             </a>
             <a class="row" href="https://github.com/panda-lror7l/stelnote-clip-bot" target="_blank" rel="noopener">
               <span class="dot" aria-hidden="true"></span>
-              <span class="r-name">자동클립 수집</span>
-              <span class="r-sub">화력 튀는 구간 찾기</span>
-              <span class="r-num">beta</span>
+              <span class="r-name">stelnote-clip-bot</span>
+              <span class="r-sub" data-i18n="repos.clip">Node.js · discord.js · WebSocket</span>
+              <span class="r-num">↗</span>
+            </a>
+            <a class="row" href="https://github.com/panda-lror7l/stelnote" target="_blank" rel="noopener">
+              <span class="dot" aria-hidden="true"></span>
+              <span class="r-name">stelnote</span>
+              <span class="r-sub" data-i18n="repos.stelnote">Offline-first PWA</span>
+              <span class="r-num">↗</span>
             </a>
           </div>
           <div class="quick-foot">
-            <span>Pages + Workers</span>
-            <span class="mono">₩0 / 월</span>
+            <a href="./stats/" data-i18n="repos.stats">Stats dashboard →</a>
+            <a class="mono" href="https://github.com/panda-lror7l" target="_blank" rel="noopener">github.com/panda-lror7l ↗</a>
           </div>
         </section>
 
       </div>
 
+      <!-- architecture -->
+      <section class="card card-arch reveal" id="architecture" aria-labelledby="archTitle">
+        <div class="arch-head">
+          <span class="kicker" data-i18n="arch.kicker">00 — Architecture</span>
+          <h2 id="archTitle" data-i18n="arch.h2">How the system fits together</h2>
+          <p data-i18n="arch.p">One data pipeline feeds three client surfaces. Collectors run on a schedule, state is cached at the edge, and every client reads from the same JSON API.</p>
+        </div>
+        <div class="arch">
+          <div class="arch-layer">
+            <div class="arch-label"><b data-i18n="arch.l1t">Data sources</b>01 · Input</div>
+            <div class="arch-items">
+              <span data-i18n="arch.l1a">Chzzk live &amp; chat WebSocket</span>
+              <span data-i18n="arch.l1b">Naver Cafe boards</span>
+              <span>YouTube Data API v3</span>
+              <span>GitHub REST API</span>
+            </div>
+          </div>
+          <div class="arch-sep" aria-hidden="true"></div>
+          <div class="arch-layer">
+            <div class="arch-label"><b data-i18n="arch.l2t">Collection</b>02 · Workers</div>
+            <div class="arch-items">
+              <span data-i18n="arch.l2a">Python collectors · GitHub Actions cron</span>
+              <span data-i18n="arch.l2b">Cloudflare Cron Worker · every minute</span>
+              <span data-i18n="arch.l2c">Node.js WebSocket ingester</span>
+            </div>
+          </div>
+          <div class="arch-sep" aria-hidden="true"></div>
+          <div class="arch-layer">
+            <div class="arch-label"><b data-i18n="arch.l3t">Edge API &amp; state</b>03 · Service</div>
+            <div class="arch-items">
+              <span>Cloudflare Workers</span>
+              <span>REST / JSON</span>
+              <span data-i18n="arch.l3a">Workers KV cache · 45–300 s TTL</span>
+              <span>CORS</span>
+            </div>
+          </div>
+          <div class="arch-sep" aria-hidden="true"></div>
+          <div class="arch-layer">
+            <div class="arch-label"><b data-i18n="arch.l4t">Clients</b>04 · Output</div>
+            <div class="arch-items">
+              <span data-i18n="arch.l4a">Static PWAs · GitHub Pages</span>
+              <span data-i18n="arch.l4b">Service Worker offline cache</span>
+              <span data-i18n="arch.l4c">Discord slash commands &amp; webhooks</span>
+            </div>
+          </div>
+        </div>
+        <div class="arch-foot">
+          <span data-i18n="arch.note">Every layer is open source.</span>
+          <a href="https://github.com/panda-lror7l?tab=repositories" target="_blank" rel="noopener">github.com/panda-lror7l ↗</a>
+        </div>
+      </section>
+
       <!-- contact -->
       <section class="card contact reveal" id="contact">
         <div class="contact-l">
           <span class="kicker">Contact</span>
-          <h2>연락</h2>
-          <p>버그 제보, 기능 건의, 그냥 하고 싶은 말 다 좋아요. 도구 관련 오류는 GitHub 이슈로 남겨 주시면 확인합니다.</p>
+          <h2 data-i18n="contact.h2">Get in touch</h2>
+          <p data-i18n="contact.p">Bug reports, feature requests, or collaboration — open an issue on GitHub or send an email.</p>
         </div>
         <div class="contact-r">
           <button class="mailbtn" id="copyMail" type="button">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
             <span>contact@yongji.is-a.dev</span>
-            <span class="hint">복사</span>
+            <span class="hint" data-i18n="contact.copy">copy</span>
           </button>
           <div class="contact-links">
             <a class="btn ghost sm" href="https://github.com/panda-lror7l" target="_blank" rel="noopener">
@@ -809,7 +902,7 @@
             </a>
             <a class="btn ghost sm" href="https://github.com/panda-lror7l/panda-lror7l.github.io/issues" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M12 8v4.6M12 16.2h.01"/></svg>
-              이슈로 제보
+              <span data-i18n="contact.issue">Open an issue</span>
             </a>
           </div>
         </div>
@@ -817,431 +910,86 @@
     </div>
   </div>
 
-  <!-- ================= 프로젝트 ================= -->
+  <!-- ================= projects ================= -->
   <div class="view" id="view-tools" hidden>
     <div class="wrap">
       <section class="sec">
         <div class="sec-head reveal">
           <div>
-            <span class="kicker">01 — Projects</span>
-            <h2>만든 것</h2>
-            <p>전부 혼자 만들고 서버비 0원으로 굴러갑니다. 카드를 누르면 만든 이유와 기능이 열립니다.</p>
+            <span class="kicker" data-i18n="projects.kicker">01 — Projects</span>
+            <h2 data-i18n="projects.h2">Open-source projects</h2>
+            <p data-i18n="projects.p">Ten projects I designed, built, and maintain — with the stack and architecture behind each one. Click a card for details.</p>
           </div>
-          <div class="aside"><span class="chip mono">10 items</span></div>
+          <div class="aside"><span class="chip mono"><span data-i18n="projects.items">10 items</span></span></div>
         </div>
 
-        <div class="filters reveal" role="group" aria-label="카테고리 필터">
-          <button type="button" data-filter="all" class="is-on" aria-pressed="true">전체 <em>10</em></button>
-          <button type="button" data-filter="web" aria-pressed="false">웹 도구 <em>4</em></button>
-          <button type="button" data-filter="media" aria-pressed="false">캘린더·뮤직 <em>2</em></button>
-          <button type="button" data-filter="api" aria-pressed="false">API·봇 <em>4</em></button>
+        <div class="filters reveal" id="projFilters" role="group" aria-label="Category filter" data-i18n-attr="aria-label:projects.filterAria">
+          <button type="button" data-filter="all" class="is-on" aria-pressed="true"><span data-i18n="filter.all">All</span> <em>10</em></button>
+          <button type="button" data-filter="web" aria-pressed="false"><span data-i18n="filter.web">Web apps</span> <em>6</em></button>
+          <button type="button" data-filter="api" aria-pressed="false"><span data-i18n="filter.api">API &amp; automation</span> <em>2</em></button>
+          <button type="button" data-filter="bot" aria-pressed="false"><span data-i18n="filter.bot">Bots</span> <em>2</em></button>
         </div>
 
-        <div class="grid" id="projGrid">
+        <div class="grid" id="projGrid"></div>
 
-          <article class="card proj reveal" data-cat="web">
-            <a class="proj-link" href="https://panda-lror7l.github.io/stelnote/" target="_blank" rel="noopener" data-tool="stelnote" aria-haspopup="dialog">
-              <span class="proj-top">
-                <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H18a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6.5A1.5 1.5 0 0 1 5 19.5Z"/><path d="M8 3v18"/><path d="m14.4 8.2.8 1.7 1.8.3-1.3 1.3.3 1.8-1.6-.9-1.6.9.3-1.8-1.3-1.3 1.8-.3Z"/></svg></span>
-                <span class="idx">01</span>
-              </span>
-              <h3>스텔 노트</h3>
-              <p class="desc">생일 D-DAY · 멤버 도감 · 입덕 연대기 · 링크 허브를 한 페이지에. 치지직 로그인을 붙이면 팔로우·구독 기록까지 보입니다.</p>
-              <span class="proj-foot"><span class="tag">웹 도구</span><span class="go">상세 →</span></span>
-            </a>
-          </article>
-
-          <article class="card proj reveal" data-cat="media">
-            <a class="proj-link" href="https://panda-lror7l.github.io/stellive-calendar/" target="_blank" rel="noopener" data-tool="calendar" aria-haspopup="dialog">
-              <span class="proj-top">
-                <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="8.5" cy="14.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="12.5" cy="14.5" r="1.2" fill="currentColor" stroke="none"/></svg></span>
-                <span class="idx">02</span>
-              </span>
-              <h3>스텔라이브 캘린더</h3>
-              <p class="desc">생일·데뷔 기념일·굿즈 일정과 확정 방송을 내 캘린더에 자동으로 구독하는 iCalendar.</p>
-              <span class="proj-foot"><span class="tag">캘린더</span><span class="go">상세 →</span></span>
-            </a>
-          </article>
-
-          <article class="card proj reveal" data-cat="media">
-            <a class="proj-link" href="https://panda-lror7l.github.io/stelnote-music/" target="_blank" rel="noopener" data-tool="music" aria-haspopup="dialog">
-              <span class="proj-top">
-                <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6.5l10-2.3V16"/><circle cx="6.4" cy="18" r="2.6"/><circle cx="16.4" cy="16" r="2.6"/></svg></span>
-                <span class="idx">03</span>
-              </span>
-              <h3>테마별 뮤직 플레이어</h3>
-              <p class="desc">공식 유튜브에 올라온 곡을 테마·멤버별로 골라 듣는 미니 플레이어.</p>
-              <span class="proj-foot"><span class="tag">뮤직</span><span class="go">상세 →</span></span>
-            </a>
-          </article>
-
-          <article class="card proj reveal" data-cat="web">
-            <a class="proj-link" href="https://panda-lror7l.github.io/stel-song-finder/" target="_blank" rel="noopener" data-tool="song-finder" aria-haspopup="dialog">
-              <span class="proj-top">
-                <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.4 15.4 4.6 4.6"/><path d="M9 12.4V8.9l4-1v3.5"/><circle cx="7.9" cy="12.6" r="1.15"/></svg></span>
-                <span class="idx">04</span>
-              </span>
-              <h3>노래 검색</h3>
-              <p class="desc">멤버가 부른 곡을 원곡·방송 기준으로 찾아 주는 검색 페이지.</p>
-              <span class="proj-foot"><span class="tag">웹 도구</span><span class="go">상세 →</span></span>
-            </a>
-          </article>
-
-          <article class="card proj reveal" data-cat="web">
-            <a class="proj-link" href="https://panda-lror7l.github.io/stel-monthly-live/" target="_blank" rel="noopener" data-tool="monthly-live" aria-haspopup="dialog">
-              <span class="proj-top">
-                <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4"/><path d="M4 20h16"/><rect x="7" y="12" width="3.2" height="5" rx="1"/><rect x="12.4" y="8.5" width="3.2" height="8.5" rx="1"/><rect x="17.8" y="14.5" width="3.2" height="2.5" rx="1"/></svg></span>
-                <span class="idx">05</span>
-              </span>
-              <h3>월별 방송 기록</h3>
-              <p class="desc">멤버별 월간 방송 시간을 모아 보는 기록 페이지. 일별 히트맵과 누적 추이까지.</p>
-              <span class="proj-foot"><span class="tag">웹 도구</span><span class="go">상세 →</span></span>
-            </a>
-          </article>
-
-          <article class="card proj reveal" data-cat="web">
-            <a class="proj-link" href="https://panda-lror7l.github.io/stelnote-tools/" target="_blank" rel="noopener" data-tool="tools" aria-haspopup="dialog">
-              <span class="proj-top">
-                <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></span>
-                <span class="idx">06</span>
-              </span>
-              <h3>도구 모음</h3>
-              <p class="desc">위 도구들을 한 페이지에 모아 둔 소개 페이지.</p>
-              <span class="proj-foot"><span class="tag">웹 도구</span><span class="go">상세 →</span></span>
-            </a>
-          </article>
-
-          <article class="card proj reveal" data-cat="api">
-            <a class="proj-link" href="https://github.com/panda-lror7l/stelnote-api" target="_blank" rel="noopener" data-tool="api" aria-haspopup="dialog">
-              <span class="proj-top">
-                <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 4.5 5.2 8.8a1.6 1.6 0 0 0 0 2.3L9.5 15.4"/><path d="m14.5 4.5 4.3 4.3a1.6 1.6 0 0 1 0 2.3L14.5 15.4"/><path d="M4 20h6.5l3-6H20"/><circle cx="20" cy="14" r="1.4" fill="currentColor" stroke="none"/></svg></span>
-                <span class="idx">07</span>
-              </span>
-              <h3>스텔노트 API</h3>
-              <p class="desc">카페 공지·방송 상태·곡 목록을 돌려주는 공개 API. Cloudflare Workers로 돌아갑니다.</p>
-              <span class="proj-foot"><span class="tag">API</span><span class="go">상세 →</span></span>
-            </a>
-          </article>
-
-          <article class="card proj reveal" data-cat="api">
-            <a class="proj-link" href="https://github.com/panda-lror7l/stelnote-bot" target="_blank" rel="noopener" data-tool="bot-alert" aria-haspopup="dialog">
-              <span class="proj-top">
-                <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8.6a6 6 0 1 0-12 0c0 4.2-1.4 5.6-1.4 5.6h14.8S18 12.8 18 8.6Z"/><path d="M10 18a2.2 2.2 0 0 0 4 0"/><path d="M12 2.6v1.6"/></svg></span>
-                <span class="idx">08</span>
-              </span>
-              <h3>알림 봇</h3>
-              <p class="desc">카페 공지와 치지직 생방송 시작을 디스코드로 알려주는 봇.</p>
-              <span class="proj-foot"><span class="tag">봇</span><span class="go">상세 →</span></span>
-            </a>
-          </article>
-
-          <article class="card proj reveal" data-cat="api">
-            <a class="proj-link" href="https://github.com/panda-lror7l/stelnote-clip-bot" target="_blank" rel="noopener" data-tool="clip-bot" aria-haspopup="dialog">
-              <span class="proj-top">
-                <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="5.5" width="18.4" height="13" rx="2.5"/><path d="M2.8 9.6h18.4M2.8 14.4h18.4M7.6 5.5v13M16.4 5.5v13"/></svg></span>
-                <span class="idx">09</span>
-              </span>
-              <h3>자동클립 수집 봇</h3>
-              <p class="desc">채팅 화력이 튀는 구간을 찾아 다시보기 하이라이트 시점을 알려줍니다.</p>
-              <span class="proj-foot"><span class="tag">봇 · 베타</span><span class="go">상세 →</span></span>
-            </a>
-          </article>
-
-          <article class="card proj reveal" data-cat="api">
-            <a class="proj-link" href="https://github.com/panda-lror7l/naver-cafe-discord-watch" target="_blank" rel="noopener" data-tool="cafe-watch" aria-haspopup="dialog">
-              <span class="proj-top">
-                <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.3"/><circle cx="6" cy="18" r="2.3"/><circle cx="18" cy="12" r="2.3"/><path d="M6 8.3v7.4"/><path d="M8.2 6.9A5.5 5.5 0 0 1 15.7 12"/><path d="M8.2 17.1A5.5 5.5 0 0 0 15.7 12"/></svg></span>
-                <span class="idx">10</span>
-              </span>
-              <h3>카페 → 디스코드 알림 템플릿</h3>
-              <p class="desc">네이버 카페 특정 작성자의 새 글을 디스코드로 보내는 GitHub Actions 템플릿. 누구나 복사해서 쓸 수 있게 공개해 뒀습니다.</p>
-              <span class="proj-foot"><span class="tag">자동화</span><span class="go">상세 →</span></span>
-            </a>
-          </article>
-
-        </div>
-
-        <p class="foot-note">모두 팬이 개인적으로 만든 <b>비공식</b> 도구이고, 스텔라이브와는 관계가 없습니다. 원문과 권리는 각 원저작자에게 있습니다.</p>
+        <p class="foot-note" data-i18n="projects.note">All of these are <b>unofficial</b> fan-made tools created by an individual and are not affiliated with STELIVE. Original content and rights belong to their respective owners.</p>
       </section>
     </div>
   </div>
 
-  <!-- ================= 디스코드 봇 ================= -->
+  <!-- ================= bots ================= -->
   <div class="view" id="view-bots" hidden>
     <div class="wrap">
       <section class="sec">
         <div class="sec-head reveal">
           <div>
-            <span class="kicker">02 — Discord Bots</span>
-            <h2>디스코드 봇</h2>
-            <p>카페 공지부터 채팅 화력까지. 필요한 서버에만 초대해서 쓰는 비공식 봇 두 개입니다.</p>
+            <span class="kicker" data-i18n="bots.kicker">02 — Discord Bots</span>
+            <h2 data-i18n="bots.h2">Discord bots</h2>
+            <p data-i18n="bots.p">Two public bots built on the Discord API — a Cloudflare Workers alert bot and a Node.js WebSocket clip finder.</p>
           </div>
-          <div class="aside"><span class="chip mono">2 bots</span></div>
+          <div class="aside"><span class="chip mono" data-i18n="bots.count">2 bots</span></div>
         </div>
 
-        <div class="bots">
-          <article class="card bot reveal" data-tool="bot-alert" aria-haspopup="dialog">
-            <div class="bot-top">
-              <span class="bot-ava" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8.6a6 6 0 1 0-12 0c0 4.2-1.4 5.6-1.4 5.6h14.8S18 12.8 18 8.6Z"/><path d="M10 18a2.2 2.2 0 0 0 4 0"/><path d="M12 2.6v1.6"/></svg></span>
-              <div class="bot-id">
-                <h3>스텔노트 알림 봇</h3>
-                <span>cafe · live alerts</span>
-              </div>
-              <span class="chip ok">공개</span>
-            </div>
-            <p class="bot-desc">카페에 새 글이 올라오거나 멤버가 방송을 켜면 정해 둔 채널로 알려 줍니다. 채팅은 읽지 않고 웹훅으로만 보냅니다.</p>
-            <ul class="bot-feats">
-              <li><b>카페 공지 · 생방 시작</b> — 1분마다 확인하고, 멤버나 중요 글만 골라 받을 수 있어요.</li>
-              <li><b>받을 종류 고르기</b> — 카페 공지만, 방송 시작만, 둘 다 중에서 고릅니다.</li>
-              <li><b>제보와 답변</b> — <code class="mono">/제보</code>로 보낸 버그·건의는 표에 쌓이고 답장은 DM으로 와요.</li>
-            </ul>
-            <div class="cmds">
-              <code>/공지 설정</code>
-              <code>/공지 보기</code>
-              <code>/상태</code>
-              <code>/제보</code>
-              <code>/대시보드</code>
-            </div>
-            <div class="term">
-              <div class="term-bar"><i></i><i></i><i></i><span>#봇-알림</span><em>예시</em></div>
-              <div class="term-body">
-                <span class="who">STELNOTE</span>
-                <b>아라하시 타비 · 오늘 방송 공지</b>
-                <span class="meta"><span>⏰ 21:00 방송</span><span>3분 전</span><span>카페 새 글</span></span>
-              </div>
-            </div>
-            <div class="bot-actions">
-              <a class="btn solid sm" href="https://discord.com/oauth2/authorize?client_id=1581669770468524074&amp;permissions=536890368&amp;scope=bot+applications.commands" target="_blank" rel="noopener">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-                봇 초대
-              </a>
-              <a class="btn ghost sm" href="https://github.com/panda-lror7l/stelnote-bot" target="_blank" rel="noopener">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.55v-2.1c-3.2.7-3.88-1.35-3.88-1.35-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.04 1.78 2.72 1.27 3.38.97.1-.75.4-1.27.73-1.56-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.18-1.49 3.14-1.18 3.14-1.18.63 1.59.24 2.76.12 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.26 5.69.41.36.78 1.06.78 2.14v3.17c0 .3.2.66.8.55A11.5 11.5 0 0 0 23.5 12A11.5 11.5 0 0 0 12 .5Z"/></svg>
-                GitHub
-              </a>
-              <button class="btn ghost sm" type="button" data-tool="bot-alert">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6h.01"/></svg>
-                상세 보기
-              </button>
-            </div>
-            <p class="bot-note">초대 권한은 웹훅 관리 · 채널 보기 · 메시지 보내기 · 링크 임베드 네 가지뿐입니다.</p>
-          </article>
+        <div class="bots" id="botsWrap"></div>
 
-          <article class="card bot reveal" data-tool="clip-bot" aria-haspopup="dialog">
-            <div class="bot-top">
-              <span class="bot-ava" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="5.5" width="18.4" height="13" rx="2.5"/><path d="M2.8 9.6h18.4M2.8 14.4h18.4M7.6 5.5v13M16.4 5.5v13"/></svg></span>
-              <div class="bot-id">
-                <h3>자동클립 수집 봇</h3>
-                <span>chat spikes · highlights</span>
-              </div>
-              <span class="chip warn">베타</span>
-            </div>
-            <p class="bot-desc">15명 방송의 채팅을 지켜보다가 크게 터진 순간을 다시보기 시점 링크로 바꿔 알려 줍니다.</p>
-            <ul class="bot-feats">
-              <li><b>실시간 화력 감지</b> — 10초 단위로 채팅량을 세어 평소의 몇 배인지 봅니다.</li>
-              <li><b>방종 뒤 하이라이트</b> — 다시보기가 올라오면 TOP 5를 시점 링크로 보내요.</li>
-              <li><b>타임라인 복사</b> — 댓글이나 카페에 붙여넣을 타임라인을 버튼 한 번으로.</li>
-            </ul>
-            <div class="cmds">
-              <code>/하이라이트 설정</code>
-              <code>/하이라이트 보기</code>
-              <code>/live-stats</code>
-              <code>/제보</code>
-            </div>
-            <div class="term">
-              <div class="term-bar"><i></i><i></i><i></i><span>#클립-알림</span><em>예시</em></div>
-              <div class="term-body">
-                <span class="who">CLIP</span>
-                <b>지금 채팅이 확 터졌어요</b>
-                <span class="meta"><span>평소의 3.4배</span><span>분당 92건</span><span>레전드 · 미쳤다</span></span>
-              </div>
-            </div>
-            <div class="bot-actions">
-              <a class="btn ghost sm" href="https://github.com/panda-lror7l/stelnote-clip-bot" target="_blank" rel="noopener">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.55v-2.1c-3.2.7-3.88-1.35-3.88-1.35-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.04 1.78 2.72 1.27 3.38.97.1-.75.4-1.27.73-1.56-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.18-1.49 3.14-1.18 3.14-1.18.63 1.59.24 2.76.12 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.26 5.69.41.36.78 1.06.78 2.14v3.17c0 .3.2.66.8.55A11.5 11.5 0 0 0 23.5 12A11.5 11.5 0 0 0 12 .5Z"/></svg>
-                GitHub
-              </a>
-              <button class="btn ghost sm" type="button" data-tool="clip-bot">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6h.01"/></svg>
-                상세 보기
-              </button>
-            </div>
-            <p class="bot-note">아직 베타라 코드와 설정 방법만 GitHub에 정리해 두었습니다.</p>
-          </article>
-        </div>
-
-        <p class="foot-note">두 봇 모두 팬이 개인적으로 만든 <b>비공식</b> 봇이고, 스텔라이브와는 관계가 없습니다. 공지·방송 정보의 원문과 권리는 각 원저작자에게 있습니다.</p>
+        <p class="foot-note" data-i18n="bots.note">Both bots are <b>unofficial</b> fan-made projects and are not affiliated with STELIVE. Original content and rights belong to their respective owners.</p>
       </section>
     </div>
   </div>
 
-  <!-- ================= 변경 기록 ================= -->
+  <!-- ================= changelog ================= -->
   <div class="view" id="view-timeline" hidden>
     <div class="wrap">
       <section class="sec">
         <div class="sec-head reveal">
           <div>
-            <span class="kicker">03 — Changelog</span>
-            <h2>릴리즈 노트</h2>
-            <p>필요한 게 없으면 직접 만들기로 한 날부터 지금까지. 버전 번호는 이 페이지의 릴리즈 라벨입니다.</p>
+            <span class="kicker" data-i18n="cl.kicker">03 — Changelog</span>
+            <h2 data-i18n="cl.h2">Release notes</h2>
+            <p data-i18n="cl.p">From the first repository to today. Version numbers are release labels for this page.</p>
           </div>
           <div class="aside"><a class="chip mono" href="https://github.com/panda-lror7l/panda-lror7l.github.io/commits/main" target="_blank" rel="noopener">commits ↗</a></div>
         </div>
 
-        <ol class="cl reveal">
+        <ol class="cl reveal" id="clList"></ol>
 
-          <li class="cl-item now">
-            <div class="cl-meta">
-              <time datetime="2026-12-17">2026.12.17</time>
-              <span class="lbl"><span class="v">v1.10</span><span class="type">리디자인</span></span>
-            </div>
-            <div class="cl-body">
-              <h3>이 페이지 <span class="chip mono">latest</span></h3>
-              <p>만든 것들을 모아 두던 페이지를 개발자 포털로 다시 지었습니다. 무지개·유성우·3D 오브를 걷어내고, 헤어라인 카드와 모노스페이스 숫자, <code>⌘K</code> 커맨드 팔레트만 남겼어요. 탭은 개요 · 프로젝트 · 디스코드 봇 · 변경 기록 네 개입니다.</p>
-              <div class="cl-tags"><span>UI</span><span>⌘K</span><span>bento grid</span><span>GitHub Pages</span></div>
-            </div>
-          </li>
-
-          <li class="cl-item">
-            <div class="cl-meta">
-              <time datetime="2026-12-16">2026.12.16</time>
-              <span class="lbl"><span class="v">v1.9</span><span class="type">수정</span></span>
-            </div>
-            <div class="cl-body">
-              <h3>첫 제보, 그리고 첫 수정</h3>
-              <p>다른 서버에서 "방송 시작이랑 카페 공지를 따로 받을 수 있나요"라는 제보가 왔습니다. 알림 종류를 고르는 옵션을 붙이고, 제보에 답장하면 DM으로 돌아가게 만들었습니다. 처음으로 남이 쓰는 걸 보고 고친 날이에요.</p>
-              <div class="cl-tags"><span>피드백</span><span>/제보</span><span>/답변</span></div>
-            </div>
-          </li>
-
-          <li class="cl-item">
-            <div class="cl-meta">
-              <time datetime="2026-12-14">2026.12.14</time>
-              <span class="lbl"><span class="v">v1.8</span><span class="type">베타</span></span>
-            </div>
-            <div class="cl-body">
-              <h3>자동클립 수집 봇</h3>
-              <p>15명 방송의 채팅을 10초 단위로 세다가 크게 터진 구간을 찾아, 방종 뒤 다시보기 하이라이트 시점으로 알려 주는 봇을 붙였습니다. 처음엔 ㅋㅋ만 세다가, 활발한 채팅과 <code>?</code>가 몰리는 순간까지 잡도록 기준을 넓혔습니다.</p>
-              <div class="cl-tags"><span>채팅 화력 감지</span><span>SillyDev</span></div>
-            </div>
-          </li>
-
-          <li class="cl-item">
-            <div class="cl-meta">
-              <time datetime="2026-12-13">2026.12.13</time>
-              <span class="lbl"><span class="v">v1.7</span><span class="type">출시</span></span>
-            </div>
-            <div class="cl-body">
-              <h3>API와 봇을 공개로</h3>
-              <p>사이트마다 같은 데이터를 각자 긁으면 느리고 자주 깨져서, 한 곳에서 정리해 JSON으로 내주는 <b>스텔노트 API</b>를 열었습니다. 같은 날 카페 공지·생방 알림 봇도 카페에 배포할 수 있게 만들었습니다.</p>
-              <div class="cl-tags"><span>Cloudflare Workers</span><span>Open API</span><span>Discord 봇</span></div>
-            </div>
-          </li>
-
-          <li class="cl-item">
-            <div class="cl-meta">
-              <time datetime="2026-12-10">2026.12.10</time>
-              <span class="lbl"><span class="v">v1.6</span><span class="type">출시</span></span>
-            </div>
-            <div class="cl-body">
-              <h3>월별 방송 기록</h3>
-              <p>이번 달에 라이브를 얼마나 했는지 보고 싶어서 개인용 사이트를 하나 더 만들었습니다. 37개월치 공개 다시보기로 월간 랭킹·일별 히트맵·누적 추이를 그립니다. 검색에는 노출되지 않게 막아 뒀습니다.</p>
-              <div class="cl-tags"><span>VOD 수집</span><span>히트맵</span></div>
-            </div>
-          </li>
-
-          <li class="cl-item">
-            <div class="cl-meta">
-              <time datetime="2026-12-09">2026.12.09</time>
-              <span class="lbl"><span class="v">v1.5</span><span class="type">출시</span></span>
-            </div>
-            <div class="cl-body">
-              <h3>노래 검색</h3>
-              <p>다시보기를 뒤져 곡을 찾는 게 지겨워서 검색 사이트를 따로 만들었습니다. YouTube Data API로 멤버·원곡·방송을 기준으로 찾고, 매일 새벽에 자동으로 갱신됩니다.</p>
-              <div class="cl-tags"><span>YouTube Data API</span><span>GitHub Actions</span></div>
-            </div>
-          </li>
-
-          <li class="cl-item">
-            <div class="cl-meta">
-              <time datetime="2026-12-05">2026.12.05</time>
-              <span class="lbl"><span class="v">v1.4</span><span class="type">변경</span></span>
-            </div>
-            <div class="cl-body">
-              <h3>이름과 주소를 한 줄로</h3>
-              <p>저장소 이름을 <code>stelnote</code> · <code>stelnote-music</code> · <code>stelnote-tools</code>로 통일하고, 홈 화면에 추가하는 PWA와 관리자 모드를 붙였습니다. "공식 도구처럼 보이면 안 된다"는 기준으로 표기까지 다시 손봤습니다.</p>
-              <div class="cl-tags"><span>PWA</span><span>관리자 모드</span><span>이름 정리</span></div>
-            </div>
-          </li>
-
-          <li class="cl-item">
-            <div class="cl-meta">
-              <time datetime="2026-12-03">2026.12.03</time>
-              <span class="lbl"><span class="v">v1.3</span><span class="type">추가</span></span>
-            </div>
-            <div class="cl-body">
-              <h3>치지직과 연결</h3>
-              <p>로그인하면 내 팔로우·구독 기록이 보이도록 붙였습니다. 공식 API에 없는 값은 비공식 <code>profile-card</code> 응답을 써서 채웠고, 없는 값(후원 금액)은 아예 표시하지 않는 쪽을 골랐습니다.</p>
-              <div class="cl-tags"><span>치지직</span><span>로그인 연동</span></div>
-            </div>
-          </li>
-
-          <li class="cl-item">
-            <div class="cl-meta">
-              <time datetime="2026-12-01">2026.12.01</time>
-              <span class="lbl"><span class="v">v1.2</span><span class="type">출시</span></span>
-            </div>
-            <div class="cl-body">
-              <h3>스텔 노트가 이름을 얻다</h3>
-              <p>흩어져 있던 도구들을 한 페이지로 모은 올인원 포털이 <b>스텔 노트</b>가 됐습니다. 멤버 15명 프로필, 생일 D-DAY, 입덕 연대기, 링크 허브까지. 이름은 공식으로 보이지 않게 스텔라이브가 아니라 스텔노트로 지었습니다.</p>
-              <div class="cl-tags"><span>StelNote</span><span>15명 도감</span></div>
-            </div>
-          </li>
-
-          <li class="cl-item">
-            <div class="cl-meta">
-              <time datetime="2026-12-01">2026.12.01</time>
-              <span class="lbl"><span class="v">v1.1</span><span class="type">출시</span></span>
-            </div>
-            <div class="cl-body">
-              <h3>첫 팬 도구 두 개</h3>
-              <p>일정 캘린더와 테마별 뮤직 플레이어를 같은 날 냈습니다. 공식 프로필로 확인한 생일 14명·기념일·굿즈 일정은 <code>.ics</code> 구독으로, 공식 유튜브 76곡은 테마별 플레이어로 정리했습니다.</p>
-              <div class="cl-tags"><span>iCalendar</span><span>YouTube</span><span>GitHub Pages</span></div>
-            </div>
-          </li>
-
-          <li class="cl-item">
-            <div class="cl-meta">
-              <time datetime="2026-11-30">2026.11.30</time>
-              <span class="lbl"><span class="v">v1.0</span><span class="type">시작</span></span>
-            </div>
-            <div class="cl-body">
-              <h3>첫 저장소, 카페 알림</h3>
-              <p>GitHub 계정 <b>@panda-lror7l</b>을 열고 첫 저장소 <code>tabi-cafe-watch</code>를 만들었습니다. 타비 카페에 새 글이 올라오면 디스코드로 알려 주는, 첫 자동화였어요. 서버비 0원으로 굴리는 습관도 여기서 시작했습니다.</p>
-              <div class="cl-tags"><span>GitHub Actions</span><span>네이버 카페</span><span>Discord</span></div>
-            </div>
-          </li>
-
-        </ol>
-
-        <p class="foot-note">여기 적힌 건 공개된 프로젝트와 <b>@panda-lror7l</b> 핸들뿐입니다. 팬 도구는 모두 비공식 개인 제작물이에요.</p>
+        <p class="foot-note" data-i18n="cl.note">Everything listed here is public: the projects and the <b>@panda-lror7l</b> handle. All fan tools are unofficial personal work.</p>
       </section>
     </div>
   </div>
 
   <footer>
     <div class="wrap foot-in">
-      <span>이 페이지에 소개한 팬 도구들은 스텔라이브와 무관한 <b>비공식</b> 개인 제작물입니다.</span>
+      <span data-i18n="footer.note">Fan-made tools on this page are <b>unofficial</b> and not affiliated with STELIVE.</span>
       <span class="sp">
         <a href="mailto:contact@yongji.is-a.dev" class="mono">contact@yongji.is-a.dev</a>
         <a href="https://github.com/panda-lror7l" target="_blank" rel="noopener">GitHub</a>
-        <span class="mono">© <span id="year">2026</span> 대나무뿡댕이</span>
+        <span class="mono">© <span id="year">2026</span> panda-lror7l</span>
       </span>
     </div>
   </footer>
 </main>
 
-<!-- ================= 상세 모달 ================= -->
+<!-- ================= detail modal ================= -->
 <div class="modal" id="modal" hidden>
   <div class="modal-back" data-close></div>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mTitle" id="mCard">
@@ -1251,28 +999,28 @@
         <h2 id="mTitle"></h2>
         <p class="sub" id="mSub"></p>
       </div>
-      <button class="x" id="mClose" type="button" aria-label="닫기">
+      <button class="x" id="mClose" type="button" aria-label="Close" data-i18n-attr="aria-label:ui.close">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>
       </button>
     </div>
     <div class="sheet-body">
       <div class="sheet-main">
         <div class="badges" id="mBadges"></div>
-        <h4>만든 이유</h4>
+        <h4 data-i18n="modal.why">Why I built it</h4>
         <p id="mWhy"></p>
-        <h4>기능</h4>
+        <h4 data-i18n="modal.feats">What it does</h4>
         <ul id="mFeats"></ul>
         <div id="mCmdSec">
-          <h4>명령어</h4>
+          <h4 data-i18n="modal.cmds">Commands</h4>
           <div class="cmds" id="mCmds"></div>
         </div>
-        <h4>팁</h4>
+        <h4 data-i18n="modal.tips">Notes</h4>
         <ul id="mTips"></ul>
       </div>
       <aside class="sheet-side">
-        <h4>스택</h4>
+        <h4 data-i18n="modal.stack">Tech stack</h4>
         <div class="chips" id="mStack"></div>
-        <h4>바로가기</h4>
+        <h4 data-i18n="modal.links">Links</h4>
         <div class="actlist" id="mActions"></div>
         <p class="note" id="mNote"></p>
       </aside>
@@ -1280,19 +1028,19 @@
   </div>
 </div>
 
-<!-- ================= 커맨드 팔레트 ================= -->
+<!-- ================= command palette ================= -->
 <div class="palette" id="palette" hidden>
   <div class="pal-back" data-pal-close></div>
-  <div class="pal" role="dialog" aria-modal="true" aria-label="빠른 검색">
+  <div class="pal" role="dialog" aria-modal="true" aria-label="Quick search" data-i18n-attr="aria-label:ui.palAria">
     <div class="pal-in">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
-      <input id="palInput" type="text" role="combobox" aria-expanded="true" aria-controls="palList" aria-autocomplete="list" placeholder="도구 · 봇 · 명령어 · 링크 검색" autocomplete="off" spellcheck="false">
+      <input id="palInput" type="text" role="combobox" aria-expanded="true" aria-controls="palList" aria-autocomplete="list" placeholder="Search projects, commands, links" autocomplete="off" spellcheck="false" data-i18n-attr="placeholder:pal.placeholder">
       <kbd>esc</kbd>
     </div>
-    <div class="pal-list" id="palList" role="listbox" aria-label="검색 결과"></div>
+    <div class="pal-list" id="palList" role="listbox" aria-label="Results" data-i18n-attr="aria-label:pal.results"></div>
     <div class="pal-foot">
-      <span><kbd>↑</kbd><kbd>↓</kbd> 이동</span>
-      <span><kbd>↵</kbd> 실행</span>
+      <span><kbd>↑</kbd><kbd>↓</kbd> <span data-i18n="pal.move">move</span></span>
+      <span><kbd>↵</kbd> <span data-i18n="pal.open">open</span></span>
       <span class="n" id="palCount">0</span>
     </div>
   </div>
@@ -1300,7 +1048,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4.5 4.5L19 7"/></svg>
-  <span id="toastText">복사했어요</span>
+  <span id="toastText">Copied</span>
 </div>
 
 <script>
@@ -1315,6 +1063,333 @@
     });
   }
   var reduce = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : {matches:false};
+  var currentLang = "en";
+
+  /* ---------------- i18n ---------------- */
+  var T = {
+    en: {
+      "ui.skip":"Skip to content",
+      "ui.brandAria":"Overview",
+      "ui.navAria":"Primary",
+      "ui.langAria":"Language",
+      "ui.search":"Search",
+      "ui.close":"Close",
+      "ui.palAria":"Quick search",
+      "ui.visitTitle":"Today · total visitors",
+      "ui.visitToday":"Today",
+      "ui.visitTotal":"Total",
+      "ui.unofficial":"Unofficial",
+      "nav.overview":"Overview",
+      "nav.projects":"Projects",
+      "nav.bots":"Discord Bots",
+      "nav.changelog":"Changelog",
+      "hero.role":"Software Developer · Edge APIs · Real-Time Bots · PWAs",
+      "hero.handleSub":"10 open-source projects",
+      "hero.intro":"I design, build, and operate my own software end to end — <b>REST APIs on Cloudflare Workers with KV edge caching</b>, <b>real-time Discord bots over WebSocket</b>, <b>GitHub Actions automation pipelines</b>, and <b>offline-first PWAs on GitHub Pages</b>. Everything is open source and runs on free-tier infrastructure.",
+      "hero.ctaProjects":"View projects",
+      "hero.ctaSearch":"Quick search",
+      "metric.repos":"Public repos",
+      "metric.commits":"Commits",
+      "metric.bots":"Discord bots",
+      "metric.infra":"Monthly infra",
+      "live.tag":"stelnote-api · production",
+      "live.refresh":"Refresh",
+      "live.statusHead":"Live status",
+      "live.noticesHead":"Latest notices",
+      "live.checking":"checking",
+      "live.loading":"Loading…",
+      "live.failTitle":"Unable to reach the API",
+      "live.failSub":"The API did not respond just now.",
+      "live.offTitle":"No one is live right now",
+      "live.offSub":"Today: {ended} ended · {standby} standby",
+      "live.count":"{n} / {total} live",
+      "live.latest":"latest {n}",
+      "live.noticesEmptyTitle":"No notices yet",
+      "live.noticesEmptySub":"New posts will appear here as they arrive.",
+      "live.more":"+{n} more live",
+      "live.lastChecked":"Last checked {t} · refreshes every 2 min",
+      "live.now":"just now",
+      "live.agoM":"{n}m ago",
+      "live.agoH":"{n}h ago",
+      "live.agoD":"{n}d ago",
+      "status.ok":"Operational",
+      "status.bad":"Degraded",
+      "status.okTitle":"stelnote-api responding normally",
+      "status.badTitle":"stelnote-api slow or unreachable",
+      "stack.title":"Tech stack",
+      "stack.js":"Node.js 20+ & browser",
+      "stack.workers":"REST APIs · KV · Cron",
+      "stack.djs":"Slash commands · WebSocket",
+      "stack.ws":"Real-time chat ingestion",
+      "stack.actions":"Scheduled collectors · CI",
+      "stack.py":"Scrapers & data pipelines",
+      "stack.pwa":"Offline-first static apps",
+      "stack.ics":"Automated .ics feeds",
+      "api.epStatus":"Live status · 15 members",
+      "api.epNotices":"Aggregated cafe notices",
+      "api.epSongs":"77 indexed songs",
+      "api.epChat":"Chat rate per minute",
+      "api.docs":"Open API docs ↗",
+      "repos.title":"Open source",
+      "repos.api":"Cloudflare Workers · KV cache",
+      "repos.bot":"Alert bot · Workers + Cron",
+      "repos.clip":"Node.js · discord.js · WebSocket",
+      "repos.stelnote":"Offline-first PWA",
+      "repos.stats":"Stats dashboard →",
+      "arch.kicker":"00 — Architecture",
+      "arch.h2":"How the system fits together",
+      "arch.p":"One data pipeline feeds three client surfaces. Collectors run on a schedule, state is cached at the edge, and every client reads from the same JSON API.",
+      "arch.l1t":"Data sources",
+      "arch.l1a":"Chzzk live & chat WebSocket",
+      "arch.l1b":"Naver Cafe boards",
+      "arch.l2t":"Collection",
+      "arch.l2a":"Python collectors · GitHub Actions cron",
+      "arch.l2b":"Cloudflare Cron Worker · every minute",
+      "arch.l2c":"Node.js WebSocket ingester",
+      "arch.l3t":"Edge API & state",
+      "arch.l3a":"Workers KV cache · 45–300 s TTL",
+      "arch.l4t":"Clients",
+      "arch.l4a":"Static PWAs · GitHub Pages",
+      "arch.l4b":"Service Worker offline cache",
+      "arch.l4c":"Discord slash commands & webhooks",
+      "arch.note":"Every layer is open source.",
+      "contact.h2":"Get in touch",
+      "contact.p":"Bug reports, feature requests, or collaboration — open an issue on GitHub or send an email.",
+      "contact.copy":"copy",
+      "contact.issue":"Open an issue",
+      "projects.kicker":"01 — Projects",
+      "projects.h2":"Open-source projects",
+      "projects.p":"Ten projects I designed, built, and maintain — with the stack and architecture behind each one. Click a card for details.",
+      "projects.items":"10 items",
+      "projects.filterAria":"Category filter",
+      "projects.note":"All of these are <b>unofficial</b> fan-made tools created by an individual and are not affiliated with STELIVE. Original content and rights belong to their respective owners.",
+      "filter.all":"All",
+      "filter.web":"Web apps",
+      "filter.api":"API & automation",
+      "filter.bot":"Bots",
+      "card.details":"details →",
+      "bots.kicker":"02 — Discord Bots",
+      "bots.h2":"Discord bots",
+      "bots.p":"Two public bots built on the Discord API — a Cloudflare Workers alert bot and a Node.js WebSocket clip finder.",
+      "bots.count":"2 bots",
+      "bots.note":"Both bots are <b>unofficial</b> fan-made projects and are not affiliated with STELIVE. Original content and rights belong to their respective owners.",
+      "bots.invite":"Invite bot",
+      "bots.details":"Details",
+      "bots.sample":"sample",
+      "cl.kicker":"03 — Changelog",
+      "cl.h2":"Release notes",
+      "cl.p":"From the first repository to today. Version numbers are release labels for this page.",
+      "cl.note":"Everything listed here is public: the projects and the <b>@panda-lror7l</b> handle. All fan tools are unofficial personal work.",
+      "cl.latest":"latest",
+      "modal.why":"Why I built it",
+      "modal.feats":"What it does",
+      "modal.cmds":"Commands",
+      "modal.tips":"Notes",
+      "modal.stack":"Tech stack",
+      "modal.links":"Links",
+      "pal.placeholder":"Search projects, commands, links",
+      "pal.results":"Results",
+      "pal.move":"move",
+      "pal.open":"open",
+      "pal.groupGo":"Navigate",
+      "pal.groupProj":"Projects",
+      "pal.groupCmd":"Commands",
+      "pal.groupLink":"Links",
+      "pal.navOverview":"Overview · intro &amp; live status",
+      "pal.navProjects":"Open-source projects",
+      "pal.navBots":"Public Discord bots",
+      "pal.navChangelog":"Release notes",
+      "pal.navArch":"System architecture",
+      "pal.navContact":"contact@yongji.is-a.dev",
+      "pal.archT":"Architecture",
+      "pal.projHint":"{tag} · open details",
+      "pal.cmdAlertSet":"Alert bot · choose notice types",
+      "pal.cmdAlertGet":"Alert bot · view settings",
+      "pal.cmdStatus":"Alert bot · current status",
+      "pal.cmdReport":"Both bots · bug report / feedback",
+      "pal.cmdClipGet":"Clip bot · highlight list",
+      "pal.cmdCopy":"copy",
+      "pal.linkOpen":"open",
+      "pal.linkCopy":"copy",
+      "pal.linkGitHub":"GitHub profile",
+      "pal.linkApi":"Public API base URL",
+      "pal.linkStats":"GitHub stats dashboard",
+      "pal.linkMail":"Copy email address",
+      "pal.empty":"No results for “<b>{q}</b>”. Try a project name or a command.",
+      "pal.count":"{n} items",
+      "toast.copied":"Copied · ",
+      "toast.copyFail":"Copy failed",
+      "footer.note":"Fan-made tools on this page are <b>unofficial</b> and not affiliated with STELIVE."
+    },
+    kr: {
+      "ui.skip":"본문으로 건너뛰기",
+      "ui.brandAria":"개요로",
+      "ui.navAria":"페이지 이동",
+      "ui.langAria":"언어",
+      "ui.search":"검색",
+      "ui.close":"닫기",
+      "ui.palAria":"빠른 검색",
+      "ui.visitTitle":"오늘 · 누적 방문자",
+      "ui.visitToday":"오늘",
+      "ui.visitTotal":"누적",
+      "ui.unofficial":"비공식",
+      "nav.overview":"개요",
+      "nav.projects":"프로젝트",
+      "nav.bots":"디스코드 봇",
+      "nav.changelog":"변경 기록",
+      "hero.role":"소프트웨어 개발자 · 엣지 API · 실시간 봇 · PWA",
+      "hero.handleSub":"공개 프로젝트 10개",
+      "hero.intro":"기획부터 구현·운영까지 직접 합니다. <b>Workers KV 엣지 캐싱을 얹은 Cloudflare Workers REST API</b>, <b>WebSocket으로 채팅을 읽는 실시간 디스코드 봇</b>, <b>GitHub Actions 자동화 파이프라인</b>, <b>GitHub Pages 위에서 오프라인으로 열리는 PWA</b>를 만들고 공개합니다. 전부 오픈소스이고 무료 인프라 위에서 돌아갑니다.",
+      "hero.ctaProjects":"프로젝트 보기",
+      "hero.ctaSearch":"빠른 검색",
+      "metric.repos":"공개 저장소",
+      "metric.commits":"커밋",
+      "metric.bots":"디스코드 봇",
+      "metric.infra":"월 서버비",
+      "live.tag":"stelnote-api · 운영 중",
+      "live.refresh":"새로고침",
+      "live.statusHead":"지금 생방 중",
+      "live.noticesHead":"최신 카페 글",
+      "live.checking":"확인 중",
+      "live.loading":"불러오는 중…",
+      "live.failTitle":"지금은 불러오지 못했어요",
+      "live.failSub":"API가 잠깐 조용한가 봅니다.",
+      "live.offTitle":"지금은 다들 쉬는 중",
+      "live.offSub":"오늘 방송 {ended}건 · 대기 {standby}명",
+      "live.count":"{n} / {total}명",
+      "live.latest":"최근 {n}건",
+      "live.noticesEmptyTitle":"새 글이 아직 없어요",
+      "live.noticesEmptySub":"멤버들이 글을 올리면 여기에 바로 뜹니다.",
+      "live.more":"외 {n}명 더 방송 중",
+      "live.lastChecked":"마지막 확인 {t} · 2분마다 자동 갱신",
+      "live.now":"방금",
+      "live.agoM":"{n}분 전",
+      "live.agoH":"{n}시간 전",
+      "live.agoD":"{n}일 전",
+      "status.ok":"정상 운영",
+      "status.bad":"응답 지연",
+      "status.okTitle":"stelnote-api 정상 응답",
+      "status.badTitle":"stelnote-api 응답 지연 · 실패",
+      "stack.title":"기술 스택",
+      "stack.js":"Node.js 20+ · 브라우저",
+      "stack.workers":"REST API · KV · Cron",
+      "stack.djs":"슬래시 커맨드 · WebSocket",
+      "stack.ws":"실시간 채팅 수집",
+      "stack.actions":"정기 수집 · CI",
+      "stack.py":"스크레이퍼 · 데이터 파이프라인",
+      "stack.pwa":"오프라인 우선 정적 앱",
+      "stack.ics":"자동 .ics 피드",
+      "api.epStatus":"생방 상태 · 15명",
+      "api.epNotices":"카페 공지 통합",
+      "api.epSongs":"곡 77개",
+      "api.epChat":"분당 채팅 수",
+      "api.docs":"문서 열기 ↗",
+      "repos.title":"오픈소스",
+      "repos.api":"Cloudflare Workers · KV 캐시",
+      "repos.bot":"알림 봇 · Workers + Cron",
+      "repos.clip":"Node.js · discord.js · WebSocket",
+      "repos.stelnote":"오프라인 우선 PWA",
+      "repos.stats":"활동 대시보드 →",
+      "arch.kicker":"00 — 아키텍처",
+      "arch.h2":"시스템은 이렇게 맞물립니다",
+      "arch.p":"하나의 데이터 파이프라인이 세 가지 클라이언트를 먹여 살립니다. 수집기는 정해진 주기로 돌고, 상태는 엣지에서 캐시되며, 모든 클라이언트는 같은 JSON API를 읽습니다.",
+      "arch.l1t":"데이터 소스",
+      "arch.l1a":"치지직 라이브 · 채팅 WebSocket",
+      "arch.l1b":"네이버 카페 게시판",
+      "arch.l2t":"수집",
+      "arch.l2a":"Python 수집기 · GitHub Actions cron",
+      "arch.l2b":"Cloudflare Cron Worker · 1분마다",
+      "arch.l2c":"Node.js WebSocket 수집기",
+      "arch.l3t":"엣지 API · 상태",
+      "arch.l3a":"Workers KV 캐시 · 45~300초 TTL",
+      "arch.l4t":"클라이언트",
+      "arch.l4a":"정적 PWA · GitHub Pages",
+      "arch.l4b":"Service Worker 오프라인 캐시",
+      "arch.l4c":"디스코드 슬래시 커맨드 · 웹훅",
+      "arch.note":"모든 레이어가 오픈소스입니다.",
+      "contact.h2":"연락",
+      "contact.p":"버그 제보, 기능 건의, 협업 제안 모두 환영합니다. GitHub 이슈나 메일로 남겨 주세요.",
+      "contact.copy":"복사",
+      "contact.issue":"이슈로 제보",
+      "projects.kicker":"01 — 프로젝트",
+      "projects.h2":"오픈소스 프로젝트",
+      "projects.p":"직접 설계하고 만들고 운영하는 프로젝트 10개입니다. 카드를 누르면 만든 이유와 기능, 스택이 열립니다.",
+      "projects.items":"10개",
+      "projects.filterAria":"카테고리 필터",
+      "projects.note":"모두 개인이 만든 <b>비공식</b> 팬 도구이고, 스텔라이브와는 관계가 없습니다. 원문과 권리는 각 원저작자에게 있습니다.",
+      "filter.all":"전체",
+      "filter.web":"웹 앱",
+      "filter.api":"API · 자동화",
+      "filter.bot":"봇",
+      "card.details":"상세 →",
+      "bots.kicker":"02 — 디스코드 봇",
+      "bots.h2":"디스코드 봇",
+      "bots.p":"Discord API로 만든 공개 봇 두 개 — Cloudflare Workers 알림 봇과 Node.js WebSocket 자동클립 봇입니다.",
+      "bots.count":"봇 2종",
+      "bots.note":"두 봇 모두 개인이 만든 <b>비공식</b> 봇이고, 스텔라이브와는 관계가 없습니다. 공지·방송 정보의 원문과 권리는 각 원저작자에게 있습니다.",
+      "bots.invite":"봇 초대",
+      "bots.details":"상세 보기",
+      "bots.sample":"예시",
+      "cl.kicker":"03 — 변경 기록",
+      "cl.h2":"릴리즈 노트",
+      "cl.p":"첫 저장소를 만든 날부터 지금까지. 버전 번호는 이 페이지의 릴리즈 라벨입니다.",
+      "cl.note":"여기 적힌 건 공개된 프로젝트와 <b>@panda-lror7l</b> 핸들뿐입니다. 팬 도구는 모두 비공식 개인 제작물이에요.",
+      "cl.latest":"latest",
+      "modal.why":"만든 이유",
+      "modal.feats":"기능",
+      "modal.cmds":"명령어",
+      "modal.tips":"참고",
+      "modal.stack":"스택",
+      "modal.links":"바로가기",
+      "pal.placeholder":"프로젝트 · 명령어 · 링크 검색",
+      "pal.results":"검색 결과",
+      "pal.move":"이동",
+      "pal.open":"실행",
+      "pal.groupGo":"이동",
+      "pal.groupProj":"프로젝트",
+      "pal.groupCmd":"명령어",
+      "pal.groupLink":"링크",
+      "pal.navOverview":"개요 · 소개 · 실시간 상태",
+      "pal.navProjects":"오픈소스 프로젝트",
+      "pal.navBots":"공개 디스코드 봇",
+      "pal.navChangelog":"릴리즈 노트",
+      "pal.navArch":"시스템 아키텍처",
+      "pal.navContact":"contact@yongji.is-a.dev",
+      "pal.archT":"아키텍처",
+      "pal.projHint":"{tag} · 상세 보기",
+      "pal.cmdAlertSet":"알림 봇 · 받을 종류 설정",
+      "pal.cmdAlertGet":"알림 봇 · 설정 확인",
+      "pal.cmdStatus":"알림 봇 · 지금 상태",
+      "pal.cmdReport":"두 봇 공통 · 버그·건의",
+      "pal.cmdClipGet":"자동클립 · 하이라이트 목록",
+      "pal.cmdCopy":"복사",
+      "pal.linkOpen":"열기",
+      "pal.linkCopy":"복사",
+      "pal.linkGitHub":"GitHub 프로필",
+      "pal.linkApi":"공개 API 기본 주소",
+      "pal.linkStats":"GitHub 활동 대시보드",
+      "pal.linkMail":"메일 주소 복사",
+      "pal.empty":"“<b>{q}</b>”에 맞는 게 없어요. 프로젝트 이름이나 명령어로 다시 찾아보세요.",
+      "pal.count":"{n}개",
+      "toast.copied":"복사했어요 · ",
+      "toast.copyFail":"복사하지 못했어요",
+      "footer.note":"이 페이지에 소개한 팬 도구들은 스텔라이브와 무관한 <b>비공식</b> 개인 제작물입니다."
+    }
+  };
+
+  function t(key){
+    var v = (T[currentLang] && T[currentLang][key]);
+    if (v == null) v = T.en[key];
+    return v == null ? key : v;
+  }
+  function tr(v){
+    if (v == null) return "";
+    if (typeof v === "string") return v;
+    return v[currentLang] != null ? v[currentLang] : (v.en == null ? "" : v.en);
+  }
+  function fmt(key, map){
+    return t(key).replace(/\{(\w+)\}/g, function(_, k){ return map[k] == null ? "" : map[k]; });
+  }
 
   /* ---------------- toast ---------------- */
   var toastEl = $("#toast"), toastText = $("#toastText"), toastTimer = 0;
@@ -1346,10 +1421,352 @@
         resolve();
       });
     }
-    p.then(function(){ toast("복사했어요 · " + text); })
-     .catch(function(){ toast("복사하지 못했어요"); });
+    p.then(function(){ toast(t("toast.copied") + text); })
+     .catch(function(){ toast(t("toast.copyFail")); });
     return p;
   }
+
+  /* ---------------- icons ---------------- */
+  var ICONS = {
+    stelnote: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H18a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6.5A1.5 1.5 0 0 1 5 19.5Z"/><path d="M8 3v18"/><path d="m14.4 8.2.8 1.7 1.8.3-1.3 1.3.3 1.8-1.6-.9-1.6.9.3-1.8-1.3-1.3 1.8-.3Z"/></svg>',
+    calendar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="8.5" cy="14.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="12.5" cy="14.5" r="1.2" fill="currentColor" stroke="none"/></svg>',
+    music: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6.5l10-2.3V16"/><circle cx="6.4" cy="18" r="2.6"/><circle cx="16.4" cy="16" r="2.6"/></svg>',
+    "song-finder": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.4 15.4 4.6 4.6"/><path d="M9 12.4V8.9l4-1v3.5"/><circle cx="7.9" cy="12.6" r="1.15"/></svg>',
+    "monthly-live": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4"/><path d="M4 20h16"/><rect x="7" y="12" width="3.2" height="5" rx="1"/><rect x="12.4" y="8.5" width="3.2" height="8.5" rx="1"/><rect x="17.8" y="14.5" width="3.2" height="2.5" rx="1"/></svg>',
+    tools: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>',
+    api: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 4.5 5.2 8.8a1.6 1.6 0 0 0 0 2.3L9.5 15.4"/><path d="m14.5 4.5 4.3 4.3a1.6 1.6 0 0 1 0 2.3L14.5 15.4"/><path d="M4 20h6.5l3-6H20"/><circle cx="20" cy="14" r="1.4" fill="currentColor" stroke="none"/></svg>',
+    "bot-alert": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8.6a6 6 0 1 0-12 0c0 4.2-1.4 5.6-1.4 5.6h14.8S18 12.8 18 8.6Z"/><path d="M10 18a2.2 2.2 0 0 0 4 0"/><path d="M12 2.6v1.6"/></svg>',
+    "clip-bot": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="5.5" width="18.4" height="13" rx="2.5"/><path d="M2.8 9.6h18.4M2.8 14.4h18.4M7.6 5.5v13M16.4 5.5v13"/></svg>',
+    "cafe-watch": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.3"/><circle cx="6" cy="18" r="2.3"/><circle cx="18" cy="12" r="2.3"/><path d="M6 8.3v7.4"/><path d="M8.2 6.9A5.5 5.5 0 0 1 15.7 12"/><path d="M8.2 17.1A5.5 5.5 0 0 0 15.7 12"/></svg>'
+  };
+
+  /* ---------------- project data ---------------- */
+  var ORDER = ["stelnote","calendar","music","song-finder","monthly-live","tools","api","bot-alert","clip-bot","cafe-watch"];
+  var DATA = {
+    "stelnote": {
+      cat: "web",
+      name: {en:"StelNote", kr:"스텔 노트"},
+      sub: "stelnote · all-in-one portal PWA",
+      tag: {en:"Web app · PWA", kr:"웹 앱 · PWA"},
+      desc: {
+        en:"All-in-one portal PWA: birthday D-DAY, member directory, fan timeline, link hub, and optional Chzzk OAuth history — installable with a Service Worker and offline cache.",
+        kr:"생일 D-DAY · 멤버 도감 · 입덕 연대기 · 링크 허브를 한 페이지에 담은 올인원 포털 PWA. 치지직 로그인을 연동하면 팔로우·구독 기록까지 보이고, Service Worker로 홈 화면에 설치해 오프라인에서도 열립니다."
+      },
+      why: {
+        en:"Birthdays, anniversaries, and useful links were scattered across different services. I wanted one installable page that brings them together and works like an app.",
+        kr:"멤버 생일도, 데뷔 기념일도, 좋아하는 링크도 전부 다른 데 흩어져 있었습니다. 한 장에서 다 보이고 앱처럼 설치되는 페이지가 있으면 좋겠다는 생각 하나로 시작했어요."
+      },
+      feats: {
+        en:["Installable PWA with a Service Worker and offline cache","Birthday D-DAY and debut anniversary countdowns in one view","Member directory (15 profiles) and fan timeline","Chzzk OAuth login to load follow and subscription history","Built-in admin mode and 7-day broadcast history"],
+        kr:["Service Worker와 오프라인 캐시를 갖춘 설치형 PWA","생일 D-DAY와 데뷔 기념일을 한 화면에","멤버 15명 프로필 도감과 입덕 연대기","치지직 OAuth 로그인으로 내 팔로우·구독 기록","관리자 모드와 최근 7일 방송 기록"]
+      },
+      stack: ["HTML · CSS · JavaScript","Service Worker · PWA","GitHub Pages","Cloudflare Workers","OAuth"],
+      tips: {
+        en:["Add it to your home screen from the share menu to open it like an app.","Use the ★ button to pin your favorite member to the top."],
+        kr:["공유 메뉴에서 홈 화면에 추가하면 앱처럼 열립니다.","★ 버튼으로 최애를 고정해 두면 맨 위에 붙어요."]
+      },
+      links: [{t:{en:"Open site", kr:"사이트 열기"}, h:"https://panda-lror7l.github.io/stelnote/"},{t:{en:"GitHub", kr:"GitHub"}, h:"https://github.com/panda-lror7l/stelnote"}],
+      note: {en:"Unofficial fan-made tool, not affiliated with STELIVE.", kr:"스텔라이브와 관계없는 팬이 만든 비공식 도구입니다."}
+    },
+    "calendar": {
+      cat: "web",
+      name: {en:"Stellive Calendar", kr:"스텔라이브 캘린더"},
+      sub: "stellive-calendar · iCalendar feed",
+      tag: {en:"iCalendar", kr:"캘린더"},
+      desc: {
+        en:"Subscribable iCalendar (.ics) feed for birthdays, debut anniversaries, and goods schedules — regenerated every day at 09:00 by a Python collector on GitHub Actions.",
+        kr:"생일·데뷔 기념일·굿즈 일정을 내 캘린더에 자동으로 구독하는 iCalendar(.ics) 피드. GitHub Actions에서 Python 수집기가 매일 09:00에 다시 만듭니다."
+      },
+      why: {
+        en:"I kept missing birthdays. If the dates land in my own calendar with reminders, I never have to check another page.",
+        kr:"생일을 놓치는 게 싫어서 만들었습니다. 내 캘린더에 자동으로 꽂히면 알림까지 알아서 해 주니까요."
+      },
+      feats: {
+        en:["14 birthdays confirmed from official profiles","Debut anniversaries and goods schedules","3 .ics subscription URLs for Google and Apple Calendar","Regenerated daily at 09:00 (UTC+9)"],
+        kr:["공식 프로필로 확인한 생일 14명","데뷔 기념일과 굿즈 일정","구글·애플용 .ics 구독 주소 3종","매일 09:00 자동 갱신"]
+      },
+      stack: ["iCalendar (RFC 5545)","Python 3","GitHub Actions","GitHub Pages"],
+      tips: {
+        en:["If one-click add fails in Google Calendar, add the feed by URL.","It is a subscription feed, so your calendar updates when the source does."],
+        kr:["구글 캘린더에서 원클릭 추가가 막히면 'URL로 추가'를 쓰면 됩니다.","구독이라 원본이 갱신되면 내 캘린더도 따라 바뀝니다."]
+      },
+      links: [{t:{en:"Open site", kr:"사이트 열기"}, h:"https://panda-lror7l.github.io/stellive-calendar/"},{t:{en:"GitHub", kr:"GitHub"}, h:"https://github.com/panda-lror7l/stellive-calendar"}],
+      note: {en:"Unofficial calendar aggregated from public information.", kr:"공식 일정이 아니라 공개된 정보를 모은 비공식 캘린더입니다."}
+    },
+    "music": {
+      cat: "web",
+      name: {en:"Theme Music Player", kr:"테마별 뮤직 플레이어"},
+      sub: "stelnote-music · YouTube IFrame API",
+      tag: {en:"Web app", kr:"뮤직"},
+      desc: {
+        en:"Theme- and member-based mini music player over the YouTube IFrame API. It indexes 76 official tracks (19 original, 57 covers) with YouTube oEmbed metadata.",
+        kr:"공식 유튜브에 올라온 곡을 테마·멤버별로 골라 듣는 미니 플레이어. YouTube oEmbed로 메타데이터를 모아 오리지널 19곡·커버 57곡, 총 76곡을 정리했습니다."
+      },
+      why: {
+        en:"There was no screen to browse the official YouTube tracks by theme, so I built one that stays lightweight and static.",
+        kr:"공식 유튜브에 올라온 곡을 테마별로 골라 듣고 싶었는데, 그런 화면이 없어서 직접 만들었습니다."
+      },
+      feats: {
+        en:["76 tracks: 19 original + 57 covers","Filter by theme and member","In-page playback with the YouTube IFrame API","6-step onboarding for first-time visitors"],
+        kr:["오리지널 19곡·커버 57곡, 총 76곡","테마와 멤버로 거르는 필터","YouTube IFrame API로 페이지 안에서 바로 재생","처음 쓰는 사람을 위한 6단계 안내"]
+      },
+      stack: ["YouTube IFrame API","YouTube oEmbed","JavaScript","GitHub Pages"],
+      tips: {
+        en:["If playback is blocked, use the 'Open on YouTube' button.","Switch to video mode to watch the music video."],
+        kr:["재생이 막히면 '유튜브로 열기' 버튼을 쓰세요.","영상 모드로 바꾸면 뮤직비디오 화면으로도 볼 수 있습니다."]
+      },
+      links: [{t:{en:"Open site", kr:"사이트 열기"}, h:"https://panda-lror7l.github.io/stelnote-music/"},{t:{en:"GitHub", kr:"GitHub"}, h:"https://github.com/panda-lror7l/stelnote-music"}],
+      note: {en:"", kr:""}
+    },
+    "song-finder": {
+      cat: "web",
+      name: {en:"Song Finder", kr:"노래 검색"},
+      sub: "stel-song-finder · search index",
+      tag: {en:"Web app", kr:"웹 도구"},
+      desc: {
+        en:"Search page that indexes songs by member, original artist, and the broadcast they were sung on. A Python pipeline using YouTube Data API v3 refreshes the index every day at 04:00.",
+        kr:"멤버가 부른 곡을 원곡·방송 기준으로 찾아 주는 검색 페이지. YouTube Data API v3를 쓰는 Python 파이프라인이 매일 새벽 4시에 색인을 갱신합니다."
+      },
+      why: {
+        en:"Finding a song meant scrubbing through hours of VODs. A search index built from the API was the faster route.",
+        kr:"다시보기를 하나하나 뒤져서 곡을 찾는 게 제일 힘들었습니다. 곡 이름만 넣으면 방송까지 알려 주는 검색을 만들었어요."
+      },
+      feats: {
+        en:["Search by member, original artist, or broadcast","Similar-song suggestions","Daily 04:00 automatic re-index","Kept out of search engines (personal tool)"],
+        kr:["멤버·원곡·방송을 기준으로 찾기","유튜브 전체 검색과 비슷한 곡 추천","매일 새벽 4시 자동 갱신","검색 노출은 막아 둔 개인용 도구"]
+      },
+      stack: ["YouTube Data API v3","Python 3","GitHub Actions","GitHub Pages"],
+      tips: {
+        en:["You can search by the original song title too.","Pick a member first to narrow cover results faster."],
+        kr:["원곡 제목으로도 찾을 수 있습니다.","커버만 보고 싶으면 멤버를 먼저 고르면 빨라요."]
+      },
+      links: [{t:{en:"Open site", kr:"사이트 열기"}, h:"https://panda-lror7l.github.io/stel-song-finder/"},{t:{en:"GitHub", kr:"GitHub"}, h:"https://github.com/panda-lror7l/stel-song-finder"}],
+      note: {en:"", kr:""}
+    },
+    "monthly-live": {
+      cat: "web",
+      name: {en:"Monthly Live Tracker", kr:"월별 방송 기록"},
+      sub: "stel-monthly-live · analytics dashboard",
+      tag: {en:"Web app", kr:"웹 도구"},
+      desc: {
+        en:"Broadcast-time analytics: collects public VOD data every 3 hours (full rebuild daily at 04:40) and draws member leaderboards, per-day heatmaps, and cumulative charts.",
+        kr:"공개 다시보기 데이터를 3시간마다 증분 수집(매일 04:40 전체 재수집)해 월간 방송 시간 랭킹·일별 히트맵·누적 추이를 그리는 기록 페이지입니다."
+      },
+      why: {
+        en:"I wanted to see how many hours of live broadcasts happened in a month as hard numbers, not impressions.",
+        kr:"한 달에 라이브를 얼마나 했는지 숫자로 보고 싶어서 만든 개인용 기록 사이트입니다."
+      },
+      feats: {
+        en:["Monthly broadcast-time ranking","Per-member daily heatmap","Cumulative trend chart","37 months of public VOD data"],
+        kr:["월간 방송 시간 랭킹","멤버별 일별 히트맵","누적 추이 그래프","37개월치 공개 VOD 데이터"]
+      },
+      stack: ["Chzzk public VOD API","Python 3","GitHub Actions","GitHub Pages"],
+      tips: {
+        en:["Deleted VODs drop out of the record.","Personal project, excluded from search engines."],
+        kr:["삭제된 방송은 기록에서 빠집니다.","개인용이라 검색에는 노출되지 않습니다."]
+      },
+      links: [{t:{en:"Open site", kr:"사이트 열기"}, h:"https://panda-lror7l.github.io/stel-monthly-live/"},{t:{en:"GitHub", kr:"GitHub"}, h:"https://github.com/panda-lror7l/stel-monthly-live"}],
+      note: {en:"", kr:""}
+    },
+    "tools": {
+      cat: "web",
+      name: {en:"Tool Hub", kr:"도구 모음"},
+      sub: "stelnote-tools · landing page",
+      tag: {en:"Static site", kr:"웹 도구"},
+      desc: {
+        en:"Single landing page that indexes every web tool with quick links and a clear unofficial notice. Plain HTML, CSS, and JavaScript on GitHub Pages.",
+        kr:"위 도구들을 한 페이지에 모아 둔 소개 페이지. HTML·CSS·JavaScript만으로 GitHub Pages에 올라갑니다."
+      },
+      why: {
+        en:"As the number of tools grew, sending separate links became messy. One index page keeps them together.",
+        kr:"만든 게 늘어나니 주소만 던져 두면 흩어져 보여서, 한 장에 정리한 안내 페이지를 따로 뒀습니다."
+      },
+      feats: {
+        en:["Index of active tools with direct links","Clear unofficial notice","Card layout that fits one mobile screen"],
+        kr:["지금 쓰는 도구 소개와 바로가기","공식이 아니라는 안내","모바일에서도 한 화면에 들어오는 카드"]
+      },
+      stack: ["HTML · CSS","GitHub Pages"],
+      tips: {
+        en:["When a tool URL changes, this page is updated first."],
+        kr:["여기 있는 주소가 바뀌면 이 페이지부터 고칩니다."]
+      },
+      links: [{t:{en:"Open site", kr:"사이트 열기"}, h:"https://panda-lror7l.github.io/stelnote-tools/"},{t:{en:"GitHub", kr:"GitHub"}, h:"https://github.com/panda-lror7l/stelnote-tools"}],
+      note: {en:"", kr:""}
+    },
+    "api": {
+      cat: "api",
+      name: {en:"StelNote API", kr:"스텔노트 API"},
+      sub: "stelnote-api · Cloudflare Workers",
+      tag: {en:"REST API", kr:"API"},
+      desc: {
+        en:"Public REST API on Cloudflare Workers that aggregates community notices, live status for 15 members, 77 indexed songs, and real-time chat rates into JSON — cached at the edge with Workers KV (45–300 s TTL).",
+        kr:"카페 공지·방송 상태·곡 목록·실시간 채팅 화력을 JSON으로 돌려주는 Cloudflare Workers 기반 공개 REST API. Workers KV 캐시(45~300초 TTL)로 엣지에서 응답합니다."
+      },
+      why: {
+        en:"Each site was scraping the same data separately, which was slow and broke often. One shared API that returns clean JSON fixes both.",
+        kr:"사이트마다 같은 데이터를 각자 긁으면 느리고 자주 깨집니다. 한 곳에서 모아 정리해 JSON으로 내주는 API를 만들었습니다."
+      },
+      feats: {
+        en:["/api/notices — aggregated cafe posts from 15 members","/api/status — LIVE · ENDED_TODAY · DAY_OFF · STANDBY","/api/songs — 77 indexed tracks","/api/live/chat-stats — messages per minute and activity index","CORS enabled; edge cached in Workers KV (45–300 s)"],
+        kr:["/api/notices — 멤버 15명 카페 글 통합","/api/status — 생방·방종·휴방·대기 상태","/api/songs — 곡 77개","/api/live/chat-stats — 분당 채팅 수와 화력 지수","CORS 허용 · Workers KV 엣지 캐시(45~300초)"]
+      },
+      stack: ["Cloudflare Workers","Workers KV","Cron Triggers","REST · JSON","CORS"],
+      tips: {
+        en:["Open the base URL to list every endpoint as JSON.","Responses are cached for 45–300 seconds, so values update on the next refresh."],
+        kr:["주소만 열면 어떤 엔드포인트가 있는지 그대로 보여 줍니다.","캐시가 45~300초라 짧은 시간에 다시 부르면 값이 같을 수 있어요."]
+      },
+      links: [{t:{en:"Open API", kr:"API 열기"}, h:"https://stelnote-api.stelnote.workers.dev/api"},{t:{en:"Docs", kr:"문서"}, h:"https://stelnote-api.stelnote.workers.dev/"},{t:{en:"GitHub", kr:"GitHub"}, h:"https://github.com/panda-lror7l/stelnote-api"}],
+      note: {en:"Unofficial API aggregating public posts; not affiliated with STELIVE.", kr:"멤버 개인 게시판 글을 모은 비공식 API이고, 스텔라이브와 관계가 없습니다."}
+    },
+    "bot-alert": {
+      cat: "bot",
+      name: {en:"StelNote Alert Bot", kr:"스텔노트 알림 봇"},
+      sub: "stelnote-bot · cafe & live alerts",
+      tag: {en:"Bot", kr:"봇"},
+      desc: {
+        en:"Discord bot on Cloudflare Workers + KV + Cron. It polls the StelNote API every minute and delivers cafe notices and live-start alerts through webhooks and slash commands.",
+        kr:"Cloudflare Workers·KV·Cron으로 돌아가는 디스코드 봇. 1분마다 스텔노트 API를 확인해 카페 공지와 생방송 시작을 웹훅과 슬래시 커맨드로 알려 줍니다."
+      },
+      why: {
+        en:"Checking the cafe and Chzzk every time was tedious. A cron-triggered Worker that pushes only what changed solved it with no server to maintain.",
+        kr:"카페도 치지직도 매번 들어가 확인하기 귀찮아서, 새 글과 방송 시작만 디스코드로 받도록 만들었습니다."
+      },
+      feats: {
+        en:["Polls every minute via Cloudflare Cron Trigger","Choose notice type: cafe, live starts, or both","Filter by member","/제보 support tickets with DM replies","Subscriptions stored in Workers KV"],
+        kr:["Cloudflare Cron Trigger로 1분마다 확인","받을 종류를 카페 공지 / 방송 시작 / 둘 다로 선택","멤버별로 골라 받기","/제보로 보낸 버그·건의에 DM으로 답장","구독 설정은 Workers KV에 저장"]
+      },
+      cmds: ["/공지 설정","/공지 보기","/상태","/제보","/대시보드"],
+      stack: ["Cloudflare Workers","Workers KV","Cron Triggers","Discord API","JavaScript"],
+      tips: {
+        en:["The bot never reads messages; alerts go out through webhooks.","Invite permissions are limited to webhook management, view channel, send messages, and embed links."],
+        kr:["채팅은 읽지 않고 웹훅으로만 보냅니다.","초대 권한은 웹훅 관리·채널 보기·메시지 보내기·링크 임베드 네 가지뿐이에요."]
+      },
+      links: [{t:{en:"Invite bot", kr:"봇 초대"}, h:"https://discord.com/oauth2/authorize?client_id=1581669770468524074&permissions=536890368&scope=bot+applications.commands"},{t:{en:"GitHub", kr:"GitHub"}, h:"https://github.com/panda-lror7l/stelnote-bot"}],
+      note: {en:"Unofficial fan-made Discord bot.", kr:"팬이 개인적으로 만든 비공식 봇입니다."},
+      chip: {en:"Public", kr:"공개", cls:"ok"},
+      invite: "https://discord.com/oauth2/authorize?client_id=1581669770468524074&permissions=536890368&scope=bot+applications.commands",
+      sample: {
+        channel: "#봇-알림",
+        who: "STELNOTE",
+        title: {en:"Stream notice · today", kr:"아라하시 타비 · 오늘 방송 공지"},
+        meta: {en:["21:00 live","3 min ago","new cafe post"], kr:["⏰ 21:00 방송","3분 전","카페 새 글"]}
+      }
+    },
+    "clip-bot": {
+      cat: "bot",
+      name: {en:"Auto Clip Bot", kr:"자동클립 수집 봇"},
+      sub: "stelnote-clip-bot · chat spike detection",
+      tag: {en:"Bot · Beta", kr:"봇 · 베타"},
+      desc: {
+        en:"Node.js 20 service built with discord.js v14 and a WebSocket (ws) ingester. It samples live chat every 10 seconds, scores spikes against a rolling baseline, and posts top-5 VOD highlight timestamps to Discord after a stream ends.",
+        kr:"Node.js 20과 discord.js v14, WebSocket(ws) 수집기로 만든 봇. 10초 단위로 채팅량을 세어 평소 기준과 비교하고, 방종 뒤 다시보기 TOP 5 하이라이트 시점을 디스코드로 보냅니다."
+      },
+      why: {
+        en:"Finding 'that moment' in a VOD took too long. If a service watches chat volume for me, the highlight timestamps are already there when the stream ends.",
+        kr:"방송이 끝나고 '아까 그 장면'을 다시 찾는 게 오래 걸려서, 채팅이 터진 순간을 자동으로 표시해 두는 봇을 만들었습니다."
+      },
+      feats: {
+        en:["Counts chat messages in 10-second buckets","Three detectors: sudden spikes, question bursts, high activity","Top 5 VOD highlight timestamps after a stream ends","One-click timeline copy for comments","Unit tests with node:test"],
+        kr:["10초 단위로 채팅량을 세어 평소와 비교","급등·질문 몰림·활발한 채팅 세 갈래로 감지","방종 뒤 다시보기 TOP 5를 시점 링크로","댓글이나 카페에 붙여넣을 타임라인 복사 버튼","node:test 기반 단위 테스트"]
+      },
+      cmds: ["/하이라이트 설정","/하이라이트 보기","/live-stats","/제보"],
+      stack: ["Node.js 20","discord.js v14","WebSocket (ws)","node:test","SillyDev hosting"],
+      tips: {
+        en:["The first 10 minutes of a stream are a warm-up and send no alerts.","A 5-minute cooldown prevents duplicate alerts for the same segment."],
+        kr:["방송 시작 10분은 워밍업이라 알림을 보내지 않습니다.","5분 쿨타임이 있어 같은 구간이 반복되지 않아요."]
+      },
+      links: [{t:{en:"GitHub", kr:"GitHub"}, h:"https://github.com/panda-lror7l/stelnote-clip-bot"}],
+      note: {en:"Beta: source code and setup guide are on GitHub.", kr:"아직 베타라 설정 방법과 코드만 GitHub에 정리해 두었습니다."},
+      chip: {en:"Beta", kr:"베타", cls:"warn"},
+      sample: {
+        channel: "#클립-알림",
+        who: "CLIP",
+        title: {en:"Chat activity is spiking", kr:"지금 채팅이 확 터졌어요"},
+        meta: {en:["3.4× baseline","92 msgs/min","highlight candidate"], kr:["평소의 3.4배","분당 92건","레전드 · 미쳤다"]}
+      }
+    },
+    "cafe-watch": {
+      cat: "api",
+      name: {en:"Cafe → Discord Watch Template", kr:"카페 → 디스코드 알림 템플릿"},
+      sub: "naver-cafe-discord-watch · GitHub Actions",
+      tag: {en:"Automation", kr:"자동화"},
+      desc: {
+        en:"Open-source template: a Python scraper on GitHub Actions watches a Naver Cafe board for new posts from a chosen author and sends them to a Discord webhook — no server required.",
+        kr:"네이버 카페 특정 작성자의 새 글을 디스코드로 보내는 GitHub Actions 템플릿. 서버 없이 돌아가고 누구나 복사해서 쓸 수 있게 공개해 뒀습니다."
+      },
+      why: {
+        en:"This was my first automation. Publishing it as a template lets anyone reuse it by adding one webhook secret.",
+        kr:"처음 만든 자동화를 다른 사람도 그대로 쓸 수 있게 템플릿으로 풀었습니다. 비밀키만 넣으면 자기 서버에서 바로 돌아갑니다."
+      },
+      feats: {
+        en:["Detects new posts from a specific author on a Naver Cafe board","Runs on GitHub Actions with no server","Delivers to Discord through a webhook","Public copy-and-use template"],
+        kr:["네이버 카페 특정 작성자의 새 글 감지","GitHub Actions로 서버 없이 실행","디스코드 웹훅으로 전송","복사해서 쓰는 공개 템플릿"]
+      },
+      stack: ["GitHub Actions","Python 3","Discord Webhook"],
+      tips: {
+        en:["Fork the repo and put your webhook URL in Secrets.","If the cafe markup changes, update the parser too."],
+        kr:["저장소를 복사한 뒤 웹훅 주소만 Secrets에 넣으면 됩니다.","카페 구조가 바뀌면 파서도 같이 손봐야 해요."]
+      },
+      links: [{t:{en:"GitHub", kr:"GitHub"}, h:"https://github.com/panda-lror7l/naver-cafe-discord-watch"}],
+      note: {en:"", kr:""}
+    }
+  };
+
+  /* ---------------- changelog data ---------------- */
+  var CHANGELOG = [
+    { v:"v2.0", date:"2026-12-20", show:"2026.12.20", type:{en:"Redesign",kr:"리디자인"}, title:{en:"Developer-first rebuild",kr:"개발자 중심으로 재설계"},
+      body:{en:"Rebuilt the homepage around software engineering: English-first copy with an EN/KR toggle, a tech stack and system architecture map, live API latency from production, and open-source repository links. The previous version read as a directory of fan tools; this one opens as a developer portfolio.",
+            kr:"홈을 소프트웨어 엔지니어링 중심으로 다시 지었습니다. 기본 영어 + EN/KR 토글, 기술 스택과 시스템 아키텍처 다이어그램, 운영 중인 API의 실시간 응답 시간, 오픈소스 저장소 링크를 앞에 배치했습니다."},
+      tags:["i18n","Architecture","Cloudflare Workers","portfolio"] },
+    { v:"v1.11", date:"2026-12-18", show:"2026.12.18", type:{en:"Feature",kr:"추가"}, title:{en:"GitHub stats dashboard",kr:"활동 대시보드(/stats)"},
+      body:{en:"Added a live stats dashboard at <code>/stats/</code>: a 53-week contribution heatmap, language distribution, recent commits, and a project archive fetched from the GitHub REST API and cached in localStorage for 10 minutes. Also wired the visitor counter into the hero status bar.",
+            kr:"<code>/stats/</code>에 GitHub 공개 API로 불러오는 활동 대시보드를 추가했습니다. 53주 잔디 히트맵, 언어 분포, 최근 커밋, 프로젝트 아카이브를 localStorage에 10분 캐시합니다. 히어로 상태 바에는 방문자 카운터를 붙였습니다."},
+      tags:["GitHub API","dashboard","localStorage"] },
+    { v:"v1.10", date:"2026-12-17", show:"2026.12.17", type:{en:"Redesign",kr:"리디자인"}, title:{en:"This page, rebuilt",kr:"이 페이지"},
+      body:{en:"Turned a collection page into a developer portal: dropped the rainbow, meteor shower, and 3D orb, and kept hairline cards, monospace numbers, and the <code>⌘K</code> command palette. Four tabs: Overview, Projects, Bots, Changelog.",
+            kr:"만든 것들을 모아 두던 페이지를 개발자 포털로 다시 지었습니다. 무지개·유성우·3D 오브를 걷어내고, 헤어라인 카드와 모노스페이스 숫자, <code>⌘K</code> 커맨드 팔레트만 남겼어요. 탭은 개요 · 프로젝트 · 디스코드 봇 · 변경 기록 네 개입니다."},
+      tags:["UI","⌘K","bento grid","GitHub Pages"] },
+    { v:"v1.9", date:"2026-12-16", show:"2026.12.16", type:{en:"Fix",kr:"수정"}, title:{en:"First user report, first fix",kr:"첫 제보, 그리고 첫 수정"},
+      body:{en:"A server asked whether live-start alerts and cafe notices could be received separately. I added a notice-type option and made DM replies work for <code>/제보</code> tickets. The first time someone else used the bot and I shipped a fix.",
+            kr:"다른 서버에서 \"방송 시작이랑 카페 공지를 따로 받을 수 있나요\"라는 제보가 왔습니다. 알림 종류를 고르는 옵션을 붙이고, 제보에 답장하면 DM으로 돌아가게 만들었습니다. 처음으로 남이 쓰는 걸 보고 고친 날이에요."},
+      tags:["feedback","/제보","/답변"] },
+    { v:"v1.8", date:"2026-12-14", show:"2026.12.14", type:{en:"Beta",kr:"베타"}, title:{en:"Auto Clip Bot",kr:"자동클립 수집 봇"},
+      body:{en:"Added a bot that counts chat every 10 seconds during a 15-member stream, finds spikes, and turns them into VOD highlight timestamps after the stream ends. Starting with just laughter, the detector was widened to catch bursts of questions and high activity.",
+            kr:"15명 방송의 채팅을 10초 단위로 세다가 크게 터진 구간을 찾아, 방종 뒤 다시보기 하이라이트 시점으로 알려 주는 봇을 붙였습니다. 처음엔 ㅋㅋ만 세다가, 활발한 채팅과 ?가 몰리는 순간까지 잡도록 기준을 넓혔습니다."},
+      tags:["chat spike detection","WebSocket","discord.js"] },
+    { v:"v1.7", date:"2026-12-13", show:"2026.12.13", type:{en:"Release",kr:"출시"}, title:{en:"API and bots go public",kr:"API와 봇을 공개로"},
+      body:{en:"Every site was scraping the same data separately — slow and fragile. I opened <b>StelNote API</b>: one Cloudflare Workers service that serves the collected data as JSON. The same day the cafe/live alert bot became available for community use.",
+            kr:"사이트마다 같은 데이터를 각자 긁으면 느리고 자주 깨져서, 한 곳에서 정리해 JSON으로 내주는 <b>스텔노트 API</b>를 열었습니다. 같은 날 카페 공지·생방 알림 봇도 카페에 배포할 수 있게 만들었습니다."},
+      tags:["Cloudflare Workers","Open API","Discord bot"] },
+    { v:"v1.6", date:"2026-12-10", show:"2026.12.10", type:{en:"Release",kr:"출시"}, title:{en:"Monthly Live Tracker",kr:"월별 방송 기록"},
+      body:{en:"Built another personal site to see monthly live hours at a glance. 37 months of public VOD data draw monthly rankings, per-day heatmaps, and cumulative trends. Kept out of search engines.",
+            kr:"이번 달에 라이브를 얼마나 했는지 보고 싶어서 개인용 사이트를 하나 더 만들었습니다. 37개월치 공개 다시보기로 월간 랭킹·일별 히트맵·누적 추이를 그립니다. 검색에는 노출되지 않게 막아 뒀습니다."},
+      tags:["VOD collection","heatmap"] },
+    { v:"v1.5", date:"2026-12-09", show:"2026.12.09", type:{en:"Release",kr:"출시"}, title:{en:"Song Finder",kr:"노래 검색"},
+      body:{en:"Scrubbing VODs to find a song was tedious, so I built a dedicated search site. YouTube Data API v3 indexes songs by member, original artist, and broadcast, refreshed automatically every night.",
+            kr:"다시보기를 뒤져 곡을 찾는 게 지겨워서 검색 사이트를 따로 만들었습니다. YouTube Data API로 멤버·원곡·방송을 기준으로 찾고, 매일 새벽에 자동으로 갱신됩니다."},
+      tags:["YouTube Data API","GitHub Actions"] },
+    { v:"v1.4", date:"2026-12-05", show:"2026.12.05", type:{en:"Change",kr:"변경"}, title:{en:"One naming scheme and a PWA",kr:"이름과 주소를 한 줄로"},
+      body:{en:"Unified repository names to <code>stelnote</code>, <code>stelnote-music</code>, and <code>stelnote-tools</code>, and added a home-screen PWA with an admin mode. Naming was reworked again so nothing looks official.",
+            kr:"저장소 이름을 <code>stelnote</code> · <code>stelnote-music</code> · <code>stelnote-tools</code>로 통일하고, 홈 화면에 추가하는 PWA와 관리자 모드를 붙였습니다. \"공식 도구처럼 보이면 안 된다\"는 기준으로 표기까지 다시 손봤습니다."},
+      tags:["PWA","admin mode","naming"] },
+    { v:"v1.3", date:"2026-12-03", show:"2026.12.03", type:{en:"Feature",kr:"추가"}, title:{en:"Chzzk account link",kr:"치지직과 연결"},
+      body:{en:"Connected Chzzk login so your own follow and subscription history appears. Fields missing from the official API are filled from the public profile-card response; values that do not exist (like donation totals) are simply not shown.",
+            kr:"로그인하면 내 팔로우·구독 기록이 보이도록 붙였습니다. 공식 API에 없는 값은 비공식 <code>profile-card</code> 응답을 써서 채웠고, 없는 값(후원 금액)은 아예 표시하지 않는 쪽을 골랐습니다."},
+      tags:["Chzzk","OAuth"] },
+    { v:"v1.2", date:"2026-12-01", show:"2026.12.01", type:{en:"Release",kr:"출시"}, title:{en:"StelNote gets its name",kr:"스텔 노트가 이름을 얻다"},
+      body:{en:"Scattered tools came together into an all-in-one portal called <b>StelNote</b>: 15 member profiles, birthday D-DAY, fan timeline, and a link hub. The name was chosen so it does not read as official.",
+            kr:"흩어져 있던 도구들을 한 페이지로 모은 올인원 포털이 <b>스텔 노트</b>가 됐습니다. 멤버 15명 프로필, 생일 D-DAY, 입덕 연대기, 링크 허브까지. 이름은 공식으로 보이지 않게 스텔라이브가 아니라 스텔노트로 지었습니다."},
+      tags:["StelNote","15 member profiles"] },
+    { v:"v1.1", date:"2026-12-01", show:"2026.12.01", type:{en:"Release",kr:"출시"}, title:{en:"First two fan tools",kr:"첫 팬 도구 두 개"},
+      body:{en:"Shipped a calendar and a theme music player the same day. 14 birthdays and anniversaries from official profiles became <code>.ics</code> subscriptions, and 76 official YouTube tracks became a theme-based player.",
+            kr:"일정 캘린더와 테마별 뮤직 플레이어를 같은 날 냈습니다. 공식 프로필로 확인한 생일 14명·기념일·굿즈 일정은 <code>.ics</code> 구독으로, 공식 유튜브 76곡은 테마별 플레이어로 정리했습니다."},
+      tags:["iCalendar","YouTube","GitHub Pages"] },
+    { v:"v1.0", date:"2026-11-30", show:"2026.11.30", type:{en:"Start",kr:"시작"}, title:{en:"First repo, first cafe alert",kr:"첫 저장소, 카페 알림"},
+      body:{en:"Opened the GitHub account <b>@panda-lror7l</b> and created the first repository, <code>tabi-cafe-watch</code>: a GitHub Actions workflow that sends new cafe posts to Discord. Building on zero-cost infrastructure started here.",
+            kr:"GitHub 계정 <b>@panda-lror7l</b>을 열고 첫 저장소 <code>tabi-cafe-watch</code>를 만들었습니다. 타비 카페에 새 글이 올라오면 디스코드로 알려 주는, 첫 자동화였어요. 서버비 0원으로 굴리는 습관도 여기서 시작했습니다."},
+      tags:["GitHub Actions","Naver Cafe","Discord"] }
+  ];
 
   /* ---------------- views / routing ---------------- */
   var VIEWS = ["home", "tools", "bots", "timeline"];
@@ -1439,16 +1856,18 @@
     var latS = $("#latStatus"), latN = $("#latNotices");
     var badge = $("#sysBadge"), badgeTx = $("#sysText");
     var busy = false, timer = 0, started = false, fails = 0;
+    var lastStatus = null, lastNotices = null, lastStatusMs = 0, lastNoticesMs = 0;
+    var lastError = false, lastStampAt = 0;
 
-    function num(n){ return Number(n || 0).toLocaleString("ko-KR"); }
+    function num(n){ return Number(n || 0).toLocaleString(currentLang === "kr" ? "ko-KR" : "en-US"); }
     function ago(ms){
       if (!ms) return "";
       var m = Math.floor(Math.max(0, Date.now() - ms) / 60000);
-      if (m < 1) return "방금";
-      if (m < 60) return m + "분 전";
+      if (m < 1) return t("live.now");
+      if (m < 60) return fmt("live.agoM", {n:m});
       var h = Math.floor(m / 60);
-      if (h < 24) return h + "시간 전";
-      return Math.floor(h / 24) + "일 전";
+      if (h < 24) return fmt("live.agoH", {n:h});
+      return fmt("live.agoD", {n:Math.floor(h / 24)});
     }
     function hhmmss(){
       var d = new Date();
@@ -1458,8 +1877,8 @@
     function setBadge(ok){
       if (!badge) return;
       badge.classList.toggle("bad", !ok);
-      badgeTx.textContent = ok ? "Operational" : "Degraded";
-      badge.title = ok ? "stelnote-api 정상 응답" : "stelnote-api 응답 지연 · 실패";
+      badgeTx.textContent = ok ? t("status.ok") : t("status.bad");
+      badge.title = ok ? t("status.okTitle") : t("status.badTitle");
     }
     function setLat(el, ms, ok){
       if (!el) return;
@@ -1470,26 +1889,29 @@
       var box = which === "status" ? onAir : notes;
       if (box) box.setAttribute("aria-busy", "false");
       if (which === "status"){
-        count.textContent = "연결 실패";
-        onAir.innerHTML = '<div class="live-empty"><b>지금은 불러오지 못했어요</b>API가 잠깐 조용한가 봅니다.</div>';
+        lastError = true;
+        count.textContent = "—";
+        onAir.innerHTML = '<div class="live-empty"><b>' + esc(t("live.failTitle")) + '</b>' + esc(t("live.failSub")) + '</div>';
       } else {
-        nCount.textContent = "연결 실패";
-        notes.innerHTML = '<div class="live-empty"><b>지금은 불러오지 못했어요</b>API가 잠깐 조용한가 봅니다.</div>';
+        nCount.textContent = "—";
+        notes.innerHTML = '<div class="live-empty"><b>' + esc(t("live.failTitle")) + '</b>' + esc(t("live.failSub")) + '</div>';
       }
     }
 
     function renderStatus(d, ms){
       if (!d || !d.ok || !d.members) throw new Error("bad status");
+      lastStatus = d; lastStatusMs = ms; lastError = false;
       var live = d.members.filter(function(m){
         return m.status === "LIVE" && m.live;
       }).sort(function(a, b){ return (b.live.viewers || 0) - (a.live.viewers || 0); });
       var total = d.summary ? d.summary.total : d.members.length;
-      count.textContent = live.length + " / " + total + "명";
+      count.textContent = fmt("live.count", {n:live.length, total:total});
       onAir.setAttribute("aria-busy", "false");
       setLat(latS, ms, true);
       if (!live.length){
         var sum = d.summary || {};
-        onAir.innerHTML = '<div class="live-empty"><b>지금은 다들 쉬는 중</b>오늘 방송 ' + num(sum.endedToday) + "건 · 대기 " + num(sum.standby) + "명</div>";
+        onAir.innerHTML = '<div class="live-empty"><b>' + esc(t("live.offTitle")) + '</b>'
+          + esc(fmt("live.offSub", {ended:num(sum.endedToday), standby:num(sum.standby)})) + '</div>';
         return;
       }
       var out = '<div class="rows">', lim = Math.min(live.length, 4);
@@ -1497,35 +1919,36 @@
         var m = live[i], l = m.live;
         out += '<a class="row" href="' + esc(m.chzzkUrl) + '" target="_blank" rel="noopener">'
              + '<span class="dot live" aria-hidden="true"></span>'
-             + '<span class="r-name">' + esc(m.memberName) + "</span>"
-             + '<span class="r-sub">' + esc(l.title || "방송 중") + "</span>"
-             + '<span class="r-num">' + num(l.viewers) + "</span></a>";
+             + '<span class="r-name">' + esc(m.memberName) + '</span>'
+             + '<span class="r-sub">' + esc(l.title || "") + '</span>'
+             + '<span class="r-num">' + num(l.viewers) + '</span></a>';
       }
-      out += "</div>";
+      out += '</div>';
       if (live.length > lim){
-        out += '<div class="live-empty" style="padding:6px 2px 4px;text-align:right">외 ' + (live.length - lim) + "명 더 방송 중</div>";
+        out += '<div class="live-empty" style="padding:6px 2px 4px;text-align:right">' + esc(fmt("live.more", {n:live.length - lim})) + '</div>';
       }
       onAir.innerHTML = out;
     }
 
     function renderNotices(d, ms){
       if (!d || !d.ok || !d.notices) throw new Error("bad notices");
-      nCount.textContent = "최근 " + (d.notices.length || 0) + "건";
+      lastNotices = d; lastNoticesMs = ms;
+      nCount.textContent = fmt("live.latest", {n:d.notices.length || 0});
       notes.setAttribute("aria-busy", "false");
       setLat(latN, ms, true);
       if (!d.notices.length){
-        notes.innerHTML = '<div class="live-empty"><b>새 글이 아직 없어요</b>멤버들이 글을 올리면 여기에 바로 뜹니다.</div>';
+        notes.innerHTML = '<div class="live-empty"><b>' + esc(t("live.noticesEmptyTitle")) + '</b>' + esc(t("live.noticesEmptySub")) + '</div>';
         return;
       }
       var out = '<div class="rows">';
       for (var i = 0; i < d.notices.length; i++){
         var n = d.notices[i];
         out += '<a class="row" href="' + esc(n.url) + '" target="_blank" rel="noopener">'
-             + '<span class="r-name">' + esc(n.memberName) + "</span>"
-             + '<span class="r-sub">' + esc(n.title) + "</span>"
-             + '<span class="r-num">' + esc(ago(n.timestampMs)) + "</span></a>";
+             + '<span class="r-name">' + esc(n.memberName) + '</span>'
+             + '<span class="r-sub">' + esc(n.title) + '</span>'
+             + '<span class="r-num">' + esc(ago(n.timestampMs)) + '</span></a>';
       }
-      out += "</div>";
+      out += '</div>';
       notes.innerHTML = out;
     }
 
@@ -1549,8 +1972,8 @@
           fails++;
           fail(which);
           setBadge(false);
-          if (which === "status") setLat(latS, 0, false);
-          else setLat(latN, 0, false);
+          if (which === "status"){ lastStatusMs = 0; setLat(latS, 0, false); }
+          else { lastNoticesMs = 0; setLat(latN, 0, false); }
         })
         .then(function(){ window.clearTimeout(tid); });
     }
@@ -1559,17 +1982,26 @@
       if (busy) return;
       busy = true;
       if (btn){ btn.classList.add("spin"); btn.disabled = true; }
-      if (stamp) stamp.textContent = "불러오는 중…";
+      if (stamp) stamp.textContent = t("live.loading");
       var left = 2;
       function finish(){
         if (--left > 0) return;
         busy = false;
+        lastStampAt = Date.now();
         if (btn){ btn.classList.remove("spin"); btn.disabled = false; }
-        if (stamp) stamp.textContent = "마지막 확인 " + hhmmss() + " · 2분마다 자동 갱신";
+        if (stamp) stamp.textContent = fmt("live.lastChecked", {t:hhmmss()});
         setBadge(fails === 0);
       }
       get("/api/status", function(d, ms){ renderStatus(d, ms); finish(); }, "status");
       get("/api/notices?limit=3", function(d, ms){ renderNotices(d, ms); finish(); }, "notices");
+    }
+
+    function relabel(){
+      if (lastStatus) { try { renderStatus(lastStatus, lastStatusMs); } catch(e){} }
+      else if (lastError && onAir) onAir.innerHTML = '<div class="live-empty"><b>' + esc(t("live.failTitle")) + '</b>' + esc(t("live.failSub")) + '</div>';
+      if (lastNotices) { try { renderNotices(lastNotices, lastNoticesMs); } catch(e){} }
+      if (lastStampAt && stamp) stamp.textContent = fmt("live.lastChecked", {t:hhmmss()});
+      setBadge(fails === 0);
     }
 
     if (btn) btn.addEventListener("click", load);
@@ -1583,7 +2015,8 @@
       pause: function(){
         if (timer){ window.clearInterval(timer); timer = 0; }
       },
-      load: load
+      load: load,
+      relabel: relabel
     };
   })();
 
@@ -1592,117 +2025,117 @@
     else if (currentView === "home") Live.resume();
   });
 
-  /* ---------------- project data ---------------- */
-  var DATA = {
-    "stelnote": {
-      name: "스텔 노트", sub: "stelnote · 생일·기록·링크 허브", tag: "웹 도구",
-      why: "멤버 생일도, 데뷔 기념일도, 좋아하는 링크도 전부 다른 데 흩어져 있었습니다. 한 장에서 다 보이면 좋겠다는 생각 하나로 시작했어요.",
-      feats: ["생일 D-DAY와 데뷔 기념일을 한 화면에", "멤버 15명 프로필 도감과 입덕 연대기", "치지직 로그인으로 내 팔로우·구독 기록", "최근 7일 방송 기록과 즐겨찾기 퀵바", "홈 화면에 추가하는 PWA와 관리자 모드"],
-      stack: ["HTML · CSS · JS", "GitHub Pages", "Cloudflare Workers", "치지직 비공식 API", "Service Worker"],
-      tips: ["공유 메뉴에서 홈 화면에 추가하면 앱처럼 열립니다.", "★ 버튼으로 최애를 고정해 두면 맨 위에 붙어요.", "팔로우·구독 기록은 치지직 로그인을 붙여야 보입니다."],
-      links: [{t:"사이트 열기", h:"https://panda-lror7l.github.io/stelnote/"}, {t:"GitHub", h:"https://github.com/panda-lror7l/stelnote"}],
-      note: "스텔라이브와 관계없는 팬이 만든 비공식 도구입니다."
-    },
-    "calendar": {
-      name: "스텔라이브 캘린더", sub: "stellive-calendar · iCalendar 구독", tag: "캘린더",
-      why: "생일을 놓치는 게 싫어서 만들었습니다. 내 캘린더에 자동으로 꽂히면 알림까지 알아서 해 주니까요.",
-      feats: ["공식 프로필로 확인한 생일 14명", "데뷔 기념일과 굿즈 일정", "구글·애플용 .ics 구독 주소 3종", "매일 09:00 자동 갱신"],
-      stack: ["iCalendar (.ics)", "Python 수집", "GitHub Actions", "GitHub Pages"],
-      tips: ["구글 캘린더에서 원클릭 추가가 막히면 'URL로 추가'를 쓰면 됩니다.", "구독이라 원본이 갱신되면 내 캘린더도 따라 바뀝니다."],
-      links: [{t:"사이트 열기", h:"https://panda-lror7l.github.io/stellive-calendar/"}, {t:"GitHub", h:"https://github.com/panda-lror7l/stellive-calendar"}],
-      note: "공식 일정이 아니라 공개된 정보를 모은 비공식 캘린더입니다."
-    },
-    "music": {
-      name: "테마별 뮤직 플레이어", sub: "stelnote-music · 테마·멤버별 재생", tag: "뮤직",
-      why: "공식 유튜브에 올라온 곡을 테마별로 골라 듣고 싶었는데, 그런 화면이 없어서 직접 만들었습니다.",
-      feats: ["오리지널 19곡·커버 57곡, 총 76곡 확인", "테마와 멤버로 거르는 필터", "웹에서 바로 재생 + 유튜브로 열기", "처음 쓰는 사람을 위한 6단계 안내"],
-      stack: ["YouTube oEmbed", "YouTube IFrame", "GitHub Pages"],
-      tips: ["재생이 막히면 '유튜브로 열기' 버튼을 쓰세요.", "영상 모드로 바꾸면 뮤직비디오 화면으로도 볼 수 있습니다."],
-      links: [{t:"사이트 열기", h:"https://panda-lror7l.github.io/stelnote-music/"}, {t:"GitHub", h:"https://github.com/panda-lror7l/stelnote-music"}]
-    },
-    "song-finder": {
-      name: "노래 검색", sub: "stel-song-finder · 곡·방송 검색", tag: "웹 도구",
-      why: "다시보기를 하나하나 뒤져서 곡을 찾는 게 제일 힘들었습니다. 곡 이름만 넣으면 방송까지 알려 주는 검색을 만들었어요.",
-      feats: ["멤버·원곡·방송을 기준으로 찾기", "유튜브 전체 검색과 비슷한 곡 추천", "매일 새벽 4시 자동 갱신", "검색 노출은 막아 둔 개인용 도구"],
-      stack: ["YouTube Data API v3", "Python 수집", "GitHub Actions"],
-      tips: ["원곡 제목으로도 찾을 수 있습니다.", "커버만 보고 싶으면 멤버를 먼저 고르면 빨라요."],
-      links: [{t:"사이트 열기", h:"https://panda-lror7l.github.io/stel-song-finder/"}, {t:"GitHub", h:"https://github.com/panda-lror7l/stel-song-finder"}]
-    },
-    "monthly-live": {
-      name: "월별 방송 기록", sub: "stel-monthly-live · 월간 시간 기록", tag: "웹 도구",
-      why: "한 달에 라이브를 얼마나 했는지 숫자로 보고 싶어서 만든 개인용 기록 사이트입니다.",
-      feats: ["월간 방송 시간 랭킹", "멤버별 일별 히트맵", "누적 추이 그래프", "3시간마다 증분 수집, 매일 04:40 전체 재수집"],
-      stack: ["치지직 공개 VOD", "Python", "GitHub Actions", "GitHub Pages"],
-      tips: ["삭제된 방송은 기록에서 빠집니다.", "개인용이라 검색에는 노출되지 않습니다."],
-      links: [{t:"사이트 열기", h:"https://panda-lror7l.github.io/stel-monthly-live/"}, {t:"GitHub", h:"https://github.com/panda-lror7l/stel-monthly-live"}]
-    },
-    "tools": {
-      name: "도구 모음", sub: "stelnote-tools · 소개 페이지", tag: "웹 도구",
-      why: "만든 게 늘어나니 주소만 던져 두면 흩어져 보여서, 한 장에 정리한 안내 페이지를 따로 뒀습니다.",
-      feats: ["지금 쓰는 도구 소개와 바로가기", "공식이 아니라는 안내", "모바일에서도 한 화면에 들어오는 카드"],
-      stack: ["HTML · CSS", "GitHub Pages"],
-      tips: ["여기 있는 주소가 바뀌면 이 페이지부터 고칩니다."],
-      links: [{t:"사이트 열기", h:"https://panda-lror7l.github.io/stelnote-tools/"}, {t:"GitHub", h:"https://github.com/panda-lror7l/stelnote-tools"}]
-    },
-    "api": {
-      name: "스텔노트 API", sub: "stelnote-api · 공개 JSON API", tag: "API",
-      why: "사이트마다 같은 데이터를 각자 긁으면 느리고 자주 깨집니다. 한 곳에서 모아 정리해 JSON으로 내주는 API를 만들었습니다.",
-      feats: ["/api/notices — 멤버 카페 글 통합", "/api/status — 15명 생방·방종·휴방·대기", "/api/songs — 곡 77개", "/api/live/chat-stats — 실시간 채팅 화력", "키 없이 호출, CORS 허용"],
-      stack: ["Cloudflare Workers", "KV 캐시", "45~300초 캐시"],
-      tips: ["주소만 열면 어떤 엔드포인트가 있는지 그대로 보여 줍니다.", "캐시가 짧아 자주 부르면 값이 잘 안 바뀔 수 있어요.", "인증이 없으니 개인 정보는 넣지 않았습니다."],
-      links: [{t:"API 열기", h:"https://stelnote-api.stelnote.workers.dev/api"}, {t:"문서", h:"https://stelnote-api.stelnote.workers.dev/"}, {t:"GitHub", h:"https://github.com/panda-lror7l/stelnote-api"}],
-      note: "멤버 개인 게시판 글을 모은 비공식 API이고, 스텔라이브와 관계가 없습니다."
-    },
-    "bot-alert": {
-      name: "스텔노트 알림 봇", sub: "stelnote-bot · 카페 공지 · 생방 알림", tag: "봇",
-      why: "카페도 치지직도 매번 들어가 확인하기 귀찮아서, 새 글과 방송 시작만 디스코드로 받도록 만들었습니다.",
-      feats: ["카페 새 글·생방 시작을 1분마다 확인", "받을 종류를 카페 공지 / 방송 시작 / 둘 다로 선택", "멤버별로 골라 받기", "/제보로 보낸 버그·건의에 DM으로 답장"],
-      cmds: ["/공지 설정", "/공지 보기", "/상태", "/제보", "/대시보드"],
-      stack: ["Discord", "Cloudflare Workers", "stelnote-api"],
-      tips: ["채팅은 읽지 않고 웹훅으로만 보냅니다.", "초대 권한은 웹훅 관리·채널 보기·메시지 보내기·링크 임베드 네 가지뿐이에요."],
-      links: [{t:"봇 초대", h:"https://discord.com/oauth2/authorize?client_id=1581669770468524074&permissions=536890368&scope=bot+applications.commands"}, {t:"GitHub", h:"https://github.com/panda-lror7l/stelnote-bot"}],
-      note: "팬이 개인적으로 만든 비공식 봇입니다."
-    },
-    "clip-bot": {
-      name: "자동클립 수집 봇", sub: "stelnote-clip-bot · 채팅 화력 감지", tag: "봇 · 베타",
-      why: "방송이 끝나고 '아까 그 장면'을 다시 찾는 게 오래 걸려서, 채팅이 터진 순간을 자동으로 표시해 두는 봇을 만들었습니다.",
-      feats: ["10초 단위로 채팅량을 세어 평소와 비교", "급등·질문 몰림·활발한 채팅 세 갈래로 감지", "방종 뒤 다시보기 TOP 5를 시점 링크로", "타임라인 복사 버튼"],
-      cmds: ["/하이라이트 설정", "/하이라이트 보기", "/live-stats", "/제보"],
-      stack: ["Discord", "치지직 채팅 소켓", "Node.js", "SillyDev 무료 호스팅"],
-      tips: ["방송 시작 10분은 워밍업이라 알림을 보내지 않습니다.", "5분 쿨타임이 있어 같은 구간이 반복되지 않아요."],
-      links: [{t:"GitHub", h:"https://github.com/panda-lror7l/stelnote-clip-bot"}],
-      note: "아직 베타라 설정 방법과 코드만 GitHub에 정리해 두었습니다."
-    },
-    "cafe-watch": {
-      name: "카페 → 디스코드 알림 템플릿", sub: "naver-cafe-discord-watch · GitHub Actions", tag: "자동화",
-      why: "처음 만든 자동화를 다른 사람도 그대로 쓸 수 있게 템플릿으로 풀었습니다. 비밀키만 넣으면 자기 서버에서 바로 돌아갑니다.",
-      feats: ["네이버 카페 특정 작성자의 새 글 감지", "GitHub Actions로 서버 없이 실행", "디스코드 웹훅으로 전송", "복사해서 쓰는 공개 템플릿"],
-      stack: ["GitHub Actions", "Python", "Discord Webhook"],
-      tips: ["저장소를 복사한 뒤 웹훅 주소만 Secrets에 넣으면 됩니다.", "카페 구조가 바뀌면 파서도 같이 손봐야 해요."],
-      links: [{t:"GitHub", h:"https://github.com/panda-lror7l/naver-cafe-discord-watch"}]
-    }
-  };
+  /* ---------------- project grid ---------------- */
+  var projFilter = "all";
+  function pickLang(v){ return tr(v); }
 
-  /* ---------------- category filter ---------------- */
-  var grid = $("#projGrid");
-  var fbtns = $$("[data-filter]");
-  fbtns.forEach(function(b){
-    b.addEventListener("click", function(){
-      var want = b.getAttribute("data-filter");
-      fbtns.forEach(function(x){
-        var on = x === b;
-        x.classList.toggle("is-on", on);
-        x.setAttribute("aria-pressed", on ? "true" : "false");
-      });
-      if (!grid) return;
-      $$(".cell, .proj", grid).forEach(function(cell){
-        var cat = cell.getAttribute("data-cat");
-        var show = want === "all" || cat === want;
-        cell.hidden = !show;
-        if (show) cell.classList.add("in");
-      });
+  function renderProjects(){
+    var grid = $("#projGrid");
+    if (!grid) return;
+    var html = "";
+    ORDER.forEach(function(key, i){
+      var d = DATA[key];
+      var idx = (i < 9 ? "0" : "") + (i + 1);
+      html += '<article class="card proj reveal" data-cat="' + esc(d.cat) + '">'
+           + '<a class="proj-link" href="#" data-tool="' + esc(key) + '" aria-haspopup="dialog">'
+           + '<span class="proj-top"><span class="ico" aria-hidden="true">' + ICONS[key] + '</span><span class="idx">' + idx + '</span></span>'
+           + '<h3>' + esc(tr(d.name)) + '</h3>'
+           + '<p class="desc">' + esc(tr(d.desc)) + '</p>'
+           + '<span class="proj-foot"><span class="tag">' + esc(tr(d.tag)) + '</span><span class="go">' + esc(t("card.details")) + '</span></span>'
+           + '</a></article>';
     });
-  });
+    grid.innerHTML = html;
+    applyFilter();
+    observeReveals();
+  }
+
+  function applyFilter(){
+    var grid = $("#projGrid");
+    if (!grid) return;
+    $$(".proj", grid).forEach(function(cell){
+      var cat = cell.getAttribute("data-cat");
+      var show = projFilter === "all" || cat === projFilter;
+      cell.hidden = !show;
+      if (show) cell.classList.add("in");
+    });
+    $$("#projFilters [data-filter]").forEach(function(x){
+      var on = x.getAttribute("data-filter") === projFilter;
+      x.classList.toggle("is-on", on);
+      x.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+
+  var filterBox = $("#projFilters");
+  if (filterBox){
+    filterBox.addEventListener("click", function(e){
+      var b = e.target.closest ? e.target.closest("[data-filter]") : null;
+      if (!b) return;
+      projFilter = b.getAttribute("data-filter");
+      applyFilter();
+    });
+  }
+
+  /* ---------------- bots ---------------- */
+  function renderBots(){
+    var wrap = $("#botsWrap");
+    if (!wrap) return;
+    var keys = ["bot-alert", "clip-bot"];
+    var html = "";
+    keys.forEach(function(key){
+      var d = DATA[key];
+      var chip = d.chip ? '<span class="chip ' + d.chip.cls + '">' + esc(tr(d.chip)) + '</span>' : '';
+      var feats = (d.feats[currentLang] || d.feats.en).map(function(f){ return "<li>" + esc(f) + "</li>"; }).join("");
+      var cmds = (d.cmds || []).map(function(c){ return "<code>" + esc(c) + "</code>"; }).join("");
+      var meta = (d.sample.meta[currentLang] || d.sample.meta.en).map(function(m){ return "<span>" + esc(m) + "</span>"; }).join("");
+      var GH = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.55v-2.1c-3.2.7-3.88-1.35-3.88-1.35-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.04 1.78 2.72 1.27 3.38.97.1-.75.4-1.27.73-1.56-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.18-1.49 3.14-1.18 3.14-1.18.63 1.59.24 2.76.12 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.26 5.69.41.36.78 1.06.78 2.14v3.17c0 .3.2.66.8.55A11.5 11.5 0 0 0 23.5 12A11.5 11.5 0 0 0 12 .5Z"/></svg>';
+      var actions = "";
+      if (d.invite){
+        actions += '<a class="btn solid sm" href="' + esc(d.invite) + '" target="_blank" rel="noopener">'
+                 + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>'
+                 + esc(t("bots.invite")) + '</a>';
+        actions += '<a class="btn ghost sm" href="' + esc(d.links[1].h) + '" target="_blank" rel="noopener">' + GH + 'GitHub</a>';
+      } else {
+        actions += '<a class="btn ghost sm" href="' + esc(d.links[0].h) + '" target="_blank" rel="noopener">' + GH + 'GitHub</a>';
+      }
+      html += '<article class="card bot reveal" aria-haspopup="dialog">'
+           + '<div class="bot-top">'
+           + '<span class="bot-ava" aria-hidden="true">' + ICONS[key] + '</span>'
+           + '<div class="bot-id"><h3>' + esc(tr(d.name)) + '</h3><span>' + esc(d.sub) + '</span></div>'
+           + chip + '</div>'
+           + '<p class="bot-desc">' + esc(tr(d.desc)) + '</p>'
+           + '<ul class="bot-feats">' + feats + '</ul>'
+           + '<div class="cmds">' + cmds + '</div>'
+           + '<div class="term">'
+           + '<div class="term-bar"><i></i><i></i><i></i><span>' + esc(d.sample.channel) + '</span><em>' + esc(t("bots.sample")) + '</em></div>'
+           + '<div class="term-body"><span class="who">' + esc(d.sample.who) + '</span>'
+           + '<b>' + esc(tr(d.sample.title)) + '</b>'
+           + '<span class="meta">' + meta + '</span></div>'
+           + '</div>'
+           + '<div class="bot-actions">' + actions
+           + '<button class="btn ghost sm" type="button" data-tool="' + esc(key) + '">'
+           + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6h.01"/></svg>'
+           + esc(t("bots.details")) + '</button></div>'
+           + '<p class="bot-note">' + esc(tr(d.note)) + '</p>'
+           + '</article>';
+    });
+    wrap.innerHTML = html;
+    observeReveals();
+  }
+
+  /* ---------------- changelog ---------------- */
+  function renderChangelog(){
+    var ol = $("#clList");
+    if (!ol) return;
+    ol.innerHTML = CHANGELOG.map(function(it, i){
+      var tags = it.tags.map(function(x){ return "<span>" + esc(x) + "</span>"; }).join("");
+      return '<li class="cl-item' + (i === 0 ? " now" : "") + '">'
+           + '<div class="cl-meta"><time datetime="' + esc(it.date) + '">' + esc(it.show) + '</time>'
+           + '<span class="lbl"><span class="v">' + esc(it.v) + '</span><span class="type">' + esc(tr(it.type)) + '</span></span></div>'
+           + '<div class="cl-body"><h3>' + esc(tr(it.title)) + (i === 0 ? ' <span class="chip mono">' + esc(t("cl.latest")) + '</span>' : '') + '</h3>'
+           + '<p>' + tr(it.body) + '</p>'
+           + '<div class="cl-tags">' + tags + '</div></div></li>';
+    }).join("");
+  }
 
   /* ---------------- modal ---------------- */
   var modal = $("#modal"), mCard = $("#mCard");
@@ -1710,25 +2143,20 @@
   var mBadges = $("#mBadges"), mWhy = $("#mWhy"), mFeats = $("#mFeats");
   var mCmdSec = $("#mCmdSec"), mCmds = $("#mCmds");
   var mStack = $("#mStack"), mTips = $("#mTips"), mActions = $("#mActions"), mNote = $("#mNote");
-  var lastFocus = null;
+  var lastFocus = null, openId = null, openTrigger = null;
 
   function li(items){
-    return (items || []).map(function(t){ return "<li>" + esc(t) + "</li>"; }).join("");
+    return (items || []).map(function(x){ return "<li>" + esc(x) + "</li>"; }).join("");
   }
 
-  function openModal(id, trigger){
+  function fillModal(id){
     var d = DATA[id];
-    if (!d || !modal) return;
-    closePalette(false);
-    lastFocus = trigger || document.activeElement;
-    mTitle.textContent = d.name;
-    mSub.textContent = d.sub || "";
-    var ic = trigger && trigger.querySelector ? trigger.querySelector(".ico") : null;
-    if (!ic && trigger && trigger.querySelector) ic = trigger.querySelector(".bot-ava");
-    mIco.innerHTML = ic ? ic.innerHTML : "";
-    mBadges.innerHTML = '<span class="chip">비공식</span><span class="chip mono">' + esc(d.tag || "") + "</span>";
-    mWhy.textContent = d.why || "";
-    mFeats.innerHTML = li(d.feats);
+    if (!d) return;
+    $("#mTitle").textContent = tr(d.name);
+    $("#mSub").textContent = d.sub || "";
+    mBadges.innerHTML = '<span class="chip">' + esc(t("ui.unofficial")) + '</span><span class="chip mono">' + esc(tr(d.tag)) + '</span>';
+    mWhy.textContent = tr(d.why);
+    mFeats.innerHTML = li(d.feats[currentLang] || d.feats.en);
     if (d.cmds && d.cmds.length){
       mCmdSec.hidden = false;
       mCmds.innerHTML = d.cmds.map(function(c){ return "<code>" + esc(c) + "</code>"; }).join("");
@@ -1737,13 +2165,24 @@
       mCmds.innerHTML = "";
     }
     mStack.innerHTML = (d.stack || []).map(function(s){ return "<span>" + esc(s) + "</span>"; }).join("");
-    mTips.innerHTML = li(d.tips);
+    mTips.innerHTML = li(d.tips[currentLang] || d.tips.en);
     mActions.innerHTML = (d.links || []).map(function(l, i){
-      return '<a class="btn ' + (i === 0 ? "solid" : "ghost") + ' sm" href="' + esc(l.h) + '" target="_blank" rel="noopener">' + esc(l.t) + " ↗</a>";
+      return '<a class="btn ' + (i === 0 ? "solid" : "ghost") + ' sm" href="' + esc(l.h) + '" target="_blank" rel="noopener">' + esc(tr(l.t)) + " ↗</a>";
     }).join("");
-    mNote.textContent = d.note || "";
-    mNote.style.display = d.note ? "" : "none";
+    var note = tr(d.note);
+    mNote.textContent = note;
+    mNote.style.display = note ? "" : "none";
+  }
 
+  function openModal(id, trigger){
+    if (!DATA[id] || !modal) return;
+    closePalette(false);
+    lastFocus = trigger || document.activeElement;
+    openId = id; openTrigger = trigger || null;
+    var ic = trigger && trigger.querySelector ? trigger.querySelector(".ico") : null;
+    if (!ic && trigger && trigger.querySelector) ic = trigger.querySelector(".bot-ava");
+    mIco.innerHTML = ic ? ic.innerHTML : ICONS[id] || "";
+    fillModal(id);
     modal.hidden = false;
     document.body.classList.add("locked");
     mCard.scrollTop = 0;
@@ -1754,6 +2193,7 @@
   function closeModal(){
     if (!modal || modal.hidden) return;
     modal.hidden = true;
+    openId = null;
     document.body.classList.remove("locked");
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
@@ -1766,12 +2206,12 @@
   }
 
   document.addEventListener("click", function(e){
-    var t = e.target.closest ? e.target.closest("[data-tool]") : null;
-    if (!t) return;
-    var inner = e.target.closest ? e.target.closest("a[href]:not([data-tool]), button:not([data-tool]), input, select, textarea") : null;
-    if (inner && inner !== t) return;
+    var tEl = e.target.closest ? e.target.closest("[data-tool]") : null;
+    if (!tEl) return;
+    var inner = e.target.closest ? e.target.closest("a[href]:not([data-tool]):not(.proj-link), input, select, textarea") : null;
+    if (inner && inner !== tEl) return;
     e.preventDefault();
-    openModal(t.getAttribute("data-tool"), t);
+    openModal(tEl.getAttribute("data-tool"), tEl);
   });
 
   document.addEventListener("keydown", function(e){
@@ -1792,7 +2232,7 @@
   var palette = $("#palette"), palInput = $("#palInput"), palList = $("#palList"), palCount = $("#palCount");
   var palOpen = false, palItems = [], palIndex = 0, palLastFocus = null;
 
-  var ICON = {
+  var PAL_ICON = {
     go: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
     tool: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/></svg>',
     cmd: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 7 5 5-5 5M13 17h5"/></svg>',
@@ -1801,63 +2241,62 @@
   };
 
   function buildPalette(){
-    var groups = [
-      { name: "이동", items: [
-        { t:"개요", h:"소개 · 실시간 상태", k:"#home", i:"go", run:function(){ location.hash = "home"; } },
-        { t:"프로젝트", h:"만든 것 10개", k:"#tools", i:"go", run:function(){ location.hash = "tools"; } },
-        { t:"디스코드 봇", h:"공개 봇 2종", k:"#bots", i:"go", run:function(){ location.hash = "bots"; } },
-        { t:"변경 기록", h:"릴리즈 노트", k:"#timeline", i:"go", run:function(){ location.hash = "timeline"; } },
-        { t:"연락", h:"contact@yongji.is-a.dev", k:"#contact", i:"go", run:function(){ location.hash = "contact"; } }
+    return [
+      { name: t("pal.groupGo"), items: [
+        { t: t("nav.overview"), h: t("pal.navOverview"), k:"#home", i:"go", run:function(){ location.hash = "home"; window.scrollTo({top:0}); } },
+        { t: t("nav.projects"), h: t("pal.navProjects"), k:"#tools", i:"go", run:function(){ location.hash = "tools"; } },
+        { t: t("nav.bots"), h: t("pal.navBots"), k:"#bots", i:"go", run:function(){ location.hash = "bots"; } },
+        { t: t("nav.changelog"), h: t("pal.navChangelog"), k:"#timeline", i:"go", run:function(){ location.hash = "timeline"; } },
+        { t: t("pal.archT"), h: t("pal.navArch"), k:"#architecture", i:"go", run:function(){ location.hash = "architecture"; } },
+        { t: "Contact", h: t("pal.navContact"), k:"#contact", i:"go", run:function(){ location.hash = "contact"; } }
       ]},
-      { name: "프로젝트", items: Object.keys(DATA).map(function(key){
+      { name: t("pal.groupProj"), items: ORDER.map(function(key){
         var d = DATA[key];
-        return { t:d.name, h:d.tag + " · 상세 보기", k:"enter", i:"tool", run:function(){ openModal(key, $('[data-tool="' + key + '"]')); } };
+        return { t: tr(d.name), h: fmt("pal.projHint", {tag: tr(d.tag)}), k:"enter", i:"tool", run:function(){ openModal(key, $('[data-tool="' + key + '"]')); } };
       })},
-      { name: "명령어", items: [
-        { t:"/공지 설정", h:"알림 봇 · 받을 종류 설정", k:"copy", i:"cmd", run:function(){ copyText("/공지 설정"); } },
-        { t:"/공지 보기", h:"알림 봇 · 설정 확인", k:"copy", i:"cmd", run:function(){ copyText("/공지 보기"); } },
-        { t:"/상태", h:"알림 봇 · 지금 상태", k:"copy", i:"cmd", run:function(){ copyText("/상태"); } },
-        { t:"/제보", h:"두 봇 공통 · 버그·건의", k:"copy", i:"cmd", run:function(){ copyText("/제보"); } },
-        { t:"/하이라이트 보기", h:"자동클립 · 하이라이트 목록", k:"copy", i:"cmd", run:function(){ copyText("/하이라이트 보기"); } }
+      { name: t("pal.groupCmd"), items: [
+        { t:"/공지 설정", h:t("pal.cmdAlertSet"), k:t("pal.cmdCopy"), i:"cmd", run:function(){ copyText("/공지 설정"); } },
+        { t:"/공지 보기", h:t("pal.cmdAlertGet"), k:t("pal.cmdCopy"), i:"cmd", run:function(){ copyText("/공지 보기"); } },
+        { t:"/상태", h:t("pal.cmdStatus"), k:t("pal.cmdCopy"), i:"cmd", run:function(){ copyText("/상태"); } },
+        { t:"/제보", h:t("pal.cmdReport"), k:t("pal.cmdCopy"), i:"cmd", run:function(){ copyText("/제보"); } },
+        { t:"/하이라이트 보기", h:t("pal.cmdClipGet"), k:t("pal.cmdCopy"), i:"cmd", run:function(){ copyText("/하이라이트 보기"); } }
       ]},
-      { name: "링크", items: [
-        { t:"스텔 노트", h:"panda-lror7l.github.io/stelnote", k:"open", i:"link", run:function(){ window.open("https://panda-lror7l.github.io/stelnote/", "_blank", "noopener"); } },
-        { t:"stelnote-api", h:"stelnote-api.stelnote.workers.dev", k:"open", i:"link", run:function(){ window.open("https://stelnote-api.stelnote.workers.dev/api", "_blank", "noopener"); } },
-        { t:"GitHub", h:"github.com/panda-lror7l", k:"open", i:"link", run:function(){ window.open("https://github.com/panda-lror7l", "_blank", "noopener"); } },
-        { t:"메일 주소 복사", h:"contact@yongji.is-a.dev", k:"copy", i:"copy", run:function(){ copyText("contact@yongji.is-a.dev"); } }
+      { name: t("pal.groupLink"), items: [
+        { t:"GitHub", h:t("pal.linkGitHub"), k:t("pal.linkOpen"), i:"link", run:function(){ window.open("https://github.com/panda-lror7l", "_blank", "noopener"); } },
+        { t:"stelnote-api", h:t("pal.linkApi"), k:t("pal.linkOpen"), i:"link", run:function(){ window.open("https://stelnote-api.stelnote.workers.dev/api", "_blank", "noopener"); } },
+        { t:"/stats/", h:t("pal.linkStats"), k:t("pal.linkOpen"), i:"link", run:function(){ location.href = "./stats/"; } },
+        { t:"contact@yongji.is-a.dev", h:t("pal.linkMail"), k:t("pal.linkCopy"), i:"copy", run:function(){ copyText("contact@yongji.is-a.dev"); } }
       ]}
     ];
-    return groups;
   }
-  var PAL_GROUPS = buildPalette();
 
   function renderPalette(q){
     var query = (q || "").trim().toLowerCase();
+    var groups = buildPalette();
     palItems = [];
-    var html = "", groupCount = 0;
-    PAL_GROUPS.forEach(function(g){
+    var html = "";
+    groups.forEach(function(g){
       var hits = g.items.filter(function(it){
         if (!query) return true;
         return (it.t + " " + it.h + " " + g.name).toLowerCase().indexOf(query) >= 0;
       });
       if (!hits.length) return;
-      groupCount++;
       html += '<div class="pal-group">' + esc(g.name) + "</div>";
       hits.forEach(function(it){
         var idx = palItems.length;
         palItems.push(it);
         html += '<button class="pal-item' + (idx === palIndex ? " on" : "") + '" type="button" role="option" aria-selected="' + (idx === palIndex) + '" data-i="' + idx + '">'
-             + '<span class="pi">' + ICON[it.i] + "</span>"
+             + '<span class="pi">' + PAL_ICON[it.i] + "</span>"
              + '<span class="t">' + esc(it.t) + "</span>"
              + '<span class="h">' + esc(it.h) + "</span>"
              + '<span class="k">' + esc(it.k) + "</span></button>";
       });
     });
     if (!palItems.length){
-      html = '<div class="pal-empty">"<b>' + esc(q) + '</b>"에 맞는 게 없어요. 도구 이름이나 명령어로 다시 찾아보세요.</div>';
+      html = '<div class="pal-empty">' + t("pal.empty").replace("{q}", esc(q || "")) + "</div>";
     }
     palList.innerHTML = html;
-    palCount.textContent = palItems.length + "개";
+    palCount.textContent = fmt("pal.count", {n:palItems.length});
   }
 
   function openPalette(){
@@ -1885,8 +2324,8 @@
     palIndex = (palIndex + dir + palItems.length) % palItems.length;
     var q = palInput ? palInput.value : "";
     renderPalette(q);
-    var el = palList.querySelector('.pal-item[data-i="' + palIndex + '"]');
-    if (el && el.scrollIntoView) el.scrollIntoView({block:"nearest"});
+    var el2 = palList.querySelector('.pal-item[data-i="' + palIndex + '"]');
+    if (el2 && el2.scrollIntoView) el2.scrollIntoView({block:"nearest"});
   }
 
   function runPalette(){
@@ -1954,7 +2393,7 @@
     function mark(){
       try { window.sessionStorage.setItem(KEY, "1"); } catch (e){}
     }
-    function num(n){ return Number(n || 0).toLocaleString("ko-KR"); }
+    function num(n){ return Number(n || 0).toLocaleString(currentLang === "kr" ? "ko-KR" : "en-US"); }
     function start(){
       var first = !seen();
       var url = "https://tabi-my-bot.stelnote.workers.dev/api/visits?page=home" + (first ? "" : "&hit=0");
@@ -1982,14 +2421,80 @@
     return { start: start };
   })();
 
+  /* ---------------- github stats (silent, static fallback) ---------------- */
+  var Stats = (function(){
+    var repoEl = $("#statRepos"), cmtEl = $("#statCommits");
+    function fmtNum(n){ return Number(n).toLocaleString(currentLang === "kr" ? "ko-KR" : "en-US"); }
+    function start(){
+      try {
+        fetch("https://api.github.com/users/panda-lror7l/repos?per_page=100&sort=pushed", {headers:{"Accept":"application/vnd.github+json"}})
+          .then(function(r){ if (!r.ok) throw new Error("http " + r.status); return r.json(); })
+          .then(function(list){
+            if (!Array.isArray(list)) return;
+            var own = list.filter(function(x){ return x && !x.fork; }).length;
+            if (own && repoEl) repoEl.textContent = fmtNum(own);
+          }).catch(function(){});
+        fetch("https://api.github.com/search/commits?q=author:panda-lror7l&per_page=1", {headers:{"Accept":"application/vnd.github.cloak-preview+json"}})
+          .then(function(r){ if (!r.ok) throw new Error("http " + r.status); return r.json(); })
+          .then(function(d){
+            if (d && typeof d.total_count === "number" && d.total_count > 0 && cmtEl) cmtEl.textContent = fmtNum(d.total_count);
+          }).catch(function(){});
+      } catch (e){}
+    }
+    return { start: start };
+  })();
+
+  /* ---------------- language switch ---------------- */
+  var langEn = $("#langEn"), langKr = $("#langKr");
+
+  function applyLang(lang){
+    if (lang !== "kr") lang = "en";
+    currentLang = lang;
+    document.documentElement.lang = lang === "kr" ? "ko" : "en";
+    document.documentElement.setAttribute("data-lang", lang);
+    try { localStorage.setItem("pl7_lang", lang); } catch (e){}
+    $$("[data-i18n]").forEach(function(el){
+      var k = el.getAttribute("data-i18n");
+      var v = T[lang][k];
+      if (v != null) el.innerHTML = v;
+    });
+    $$("[data-i18n-attr]").forEach(function(el){
+      el.getAttribute("data-i18n-attr").split(";").forEach(function(pair){
+        var p = pair.split(":");
+        if (p.length !== 2) return;
+        var v = T[lang][p[1]];
+        if (v != null) el.setAttribute(p[0].trim(), v);
+      });
+    });
+    if (langEn && langKr){
+      langEn.classList.toggle("on", lang === "en");
+      langKr.classList.toggle("on", lang === "kr");
+      langEn.setAttribute("aria-pressed", lang === "en" ? "true" : "false");
+      langKr.setAttribute("aria-pressed", lang === "kr" ? "true" : "false");
+    }
+    renderProjects();
+    renderBots();
+    renderChangelog();
+    if (openId) fillModal(openId);
+    if (palOpen) renderPalette(palInput ? palInput.value : "");
+    Live.relabel();
+  }
+
+  if (langEn) langEn.addEventListener("click", function(){ if (currentLang !== "en") applyLang("en"); });
+  if (langKr) langKr.addEventListener("click", function(){ if (currentLang !== "kr") applyLang("kr"); });
+
   /* ---------------- boot ---------------- */
   var yr = $("#year");
   if (yr) yr.textContent = String(new Date().getFullYear());
+  var savedLang = "en";
+  try { if (localStorage.getItem("pl7_lang") === "kr") savedLang = "kr"; } catch (e){}
+  applyLang(savedLang);
   route();
   observeReveals();
   Live.start();
   Live.resume();
   Visits.start();
+  Stats.start();
 })();
 </script>
 </body>
