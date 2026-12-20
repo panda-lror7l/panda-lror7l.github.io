@@ -733,7 +733,7 @@
 
           <div class="metrics">
             <div class="metric"><b id="statRepos">16</b><span data-i18n="metric.repos">Public repos</span></div>
-            <div class="metric"><b id="statCommits">452</b><span data-i18n="metric.commits">Commits</span></div>
+            <div class="metric"><b id="statCommits">398</b><span data-i18n="metric.commits">Commits</span></div>
             <div class="metric"><b>2</b><span data-i18n="metric.bots">Discord bots</span></div>
             <div class="metric"><b>$0</b><span data-i18n="metric.infra">Monthly infra</span></div>
           </div>
@@ -2394,52 +2394,33 @@
       try { window.sessionStorage.setItem(KEY, "1"); } catch (e){}
     }
     function num(n){ return Number(n || 0).toLocaleString(currentLang === "kr" ? "ko-KR" : "en-US"); }
-    function start(){
-      var first = !seen();
-      var url = "https://tabi-my-bot.stelnote.workers.dev/api/visits?page=home" + (first ? "" : "&hit=0");
+    function req(q, hit){
       var ctrl = window.AbortController ? new AbortController() : null;
       var tid = window.setTimeout(function(){ if (ctrl) ctrl.abort(); }, 8000);
       var opts = { cache:"no-store" };
       if (ctrl) opts.signal = ctrl.signal;
-      fetch(url, opts)
+      return fetch("https://tabi-my-bot.stelnote.workers.dev/api/visits?page=home" + q, opts)
         .then(function(r){
           if (!r.ok) throw new Error("http " + r.status);
           return r.json();
         })
         .then(function(d){
           if (!d || !d.ok) throw new Error("bad visits");
-          todayEl.textContent = num(d.today);
-          totalEl.textContent = num(d.total);
-          box.hidden = false;
-          if (first) mark();
+          return d;
         })
-        .catch(function(){
-          box.hidden = true;
-        })
-        .then(function(){ window.clearTimeout(tid); });
+        .then(function(d){ window.clearTimeout(tid); return d; },
+              function(err){ window.clearTimeout(tid); throw err; });
     }
-    return { start: start };
-  })();
-
-  /* ---------------- github stats (silent, static fallback) ---------------- */
-  var Stats = (function(){
-    var repoEl = $("#statRepos"), cmtEl = $("#statCommits");
-    function fmtNum(n){ return Number(n).toLocaleString(currentLang === "kr" ? "ko-KR" : "en-US"); }
+    function show(d){ todayEl.textContent = num(d.today); totalEl.textContent = num(d.total); box.hidden = false; }
     function start(){
-      try {
-        fetch("https://api.github.com/users/panda-lror7l/repos?per_page=100&sort=pushed", {headers:{"Accept":"application/vnd.github+json"}})
-          .then(function(r){ if (!r.ok) throw new Error("http " + r.status); return r.json(); })
-          .then(function(list){
-            if (!Array.isArray(list)) return;
-            var own = list.filter(function(x){ return x && !x.fork; }).length;
-            if (own && repoEl) repoEl.textContent = fmtNum(own);
-          }).catch(function(){});
-        fetch("https://api.github.com/search/commits?q=author:panda-lror7l&per_page=1", {headers:{"Accept":"application/vnd.github.cloak-preview+json"}})
-          .then(function(r){ if (!r.ok) throw new Error("http " + r.status); return r.json(); })
-          .then(function(d){
-            if (d && typeof d.total_count === "number" && d.total_count > 0 && cmtEl) cmtEl.textContent = fmtNum(d.total_count);
-          }).catch(function(){});
-      } catch (e){}
+      var first = !seen();
+      req(first ? "" : "&hit=0").then(function(d){
+        show(d);
+        if (first) mark();
+      }).catch(function(){
+        if (!first){ box.hidden = true; return; }
+        return req("&hit=0").then(function(d){ show(d); }).catch(function(){ box.hidden = true; });
+      });
     }
     return { start: start };
   })();
@@ -2494,7 +2475,6 @@
   Live.start();
   Live.resume();
   Visits.start();
-  Stats.start();
 })();
 </script>
 </body>
