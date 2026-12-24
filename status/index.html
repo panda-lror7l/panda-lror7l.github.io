@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>스텔노트 서비스 상태 — 공개 봇 · API · 웹</title>
+<meta name="description" content="스텔노트 공개 디스코드 봇 2종과 팬 API, 웹의 실시간 응답 상태를 확인하는 페이지예요. 비공식 팬 프로젝트입니다.">
+<meta name="author" content="panda-lror7l">
+<meta name="theme-color" content="#09090b">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="스텔노트 서비스 상태">
+<meta property="og:description" content="스텔노트 공개 봇 · API · 웹의 실시간 상태">
+<meta property="og:url" content="https://yongji.is-a.dev/status/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://yongji.is-a.dev/status/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309090b'/%3E%3Crect x='.75' y='.75' width='62.5' height='62.5' rx='13.4' fill='none' stroke='%23ffffff' stroke-opacity='.16' stroke-width='1.5'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%233ecf8e'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#09090b;
+    --panel:#0c0c10;
+    --panel-2:#101016;
+    --line:rgba(255,255,255,.08);
+    --line-2:rgba(255,255,255,.05);
+    --line-hi:rgba(255,255,255,.18);
+    --fg:#ededf0;
+    --dim:#a1a1aa;
+    --mute:#71717a;
+    --ok:#3ecf8e;
+    --warn:#f0b429;
+    --bad:#f87171;
+    --radius:14px;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Helvetica,Arial,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR","Liberation Sans",system-ui,sans-serif;
+    color-scheme:dark;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  html,body{margin:0;padding:0}
+  body{
+    min-height:100vh;
+    min-height:100dvh;
+    background:var(--bg);
+    color:var(--fg);
+    font-family:var(--sans);
+    font-size:15px;
+    line-height:1.65;
+    letter-spacing:-.011em;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    word-break:keep-all;
+    overflow-wrap:break-word;
+    overflow-x:hidden;
+  }
+  ::selection{background:rgba(255,255,255,.16);color:#fff}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+  h1,h2,p,ul{margin:0}
+  ul{padding:0;list-style:none}
+  .mono{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:0}
+  .sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  :focus-visible{outline:1px solid rgba(255,255,255,.55);outline-offset:2px;border-radius:8px}
+
+  /* backdrop */
+  .backdrop{position:fixed;inset:0;z-index:0;pointer-events:none}
+  .backdrop .ambient{
+    position:absolute;inset:0;
+    background:radial-gradient(900px 460px at 50% -6%,rgba(255,255,255,.055),transparent 72%);
+  }
+  .backdrop .grid{
+    position:absolute;inset:0;
+    background-image:
+      linear-gradient(to right,rgba(255,255,255,.028) 1px,transparent 1px),
+      linear-gradient(to bottom,rgba(255,255,255,.028) 1px,transparent 1px);
+    background-size:56px 56px;
+    -webkit-mask-image:radial-gradient(120% 78% at 50% 0%,#000 20%,transparent 82%);
+    mask-image:radial-gradient(120% 78% at 50% 0%,#000 20%,transparent 82%);
+  }
+
+  /* topbar */
+  .topbar{
+    position:sticky;top:0;z-index:40;
+    background:rgba(9,9,11,.86);
+    -webkit-backdrop-filter:saturate(180%) blur(14px);
+    backdrop-filter:saturate(180%) blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .wrap{width:min(760px,calc(100% - 32px));margin:0 auto}
+  .bar{height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{display:flex;align-items:center;gap:9px;min-width:0}
+  .brand-mark{
+    width:22px;height:22px;flex:none;display:grid;place-items:center;border-radius:6px;
+    background:linear-gradient(160deg,#fafafa,#cfcfd6);color:#09090b;
+    font-size:12px;font-weight:700;letter-spacing:-.02em;
+    box-shadow:inset 0 0 0 1px rgba(0,0,0,.26),0 1px 2px rgba(0,0,0,.5);
+  }
+  .brand-text{font-family:var(--mono);font-size:13px;color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brand-text .slash{color:var(--mute);margin:0 2px}
+  .brand-text .dim{color:var(--dim)}
+  .refresh{
+    flex:none;display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px;
+    border:1px solid var(--line);border-radius:9px;background:rgba(255,255,255,.025);
+    font-size:12.5px;color:var(--dim);
+    transition:border-color .16s,color .16s,background .16s,transform .1s;
+  }
+  .refresh svg{width:14px;height:14px;flex:none}
+  .refresh:hover:not(:disabled){color:var(--fg);border-color:var(--line-hi);background:rgba(255,255,255,.055)}
+  .refresh:active:not(:disabled){transform:scale(.97)}
+  .refresh:disabled{opacity:.6;cursor:default}
+  .refresh.busy svg{animation:spin .9s linear infinite}
+
+  main{position:relative;z-index:1;padding:30px 0 46px}
+  .page-head{margin-bottom:20px}
+  h1{font-size:clamp(22px,4.6vw,28px);font-weight:600;letter-spacing:-.03em;line-height:1.25}
+  .lead{margin-top:7px;font-size:13.5px;color:var(--dim);max-width:52ch;text-wrap:pretty}
+
+  /* summary */
+  .summary{
+    position:relative;overflow:hidden;
+    display:flex;align-items:flex-start;gap:13px;
+    padding:17px 18px;
+    border:1px solid var(--line);border-radius:16px;
+    background:linear-gradient(180deg,#101015 0%,#0b0b0e 100%);
+    box-shadow:0 24px 60px -32px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.05);
+  }
+  .summary::before{
+    content:"";position:absolute;inset:0 0 auto 0;height:120px;pointer-events:none;
+    background:radial-gradient(280px 110px at 18% 0%,rgba(255,255,255,.06),transparent 70%);
+  }
+  .summary > *{position:relative}
+  .big-dot{
+    width:11px;height:11px;flex:none;margin-top:6px;border-radius:50%;
+    background:var(--mute);transition:background .2s;
+  }
+  .summary[data-state="ok"] .big-dot{background:var(--ok);box-shadow:0 0 0 4px rgba(62,207,142,.14)}
+  .summary[data-state="slow"] .big-dot{background:var(--warn);box-shadow:0 0 0 4px rgba(240,180,41,.14)}
+  .summary[data-state="fail"] .big-dot{background:var(--bad);box-shadow:0 0 0 4px rgba(248,113,113,.14)}
+  .summary[data-state="pending"] .big-dot{animation:pulse 1.2s ease-in-out infinite}
+  .summary-body{flex:1;min-width:0}
+  .summary-title{font-size:15.5px;font-weight:600;letter-spacing:-.02em;line-height:1.4}
+  .summary-meta{margin-top:3px;font-size:12px;color:var(--mute)}
+  .pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .pill{
+    display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;
+    border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.025);
+    font-size:11.5px;color:var(--dim);
+  }
+  .pill b{font-weight:600;color:var(--fg);font-family:var(--mono)}
+  .pill .p-dot{width:6px;height:6px;border-radius:50%;flex:none}
+  .pill.ok .p-dot{background:var(--ok)}
+  .pill.warn .p-dot{background:var(--warn)}
+  .pill.bad .p-dot{background:var(--bad)}
+
+  /* section head */
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:26px 2px 9px}
+  .sec-title{font-size:11px;font-weight:600;letter-spacing:.12em;color:var(--mute);text-transform:uppercase}
+  .sec-meta{font-size:11px;color:var(--mute);letter-spacing:.02em}
+
+  /* service list */
+  .list{
+    border:1px solid var(--line);border-radius:16px;overflow:hidden;
+    background:linear-gradient(180deg,#0c0c10 0%,#0a0a0d 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.04);
+  }
+  .svc{
+    display:flex;align-items:flex-start;gap:12px;
+    padding:15px 16px;
+    transition:background .16s;
+  }
+  .svc + .svc{border-top:1px solid var(--line-2)}
+  .svc:hover{background:rgba(255,255,255,.018)}
+  .dot{
+    width:8px;height:8px;flex:none;margin-top:7px;border-radius:50%;
+    background:var(--mute);transition:background .2s,box-shadow .2s;
+  }
+  .svc[data-state="ok"] .dot{background:var(--ok);box-shadow:0 0 0 3px rgba(62,207,142,.13)}
+  .svc[data-state="slow"] .dot{background:var(--warn);box-shadow:0 0 0 3px rgba(240,180,41,.13)}
+  .svc[data-state="fail"] .dot{background:var(--bad);box-shadow:0 0 0 3px rgba(248,113,113,.13)}
+  .svc[data-state="pending"] .dot{animation:pulse 1.2s ease-in-out infinite}
+
+  .svc-info{flex:1;min-width:0}
+  .svc-head{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+  .svc-name{font-size:14.5px;font-weight:600;letter-spacing:-.018em;line-height:1.4}
+  .chip{
+    display:inline-flex;align-items:center;height:19px;padding:0 7px;
+    border:1px solid var(--line);border-radius:6px;background:rgba(255,255,255,.03);
+    font-size:10.5px;color:var(--mute);letter-spacing:.01em;white-space:nowrap;
+  }
+  .svc-desc{margin-top:2px;font-size:12.5px;color:var(--dim);line-height:1.55}
+  .svc-ep{
+    margin-top:7px;display:flex;align-items:center;gap:5px;min-width:0;
+    font-size:11px;color:var(--mute);overflow-wrap:anywhere;
+  }
+  .svc-ep a{display:inline;transition:color .15s}
+  .svc-ep a:hover{color:var(--dim)}
+  .svc-ep .arrow{margin-left:3px;font-size:10px;line-height:1}
+  .svc-ep .nw{white-space:nowrap}
+  .svc-note{margin-top:3px;font-size:11px;color:var(--mute);line-height:1.5}
+  .svc[data-state="fail"] .svc-note{color:#d99a9a}
+
+  .svc-stat{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:5px;min-width:66px}
+  .badge{
+    display:inline-flex;align-items:center;height:22px;padding:0 8px;
+    border:1px solid var(--line);border-radius:7px;background:rgba(255,255,255,.03);
+    font-size:11px;font-weight:600;color:var(--dim);white-space:nowrap;
+    transition:color .2s,border-color .2s,background .2s;
+  }
+  .svc[data-state="ok"] .badge{color:var(--ok);border-color:rgba(62,207,142,.32);background:rgba(62,207,142,.09)}
+  .svc[data-state="slow"] .badge{color:var(--warn);border-color:rgba(240,180,41,.32);background:rgba(240,180,41,.09)}
+  .svc[data-state="fail"] .badge{color:var(--bad);border-color:rgba(248,113,113,.32);background:rgba(248,113,113,.09)}
+  .lat{font-size:12px;color:var(--dim);white-space:nowrap}
+
+  /* method */
+  .method{
+    border:1px solid var(--line);border-radius:16px;padding:15px 17px;
+    background:rgba(255,255,255,.018);
+  }
+  .method ul{display:grid;gap:8px}
+  .method li{position:relative;padding-left:13px;font-size:12px;line-height:1.65;color:var(--dim)}
+  .method li::before{
+    content:"";position:absolute;left:0;top:.68em;width:4px;height:4px;border-radius:50%;
+    background:var(--mute);
+  }
+  .method code{font-family:var(--mono);font-size:11px;color:#c9c9d3;background:rgba(255,255,255,.05);padding:1px 4px;border-radius:4px}
+  .method strong{color:#d4d4d8;font-weight:600}
+
+  .foot{
+    margin-top:26px;padding-top:16px;border-top:1px solid var(--line-2);
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;
+    font-size:11px;line-height:1.6;color:var(--mute);
+  }
+  .foot .links{display:flex;flex-wrap:wrap;gap:14px}
+  .foot a{transition:color .15s}
+  .foot a:hover{color:var(--dim)}
+
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+
+  @media (max-width:430px){
+    .wrap{width:calc(100% - 24px)}
+    main{padding-top:22px}
+    .summary{padding:15px 15px}
+    .svc{padding:13px 13px;gap:10px}
+    .svc-stat{min-width:58px}
+    .svc-desc{font-size:12px}
+    .refresh span{display:none}
+    .refresh{padding:0 9px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important}
+  }
+</style>
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"><div class="ambient"></div><div class="grid"></div></div>
+
+<header class="topbar">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="yongji.is-a.dev 홈">
+      <span class="brand-mark" aria-hidden="true">Y</span>
+      <span class="brand-text">yongji<span class="dim">.is-a.dev</span><span class="slash">/</span>status</span>
+    </a>
+    <button type="button" class="refresh" id="refresh" aria-label="지금 다시 확인">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.6-4.5L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.6 4.5L20 16"/><path d="M20 20v-4h-4"/></svg>
+      <span>새로고침</span>
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <h1>스텔노트 서비스 상태</h1>
+    <p class="lead">공개 봇과 API, 웹이 지금 응답하는지 이 브라우저에서 직접 확인해요.</p>
+  </div>
+
+  <section class="summary" id="summary" data-state="pending" aria-label="전체 상태">
+    <span class="big-dot" aria-hidden="true"></span>
+    <div class="summary-body">
+      <p class="summary-title" id="summaryTitle" aria-live="polite">상태를 확인하고 있어요</p>
+      <p class="summary-meta mono" id="summaryMeta">확인 중…</p>
+      <div class="pills" aria-hidden="true">
+        <span class="pill ok"><span class="p-dot"></span>정상 <b id="countOk">0</b></span>
+        <span class="pill warn"><span class="p-dot"></span>지연 <b id="countSlow">0</b></span>
+        <span class="pill bad"><span class="p-dot"></span>확인 불가 <b id="countFail">0</b></span>
+      </div>
+    </div>
+  </section>
+
+  <div class="sec-head">
+    <h2 class="sec-title">서비스</h2>
+    <span class="sec-meta mono">4 SERVICES · 60s AUTO</span>
+  </div>
+
+  <ul class="list" id="list">
+    <li class="svc" data-id="api" data-state="pending">
+      <span class="dot" aria-hidden="true"></span>
+      <div class="svc-info">
+        <div class="svc-head">
+          <h3 class="svc-name">스텔노트 API</h3>
+          <span class="chip">공개 REST API</span>
+        </div>
+        <p class="svc-desc">카페 공지, 방송 상태, 곡 목록을 JSON으로 제공해요.</p>
+        <p class="svc-ep mono"><a href="https://stelnote-api.stelnote.workers.dev/" target="_blank" rel="noopener">stelnote-api.stelnote.workers.dev<span class="nw">/api <span class="arrow" aria-hidden="true">↗</span></span></a></p>
+        <p class="svc-note" data-role="note">확인 중…</p>
+      </div>
+      <div class="svc-stat">
+        <span class="badge" data-role="badge">확인 중</span>
+        <span class="lat mono" data-role="lat">—</span>
+      </div>
+    </li>
+
+    <li class="svc" data-id="notify" data-state="pending">
+      <span class="dot" aria-hidden="true"></span>
+      <div class="svc-info">
+        <div class="svc-head">
+          <h3 class="svc-name">스텔노트 알림 봇</h3>
+          <span class="chip">디스코드 봇</span>
+        </div>
+        <p class="svc-desc">네이버 카페 새 공지와 생방송 시작을 디스코드로 알려 줘요.</p>
+        <p class="svc-ep mono">stelnote-bot.stelnote.workers.dev/health</p>
+        <p class="svc-note" data-role="note">확인 중…</p>
+      </div>
+      <div class="svc-stat">
+        <span class="badge" data-role="badge">확인 중</span>
+        <span class="lat mono" data-role="lat">—</span>
+      </div>
+    </li>
+
+    <li class="svc" data-id="clip" data-state="pending">
+      <span class="dot" aria-hidden="true"></span>
+      <div class="svc-info">
+        <div class="svc-head">
+          <h3 class="svc-name">자동클립 수집 봇</h3>
+          <span class="chip">디스코드 봇</span>
+        </div>
+        <p class="svc-desc">방송 채팅 화력을 감지해 다시보기 하이라이트 시점을 알려 줘요.</p>
+        <p class="svc-ep mono">stelnote-api.stelnote.workers.dev/api/live/chat-stats</p>
+        <p class="svc-note" data-role="note">확인 중…</p>
+      </div>
+      <div class="svc-stat">
+        <span class="badge" data-role="badge">확인 중</span>
+        <span class="lat mono" data-role="lat">—</span>
+      </div>
+    </li>
+
+    <li class="svc" data-id="web" data-state="pending">
+      <span class="dot" aria-hidden="true"></span>
+      <div class="svc-info">
+        <div class="svc-head">
+          <h3 class="svc-name">스텔노트 웹</h3>
+          <span class="chip">웹 앱</span>
+        </div>
+        <p class="svc-desc">생일·기념일, 방송 기록, 도구를 모은 팬 포털이에요.</p>
+        <p class="svc-ep mono"><a href="https://yongji.is-a.dev/stelnote/" target="_blank" rel="noopener"><span class="nw">yongji.is-a.dev/stelnote/ <span class="arrow" aria-hidden="true">↗</span></span></a></p>
+        <p class="svc-note" data-role="note">확인 중…</p>
+      </div>
+      <div class="svc-stat">
+        <span class="badge" data-role="badge">확인 중</span>
+        <span class="lat mono" data-role="lat">—</span>
+      </div>
+    </li>
+  </ul>
+
+  <div class="sec-head">
+    <h2 class="sec-title">측정 방식</h2>
+  </div>
+  <section class="method" aria-label="측정 방식">
+    <ul>
+      <li>이 페이지는 방문한 브라우저에서 공개 주소로 <strong>직접 요청</strong>을 보내 결과를 보여 줘요. 서버 쪽 상시 모니터링이 아니라서 내 네트워크 상태에 따라 결과가 달라질 수 있어요.</li>
+      <li>응답 내용까지 읽을 수 있는 서비스(<strong>스텔노트 API</strong>, <strong>스텔노트 웹</strong>)는 HTTP 상태 코드와 응답 값까지 확인해서 정상 여부를 판단해요.</li>
+      <li><strong>스텔노트 알림 봇</strong>의 <code>/health</code>는 응답에 CORS 헤더가 없어 브라우저가 본문을 읽지 못해요. 그래서 <strong>연결 여부와 응답 시간만</strong> 확인하고, 응답 코드가 오류인지까지는 이 페이지에서 구분하지 못해요.</li>
+      <li><strong>자동클립 수집 봇</strong>은 스텔노트 API의 실시간 채팅 통계(<code>/api/live/chat-stats</code>)를 통해 응답 여부를 확인해요. 이 응답은 최대 20초 동안 캐시돼요.</li>
+      <li>응답이 <strong>2,000ms</strong>를 넘으면 ‘지연’으로 표시하고, 응답이 없거나 상태 확인에 실패하면 ‘확인 불가’로 표시해요.</li>
+    </ul>
+  </section>
+
+  <footer class="foot">
+    <span>스텔노트는 스텔라이브와 관계없는 비공식 팬 프로젝트예요 · 개인 제작</span>
+    <span class="links">
+      <a href="https://yongji.is-a.dev/stelnote/" target="_blank" rel="noopener">스텔노트</a>
+      <a href="https://stelnote-api.stelnote.workers.dev/" target="_blank" rel="noopener">API 문서</a>
+      <a href="/" >yongji.is-a.dev</a>
+    </span>
+  </footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+
+  var API_BASE = "https://stelnote-api.stelnote.workers.dev";
+  var NOTIFY_HEALTH = "https://stelnote-bot.stelnote.workers.dev/health";
+  var WEB_URL = "https://yongji.is-a.dev/stelnote/";
+  var SLOW_MS = 2000;
+  var TIMEOUT_MS = 12000;
+  var AUTO_MS = 60000;
+
+  var BADGE = { pending: "확인 중", ok: "정상", slow: "지연", fail: "확인 불가" };
+
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+
+  var listEl = document.getElementById("list");
+  var summaryEl = document.getElementById("summary");
+  var titleEl = document.getElementById("summaryTitle");
+  var metaEl = document.getElementById("summaryMeta");
+  var refreshBtn = document.getElementById("refresh");
+  var countEls = { ok: document.getElementById("countOk"), slow: document.getElementById("countSlow"), fail: document.getElementById("countFail") };
+
+  var running = false;
+  var lastRun = 0;
+  var nextAt = 0;
+  var results = {};
+
+  function isAbort(err){ return !!(err && (err.name === "AbortError" || err.code === 20)); }
+  function makeSignal(){
+    var ctrl = new AbortController();
+    var timer = setTimeout(function(){ ctrl.abort(); }, TIMEOUT_MS);
+    return { signal: ctrl.signal, done: function(){ clearTimeout(timer); } };
+  }
+  function fmtMs(ms){
+    return (Math.round(ms) || 0).toLocaleString("ko-KR") + " ms";
+  }
+
+  /* ---- checks ---- */
+  async function checkApi(){
+    var s = makeSignal();
+    var t0 = performance.now();
+    try {
+      var res = await fetch(API_BASE + "/api", { cache: "no-store", signal: s.signal });
+      var body = null;
+      try { body = await res.json(); } catch (e) {}
+      var ms = performance.now() - t0;
+      if (res.ok && body && body.ok === true) {
+        var ver = body.version ? " · v" + String(body.version) : "";
+        return { ok: true, ms: ms, note: "응답 JSON 확인 · HTTP " + res.status + ver };
+      }
+      return { ok: false, ms: ms, note: res.ok ? "응답 형식이 예상과 달라요" : "HTTP " + res.status + " 응답" };
+    } catch (e) {
+      return { ok: false, ms: null, note: isAbort(e) ? "응답 시간이 너무 길어요" : "요청을 보내지 못했어요" };
+    } finally { s.done(); }
+  }
+
+  async function checkNotify(){
+    var s = makeSignal();
+    var t0 = performance.now();
+    try {
+      await fetch(NOTIFY_HEALTH, { mode: "no-cors", cache: "no-store", signal: s.signal });
+      var ms = performance.now() - t0;
+      return { ok: true, ms: ms, note: "연결 확인 · 응답 본문은 CORS 제한으로 읽을 수 없어요" };
+    } catch (e) {
+      return { ok: false, ms: null, note: isAbort(e) ? "응답 시간이 너무 길어요" : "연결하지 못했어요" };
+    } finally { s.done(); }
+  }
+
+  async function checkClip(){
+    var s = makeSignal();
+    var t0 = performance.now();
+    try {
+      var res = await fetch(API_BASE + "/api/live/chat-stats", { cache: "no-store", signal: s.signal });
+      var body = null;
+      try { body = await res.json(); } catch (e) {}
+      var ms = performance.now() - t0;
+      if (res.ok && body && body.ok === true) {
+        var live = typeof body.liveCount === "number" ? body.liveCount : null;
+        return { ok: true, ms: ms, note: "스텔노트 API 경유 확인" + (live !== null ? " · 생방 " + live + "명" : "") };
+      }
+      var code = body && body.error && body.error.code ? String(body.error.code) : "";
+      var why = code === "live_stats_unavailable" ? "클립봇이 응답하지 않아요" : code === "upstream_error" ? "스텔노트 API가 응답을 받지 못했어요" : "HTTP " + res.status + " 응답";
+      return { ok: false, ms: ms, note: why };
+    } catch (e) {
+      return { ok: false, ms: null, note: isAbort(e) ? "응답 시간이 너무 길어요" : "요청을 보내지 못했어요" };
+    } finally { s.done(); }
+  }
+
+  async function checkWeb(){
+    var s = makeSignal();
+    var t0 = performance.now();
+    try {
+      var res = await fetch(WEB_URL, { method: "HEAD", cache: "no-store", signal: s.signal });
+      if (res.status === 405 || res.status === 501) {
+        res = await fetch(WEB_URL, { cache: "no-store", signal: s.signal });
+      }
+      var ms = performance.now() - t0;
+      if (res.ok) return { ok: true, ms: ms, note: "HTTP " + res.status + " 응답 확인" };
+      return { ok: false, ms: ms, note: "HTTP " + res.status + " 응답" };
+    } catch (e) {
+      return { ok: false, ms: null, note: isAbort(e) ? "응답 시간이 너무 길어요" : "요청을 보내지 못했어요" };
+    } finally { s.done(); }
+  }
+
+  var SERVICES = [
+    { id: "api", check: checkApi },
+    { id: "notify", check: checkNotify },
+    { id: "clip", check: checkClip },
+    { id: "web", check: checkWeb }
+  ];
+
+  function itemEls(id){
+    var el = listEl.querySelector('.svc[data-id="' + id + '"]');
+    return {
+      el: el,
+      badge: el.querySelector('[data-role="badge"]'),
+      lat: el.querySelector('[data-role="lat"]'),
+      note: el.querySelector('[data-role="note"]')
+    };
+  }
+
+  function applyResult(def, result){
+    var state = result.ok ? (result.ms > SLOW_MS ? "slow" : "ok") : "fail";
+    var els = itemEls(def.id);
+    els.el.setAttribute("data-state", state);
+    els.badge.textContent = BADGE[state];
+    els.lat.textContent = result.ms == null ? "—" : fmtMs(result.ms);
+    els.note.textContent = result.note;
+    results[def.id] = { state: state, ms: result.ms };
+    updateSummary();
+  }
+
+  function updateSummary(){
+    var counts = { ok: 0, slow: 0, fail: 0, pending: 0 };
+    SERVICES.forEach(function(def){
+      var r = results[def.id];
+      counts[r ? r.state : "pending"]++;
+    });
+    countEls.ok.textContent = counts.ok;
+    countEls.slow.textContent = counts.slow;
+    countEls.fail.textContent = counts.fail;
+
+    var total = SERVICES.length;
+    var state, title;
+    if (running && counts.ok + counts.slow + counts.fail === 0) {
+      state = "pending"; title = "상태를 확인하고 있어요";
+    } else if (counts.fail > 0) {
+      state = "fail";
+      if (typeof navigator !== "undefined" && navigator.onLine === false) title = "오프라인 상태예요";
+      else title = counts.fail === total ? "서비스 상태를 확인하지 못했어요" : "일부 서비스를 확인하지 못했어요";
+    } else if (counts.pending > 0) {
+      state = "pending"; title = "상태를 확인하고 있어요";
+    } else if (counts.slow > 0) {
+      state = "slow"; title = "일부 서비스 응답이 조금 느려요";
+    } else {
+      state = "ok"; title = "모든 서비스가 정상 작동 중이에요";
+    }
+    summaryEl.setAttribute("data-state", state);
+    if (titleEl.textContent !== title) titleEl.textContent = title;
+  }
+
+  function timeText(d){
+    try {
+      return new Intl.DateTimeFormat("ko-KR", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }).format(d);
+    } catch (e) {
+      return d.toTimeString().slice(0, 8);
+    }
+  }
+
+  function updateMeta(){
+    if (!lastRun) { metaEl.textContent = "확인 중…"; return; }
+    var left = Math.max(0, Math.ceil((nextAt - Date.now()) / 1000));
+    metaEl.textContent = "마지막 확인 " + timeText(new Date(lastRun)) + " · 다음 자동 확인까지 " + left + "초";
+  }
+
+  async function runAll(){
+    if (running) return;
+    running = true;
+    refreshBtn.disabled = true;
+    refreshBtn.classList.add("busy");
+    updateSummary();
+    await Promise.all(SERVICES.map(async function(def){
+      var result = await def.check();
+      applyResult(def, result);
+    }));
+    running = false;
+    lastRun = Date.now();
+    nextAt = lastRun + AUTO_MS;
+    refreshBtn.disabled = false;
+    refreshBtn.classList.remove("busy");
+    updateSummary();
+    updateMeta();
+  }
+
+  refreshBtn.addEventListener("click", function(){ runAll(); });
+
+  window.addEventListener("online", function(){ runAll(); });
+  window.addEventListener("offline", function(){ updateSummary(); updateMeta(); });
+
+  document.addEventListener("visibilitychange", function(){
+    if (!document.hidden && !running && Date.now() >= nextAt && lastRun) runAll();
+  });
+
+  setInterval(function(){
+    if (lastRun && !running && Date.now() >= nextAt) { runAll(); return; }
+    updateMeta();
+  }, 1000);
+
+  updateSummary();
+  updateMeta();
+  runAll();
+})();
+</script>
+</body>
+</html>
