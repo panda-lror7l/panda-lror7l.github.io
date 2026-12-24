@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>타임스탬프 변환기 — Unix · ISO 8601 · KST 변환</title>
+<meta name="description" content="Unix 초·밀리초, ISO 8601, 날짜·시각 문자열을 KST·UTC·상대 시각·요일과 디스코드 타임스탬프 태그로 바꿔 주는 브라우저 전용 도구예요. 입력한 값은 서버로 전송되지 않아요.">
+<meta name="author" content="panda-lror7l">
+<meta name="theme-color" content="#09090b">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="타임스탬프 변환기">
+<meta property="og:description" content="Unix · ISO 8601 · KST 변환 — 브라우저에서만 처리해요">
+<meta property="og:url" content="https://yongji.is-a.dev/time/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://yongji.is-a.dev/time/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309090b'/%3E%3Crect x='.75' y='.75' width='62.5' height='62.5' rx='13.4' fill='none' stroke='%23ffffff' stroke-opacity='.16' stroke-width='1.5'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%233ecf8e'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#09090b;
+    --panel:#0c0c10;
+    --panel-2:#101016;
+    --line:rgba(255,255,255,.08);
+    --line-2:rgba(255,255,255,.05);
+    --line-hi:rgba(255,255,255,.18);
+    --fg:#ededf0;
+    --dim:#a1a1aa;
+    --mute:#71717a;
+    --ok:#3ecf8e;
+    --warn:#f0b429;
+    --bad:#f87171;
+    --radius:14px;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Helvetica,Arial,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR","Liberation Sans",system-ui,sans-serif;
+    color-scheme:dark;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  html,body{margin:0;padding:0}
+  body{
+    min-height:100vh;min-height:100dvh;background:var(--bg);color:var(--fg);
+    font-family:var(--sans);font-size:15px;line-height:1.65;letter-spacing:-.011em;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+    word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;
+  }
+  [hidden]{display:none !important}
+  ::selection{background:rgba(255,255,255,.16);color:#fff}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+  h1,h2,p,ul{margin:0}
+  ul{padding:0;list-style:none}
+  .mono{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:0}
+  :focus-visible{outline:1px solid rgba(255,255,255,.55);outline-offset:2px;border-radius:8px}
+
+  .backdrop{position:fixed;inset:0;z-index:0;pointer-events:none}
+  .backdrop .ambient{position:absolute;inset:0;background:radial-gradient(900px 460px at 50% -6%,rgba(255,255,255,.055),transparent 72%)}
+  .backdrop .grid{
+    position:absolute;inset:0;
+    background-image:linear-gradient(to right,rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.028) 1px,transparent 1px);
+    background-size:56px 56px;
+    -webkit-mask-image:radial-gradient(120% 78% at 50% 0%,#000 20%,transparent 82%);
+    mask-image:radial-gradient(120% 78% at 50% 0%,#000 20%,transparent 82%);
+  }
+
+  /* topbar */
+  .topbar{
+    position:sticky;top:0;z-index:40;background:rgba(9,9,11,.86);
+    -webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .wrap{width:min(760px,calc(100% - 32px));margin:0 auto}
+  .bar{height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{display:flex;align-items:center;gap:9px;min-width:0}
+  .brand-mark{
+    width:22px;height:22px;flex:none;display:grid;place-items:center;border-radius:6px;
+    background:linear-gradient(160deg,#fafafa,#cfcfd6);color:#09090b;
+    font-size:12px;font-weight:700;letter-spacing:-.02em;
+    box-shadow:inset 0 0 0 1px rgba(0,0,0,.26),0 1px 2px rgba(0,0,0,.5);
+  }
+  .brand-text{font-family:var(--mono);font-size:13px;color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brand-text .slash{color:var(--mute);margin:0 2px}
+  .brand-text .dim{color:var(--dim)}
+  .bar-link{
+    flex:none;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px;
+    border:1px solid var(--line);border-radius:8px;font-size:12px;color:var(--dim);
+    transition:border-color .16s,color .16s,background .16s;
+  }
+  .bar-link:hover{color:var(--fg);border-color:var(--line-hi);background:rgba(255,255,255,.05)}
+  .bar-link svg{width:13px;height:13px}
+
+  /* suite nav */
+  .suite{border-top:1px solid var(--line-2)}
+  .suite-in{display:flex;align-items:center;gap:4px;height:34px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+  .suite-in::-webkit-scrollbar{display:none}
+  .suite-in a{
+    flex:none;display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:7px;
+    font-size:11.5px;color:var(--mute);letter-spacing:.01em;transition:color .15s,background .15s;
+  }
+  .suite-in a:hover{color:var(--dim)}
+  .suite-in a[aria-current="page"]{color:var(--fg);background:rgba(255,255,255,.06)}
+
+  main{position:relative;z-index:1;padding:30px 0 46px}
+  .page-head{margin-bottom:14px}
+  h1{font-size:clamp(22px,4.6vw,28px);font-weight:600;letter-spacing:-.03em;line-height:1.25}
+  .lead{margin-top:7px;font-size:13.5px;color:var(--dim);max-width:56ch;text-wrap:pretty}
+
+  .priv{
+    display:flex;align-items:flex-start;gap:10px;padding:11px 13px;margin-bottom:14px;
+    border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.02);
+    font-size:12px;line-height:1.6;color:var(--dim);
+  }
+  .priv svg{flex:none;width:15px;height:15px;margin-top:3px;color:var(--ok)}
+  .priv strong{color:#d4d4d8;font-weight:600}
+
+  .panel{
+    border:1px solid var(--line);border-radius:16px;overflow:hidden;
+    background:linear-gradient(180deg,#0c0c10 0%,#09090c 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.04);
+  }
+  .panel + .panel,.panel.mt{margin-top:10px}
+  .panel-head{
+    display:flex;align-items:center;gap:8px;padding:8px 10px 8px 13px;
+    border-bottom:1px solid var(--line-2);background:rgba(255,255,255,.012);
+  }
+  .panel-title{font-size:12px;font-weight:600;letter-spacing:-.01em;color:var(--fg)}
+  .panel-meta{margin-left:auto;font-size:11px;color:var(--mute);text-align:right;overflow-wrap:anywhere}
+  .copy-btn{
+    flex:none;display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 9px;margin-left:4px;
+    border:1px solid var(--line);border-radius:8px;background:rgba(255,255,255,.03);
+    font-size:11.5px;color:var(--dim);transition:border-color .16s,color .16s,background .16s;
+  }
+  .copy-btn:hover:not(:disabled){border-color:var(--line-hi);color:var(--fg);background:rgba(255,255,255,.06)}
+  .copy-btn:disabled{opacity:.4;cursor:default}
+  .copy-btn.done{color:var(--ok);border-color:rgba(62,207,142,.35);background:rgba(62,207,142,.08)}
+  .copy-btn[aria-pressed="true"]{color:var(--fg);border-color:var(--line-hi);background:rgba(255,255,255,.08)}
+  .copy-btn svg{width:12px;height:12px;flex:none}
+  .copy-btn svg[hidden]{display:none !important}
+
+  .live-dot{width:7px;height:7px;flex:none;margin-left:2px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(62,207,142,.13);transition:background .2s,box-shadow .2s}
+  .live-dot.off{background:var(--mute);box-shadow:none}
+
+  .rows{display:block}
+  .row{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 10px 8px 14px}
+  .row + .row{border-top:1px solid var(--line-2)}
+  .rk{flex:none;width:92px;font-size:11.5px;line-height:1.35;color:var(--mute);letter-spacing:.01em}
+  .rv{flex:1;min-width:0;font-size:13px;line-height:1.45;color:#e3e3ea;overflow-wrap:anywhere;word-break:break-all}
+  .rv.placeholder{color:#52525b}
+
+  .field{
+    display:block;width:100%;height:48px;margin:0;padding:0 14px;border:0;border-radius:0;
+    background:transparent;color:#e3e3ea;font-family:var(--mono);font-size:13px;letter-spacing:0;
+    outline:none;-webkit-appearance:none;appearance:none;
+  }
+  .field::placeholder{color:#52525b}
+  .field:focus-visible{outline:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+
+  .vstatus{
+    display:flex;align-items:flex-start;gap:9px;margin-top:10px;padding:11px 13px;
+    border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.02);
+    transition:border-color .16s,background .16s;
+  }
+  .vdot{width:8px;height:8px;flex:none;margin-top:6px;border-radius:50%;background:var(--mute)}
+  .vstatus[data-state="ok"]{border-color:rgba(62,207,142,.28);background:rgba(62,207,142,.05)}
+  .vstatus[data-state="ok"] .vdot{background:var(--ok);box-shadow:0 0 0 3px rgba(62,207,142,.13)}
+  .vstatus[data-state="err"]{border-color:rgba(248,113,113,.3);background:rgba(248,113,113,.055)}
+  .vstatus[data-state="err"] .vdot{background:var(--bad);box-shadow:0 0 0 3px rgba(248,113,113,.13)}
+  .vbody{flex:1;min-width:0}
+  .vtitle{font-size:12.5px;font-weight:600;letter-spacing:-.01em;line-height:1.5;color:var(--fg);overflow-wrap:anywhere}
+  .vstatus[data-state="ok"] .vtitle{color:#9fe3c3}
+  .vstatus[data-state="err"] .vtitle{color:#fca5a5}
+  .vdetail{margin-top:2px;font-size:11.5px;line-height:1.55;color:var(--dim);overflow-wrap:anywhere}
+  .vdetail[hidden]{display:none}
+
+  .hint{margin-top:10px;font-size:11px;line-height:1.65;color:var(--mute)}
+  .hint code{font-family:var(--mono);font-size:10.5px;color:#a1a1aa;background:rgba(255,255,255,.05);padding:1px 4px;border-radius:4px;overflow-wrap:anywhere}
+
+  .foot{
+    margin-top:26px;padding-top:16px;border-top:1px solid var(--line-2);
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;
+    font-size:11px;line-height:1.6;color:var(--mute);
+  }
+  .foot .links{display:flex;flex-wrap:wrap;gap:10px 14px}
+  .foot a{transition:color .15s}
+  .foot a:hover{color:var(--dim)}
+
+  @media (max-width:430px){
+    .wrap{width:calc(100% - 24px)}
+    main{padding-top:22px}
+    .bar-link span{display:none}
+    .bar-link{padding:0 8px}
+    .rk{width:80px;font-size:11px}
+    .rv{font-size:12px}
+    .row{gap:8px;padding:8px 8px 8px 12px}
+    .copy-btn{padding:0 8px}
+    .field{font-size:16px}
+    .panel-head{padding:8px 8px 8px 12px}
+  }
+  @media (max-width:430px){
+    .suite-in{gap:2px}
+    .suite-in a{padding:0 7px;font-size:11px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important}
+  }
+</style>
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"><div class="ambient"></div><div class="grid"></div></div>
+
+<header class="topbar">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="yongji.is-a.dev 홈">
+      <span class="brand-mark" aria-hidden="true">Y</span>
+      <span class="brand-text">yongji<span class="dim">.is-a.dev</span><span class="slash">/</span>time</span>
+    </a>
+    <a class="bar-link" href="/status/" aria-label="서비스 상태판">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-6 4 12 2.5-6h5"/></svg>
+      <span>상태판</span>
+    </a>
+  </div>
+  <nav class="suite" aria-label="개발 도구">
+    <div class="wrap suite-in">
+      <a href="/status/">상태</a>
+      <a href="/bots/">봇</a>
+      <a href="/api-docs/">API 문서</a>
+      <a href="/json/">JSON 도구</a>
+      <a href="/time/" aria-current="page">타임스탬프</a>
+      <a href="/privacy/">개인정보</a>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <h1>타임스탬프 변환기</h1>
+    <p class="lead">Unix 초·밀리초, ISO 8601, 날짜·시각을 붙여넣으면 형식을 알아서 알아내 KST·UTC·상대 시각과 디스코드 타임스탬프 태그로 바꿔 줘요.</p>
+  </div>
+
+  <div class="priv" role="note">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v6c0 4.4 3 7.5 7 9 4-1.5 7-4.6 7-9V6l-7-3Z"/><path d="m9.5 12 1.8 1.8L15 10"/></svg>
+    <p><strong>입력한 값은 서버로 전송하지 않고 이 브라우저 안에서만 바꿔요.</strong> 외부 라이브러리나 CDN도 쓰지 않아요.</p>
+  </div>
+
+  <section class="panel" aria-labelledby="nowTitle">
+    <div class="panel-head">
+      <span class="panel-title" id="nowTitle">현재 시각</span>
+      <span class="live-dot" id="liveDot" aria-hidden="true"></span>
+      <span class="panel-meta" id="liveMeta">실시간 · KST</span>
+      <button type="button" class="copy-btn" id="btnPause" aria-pressed="false" aria-label="현재 시각 일시정지">
+        <svg id="icoPause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="5.5" width="3.4" height="13" rx="1"/><rect x="13.6" y="5.5" width="3.4" height="13" rx="1"/></svg>
+        <svg id="icoPlay" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><path d="M8 5.5v13a.8.8 0 0 0 1.2.7l10-6.5a.8.8 0 0 0 0-1.4l-10-6.5A.8.8 0 0 0 8 5.5Z"/></svg>
+        <span id="pauseLabel">일시정지</span>
+      </button>
+    </div>
+    <ul class="rows">
+      <li class="row">
+        <span class="rk">Unix 초</span>
+        <code class="rv mono" id="curSec">—</code>
+        <button type="button" class="copy-btn" data-copy="curSec" aria-label="현재 Unix 초 복사"><span>복사</span></button>
+      </li>
+      <li class="row">
+        <span class="rk">Unix 밀리초</span>
+        <code class="rv mono" id="curMs">—</code>
+        <button type="button" class="copy-btn" data-copy="curMs" aria-label="현재 Unix 밀리초 복사"><span>복사</span></button>
+      </li>
+      <li class="row">
+        <span class="rk">ISO 8601</span>
+        <code class="rv mono" id="curIso">—</code>
+        <button type="button" class="copy-btn" data-copy="curIso" aria-label="현재 ISO 8601(UTC) 복사"><span>복사</span></button>
+      </li>
+      <li class="row">
+        <span class="rk">KST (서울)</span>
+        <code class="rv mono" id="curKst">—</code>
+        <button type="button" class="copy-btn" data-copy="curKst" aria-label="현재 KST 시각 복사"><span>복사</span></button>
+      </li>
+    </ul>
+  </section>
+
+  <section class="panel" aria-labelledby="convTitle">
+    <div class="panel-head">
+      <label class="panel-title" for="tsInput" id="convTitle">변환할 값</label>
+      <span class="panel-meta mono" id="inputKind">형식 자동 감지</span>
+      <button type="button" class="copy-btn" id="btnNow" aria-label="현재 시각을 입력값으로 넣기"><span>지금</span></button>
+      <button type="button" class="copy-btn" id="btnClear" aria-label="입력 지우기"><span>지우기</span></button>
+    </div>
+    <input id="tsInput" class="field" type="text" inputmode="text" placeholder="1798095600 · 1798095600000 · 2026-12-25T00:00:00Z" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" enterkeyhint="done" aria-describedby="tsStatus">
+  </section>
+
+  <div class="vstatus" id="tsStatus" data-state="idle" role="status" aria-live="polite">
+    <span class="vdot" aria-hidden="true"></span>
+    <div class="vbody">
+      <p class="vtitle" id="stTitle">값을 넣으면 형식을 알아서 감지해요</p>
+      <p class="vdetail" id="stDetail" hidden></p>
+    </div>
+  </div>
+
+  <section class="panel mt" id="resultPanel" aria-labelledby="resultTitle">
+    <div class="panel-head">
+      <span class="panel-title" id="resultTitle">변환 결과</span>
+      <span class="panel-meta mono" id="resultMeta">—</span>
+    </div>
+    <ul class="rows" id="resultRows">
+      <li class="row">
+        <span class="rk">KST (서울)</span>
+        <code class="rv mono placeholder" id="outKst">—</code>
+        <button type="button" class="copy-btn" data-copy="outKst" disabled aria-label="KST 시각 복사"><span>복사</span></button>
+      </li>
+      <li class="row">
+        <span class="rk">UTC</span>
+        <code class="rv mono placeholder" id="outUtc">—</code>
+        <button type="button" class="copy-btn" data-copy="outUtc" disabled aria-label="UTC 시각 복사"><span>복사</span></button>
+      </li>
+      <li class="row">
+        <span class="rk">ISO 8601</span>
+        <code class="rv mono placeholder" id="outIso">—</code>
+        <button type="button" class="copy-btn" data-copy="outIso" disabled aria-label="ISO 8601(UTC) 복사"><span>복사</span></button>
+      </li>
+      <li class="row">
+        <span class="rk">ISO 8601 · KST</span>
+        <code class="rv mono placeholder" id="outIsoKst">—</code>
+        <button type="button" class="copy-btn" data-copy="outIsoKst" disabled aria-label="ISO 8601(KST) 복사"><span>복사</span></button>
+      </li>
+      <li class="row">
+        <span class="rk">Unix 초</span>
+        <code class="rv mono placeholder" id="outSec">—</code>
+        <button type="button" class="copy-btn" data-copy="outSec" disabled aria-label="Unix 초 복사"><span>복사</span></button>
+      </li>
+      <li class="row">
+        <span class="rk">Unix 밀리초</span>
+        <code class="rv mono placeholder" id="outMs">—</code>
+        <button type="button" class="copy-btn" data-copy="outMs" disabled aria-label="Unix 밀리초 복사"><span>복사</span></button>
+      </li>
+      <li class="row">
+        <span class="rk">상대 시각</span>
+        <code class="rv placeholder" id="outRel">—</code>
+        <button type="button" class="copy-btn" data-copy="outRel" disabled aria-label="상대 시각 복사"><span>복사</span></button>
+      </li>
+      <li class="row">
+        <span class="rk">요일</span>
+        <code class="rv placeholder" id="outWd">—</code>
+        <button type="button" class="copy-btn" data-copy="outWd" disabled aria-label="요일 복사"><span>복사</span></button>
+      </li>
+    </ul>
+  </section>
+
+  <section class="panel" id="discordPanel" aria-labelledby="dcTitle">
+    <div class="panel-head">
+      <span class="panel-title" id="dcTitle">디스코드 타임스탬프 태그</span>
+      <span class="panel-meta">채팅에 붙여넣으면 시간으로 보여요</span>
+    </div>
+    <ul class="rows">
+      <li class="row">
+        <span class="rk">전체 (F)</span>
+        <code class="rv mono placeholder" id="dcF">—</code>
+        <button type="button" class="copy-btn" data-copy="dcF" disabled aria-label="디스코드 전체 날짜·시각 태그 복사"><span>복사</span></button>
+      </li>
+      <li class="row">
+        <span class="rk">상대 (R)</span>
+        <code class="rv mono placeholder" id="dcR">—</code>
+        <button type="button" class="copy-btn" data-copy="dcR" disabled aria-label="디스코드 상대 시간 태그 복사"><span>복사</span></button>
+      </li>
+      <li class="row">
+        <span class="rk">날짜 (d)</span>
+        <code class="rv mono placeholder" id="dcd">—</code>
+        <button type="button" class="copy-btn" data-copy="dcd" disabled aria-label="디스코드 날짜 태그 복사"><span>복사</span></button>
+      </li>
+      <li class="row">
+        <span class="rk">시각 (t)</span>
+        <code class="rv mono placeholder" id="dct">—</code>
+        <button type="button" class="copy-btn" data-copy="dct" disabled aria-label="디스코드 시각 태그 복사"><span>복사</span></button>
+      </li>
+    </ul>
+  </section>
+
+  <p class="hint">시간대가 없는 날짜·시각은 <code>KST (Asia/Seoul)</code>로 해석해요 — 예: <code>2026-12-25 09:30</code>, <code>2026.12.25 09:30:00</code>, <code>2026년 12월 25일 오후 9시 30분</code>. 디스코드 태그는 <code>&lt;t:유닉스초:스타일&gt;</code> 모양이고, 보는 사람의 시간대로 표시돼요. 상대 시각은 입력한 시점 기준이에요.</p>
+
+  <footer class="foot">
+    <span>입력값은 이 브라우저를 벗어나지 않아요 · 개인 제작</span>
+    <span class="links">
+      <a href="/status/">상태판</a>
+      <a href="/bots/">봇 설치 가이드</a>
+      <a href="/api-docs/">API 문서</a>
+      <a href="/json/">JSON 도구</a>
+      <a href="/privacy/">개인정보</a>
+      <a href="/">yongji.is-a.dev</a>
+    </span>
+  </footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+
+  var KST_MS = 9 * 60 * 60 * 1000;
+  var WD_LONG = ["일요일", "월요일", "화요일", "수요일", "목요일", "금요일", "토요일"];
+  var WD_SHORT = ["일", "월", "화", "수", "목", "금", "토"];
+  var MAX_YEAR = 9999;
+  var MIN_YEAR = 1000;
+
+  function pad(n, w){
+    var s = String(Math.abs(n));
+    while (s.length < w) s = "0" + s;
+    return (n < 0 ? "-" : "") + s;
+  }
+
+  function kstParts(ms){
+    var d = new Date(ms + KST_MS);
+    return {
+      y: d.getUTCFullYear(), mo: d.getUTCMonth() + 1, d: d.getUTCDate(),
+      h: d.getUTCHours(), mi: d.getUTCMinutes(), s: d.getUTCSeconds(),
+      ms: d.getUTCMilliseconds(), wd: d.getUTCDay()
+    };
+  }
+
+  function fmtKst(ms){
+    var p = kstParts(ms);
+    return pad(p.y, 4) + "-" + pad(p.mo, 2) + "-" + pad(p.d, 2) + " (" + WD_SHORT[p.wd] + ") " + pad(p.h, 2) + ":" + pad(p.mi, 2) + ":" + pad(p.s, 2);
+  }
+  function fmtKstIso(ms){
+    var p = kstParts(ms);
+    return pad(p.y, 4) + "-" + pad(p.mo, 2) + "-" + pad(p.d, 2) + "T" + pad(p.h, 2) + ":" + pad(p.mi, 2) + ":" + pad(p.s, 2) + "." + pad(p.ms, 3) + "+09:00";
+  }
+  function fmtUtc(ms){
+    var d = new Date(ms);
+    return pad(d.getUTCFullYear(), 4) + "-" + pad(d.getUTCMonth() + 1, 2) + "-" + pad(d.getUTCDate(), 2) + " " + pad(d.getUTCHours(), 2) + ":" + pad(d.getUTCMinutes(), 2) + ":" + pad(d.getUTCSeconds(), 2) + " UTC";
+  }
+  function isoOf(ms){
+    try { return new Date(ms).toISOString(); }
+    catch (e) { return ""; }
+  }
+  function weekdayOf(ms){ return WD_LONG[kstParts(ms).wd]; }
+
+  function relText(ms, now){
+    var diff = ms - now;
+    var abs = Math.abs(diff);
+    var suffix = diff < 0 ? " 전" : " 후";
+    if (abs < 1000) return "지금";
+    var sec = Math.floor(abs / 1000);
+    if (sec < 60) return sec + "초" + suffix;
+    var min = Math.floor(sec / 60);
+    if (min < 60) return min + "분" + suffix;
+    var hr = Math.floor(min / 60);
+    if (hr < 24) return hr + "시간" + suffix;
+    var day = Math.floor(hr / 24);
+    if (day < 31) return day + "일" + suffix;
+    var mo = Math.floor(day / 30.4375);
+    if (mo < 12) return Math.max(1, mo) + "개월" + suffix;
+    var yr = Math.floor(day / 365.25);
+    return Math.max(1, yr) + "년" + suffix;
+  }
+
+  function validYmd(y, mo, d){
+    if (!(y >= MIN_YEAR && y <= MAX_YEAR)) return false;
+    if (!(mo >= 1 && mo <= 12)) return false;
+    if (!(d >= 1 && d <= 31)) return false;
+    var dt = new Date(Date.UTC(y, mo - 1, d));
+    return dt.getUTCFullYear() === y && dt.getUTCMonth() === mo - 1 && dt.getUTCDate() === d;
+  }
+
+  function parseStamp(raw){
+    var text = String(raw == null ? "" : raw).trim();
+    if (!text) return { empty: true };
+    if (text.length > 80) return { error: "입력이 너무 길어요 — 시각 값 하나만 넣어 주세요." };
+
+    // 1) 숫자만 — 자릿수로 초/밀리초를 가릅니다.
+    if (/^\d+$/.test(text)) {
+      var len = text.length;
+      if (len <= 11) {
+        return { ms: Number(text) * 1000, kind: len === 10 ? "Unix 초 (10자리)" : "Unix 초 (" + len + "자리)" };
+      }
+      if (len <= 14) {
+        return { ms: Number(text), kind: len === 13 ? "Unix 밀리초 (13자리)" : "Unix 밀리초 (" + len + "자리)" };
+      }
+      return { error: "숫자가 너무 길어요 — Unix 초는 10자리, 밀리초는 13자리예요." };
+    }
+
+    // 2) 소수점이 있는 Unix 초
+    if (/^\d+\.\d+$/.test(text)) {
+      var v = Number(text);
+      if (isFinite(v)) return { ms: Math.round(v * 1000), kind: "Unix 초 (소수)" };
+    }
+
+    var m;
+    // 3) ISO 8601 — 시간대(Z · ±HH:MM)가 붙음
+    m = /^(\d{4})-(\d{2})-(\d{2})[Tt ](\d{2}):(\d{2})(?::(\d{2})(?:\.(\d{1,9}))?)?\s*(Z|z|[+-]\d{2}:?\d{2})$/.exec(text);
+    if (m) {
+      var y = +m[1], mo = +m[2], d = +m[3], h = +m[4], mi = +m[5], s = m[6] ? +m[6] : 0;
+      if (!validYmd(y, mo, d)) return { error: "날짜가 달력에 없어요 — 예: 2026-12-25" };
+      if (h > 23 || mi > 59 || s > 59) return { error: "시각 범위가 맞지 않아요 — 시 0~23, 분·초 0~59예요." };
+      var frac = m[7] ? parseInt((m[7] + "000").slice(0, 3), 10) : 0;
+      var tz = m[8].toUpperCase();
+      var offMin = 0;
+      if (tz !== "Z") {
+        var sign = tz.charAt(0) === "-" ? -1 : 1;
+        var tzh = +tz.slice(1, 3), tzm = +tz.slice(-2);
+        if (tzh > 14 || tzm > 59) return { error: "시간대 오프셋이 올바르지 않아요 — 예: +09:00" };
+        offMin = sign * (tzh * 60 + tzm);
+      }
+      return { ms: Date.UTC(y, mo - 1, d, h, mi, s, frac) - offMin * 60000, kind: "ISO 8601" };
+    }
+
+    // 4) 날짜·시각 (시간대 없음 → KST로 해석)
+    m = /^(\d{4})[-./](\d{1,2})[-./](\d{1,2})(?:[Tt\s]+(\d{1,2}):(\d{2})(?::(\d{2})(?:\.(\d{1,3}))?)?)?$/.exec(text);
+    if (m) {
+      var y2 = +m[1], mo2 = +m[2], d2 = +m[3];
+      var hasTime = m[4] !== undefined;
+      var h2 = hasTime ? +m[4] : 0, mi2 = hasTime ? +m[5] : 0, s2 = m[6] ? +m[6] : 0;
+      if (!validYmd(y2, mo2, d2)) return { error: "날짜가 달력에 없어요 — 예: 2026-12-25" };
+      if (h2 > 23 || mi2 > 59 || s2 > 59) return { error: "시각 범위가 맞지 않아요 — 시 0~23, 분·초 0~59예요." };
+      var frac2 = m[7] ? parseInt((m[7] + "000").slice(0, 3), 10) : 0;
+      var kind2 = hasTime ? (/[Tt]/.test(text) ? "ISO 8601 (KST)" : "날짜·시각 (KST)") : "날짜 (KST)";
+      return { ms: Date.UTC(y2, mo2 - 1, d2, h2, mi2, s2, frac2) - KST_MS, kind: kind2 };
+    }
+
+    // 5) 한국어 날짜·시각
+    m = /^(\d{4})년\s*(\d{1,2})월\s*(\d{1,2})일(?:\s*(오전|오후)?\s*(\d{1,2})시(?:\s*(\d{1,2})분)?(?:\s*(\d{1,2})초)?)?$/.exec(text);
+    if (m) {
+      var y3 = +m[1], mo3 = +m[2], d3 = +m[3];
+      var ampm = m[4] || "";
+      var h3 = m[5] !== undefined ? +m[5] : 0;
+      var mi3 = m[6] !== undefined ? +m[6] : 0;
+      var s3 = m[7] !== undefined ? +m[7] : 0;
+      if (!validYmd(y3, mo3, d3)) return { error: "날짜가 달력에 없어요 — 예: 2026년 12월 25일" };
+      if (ampm === "오후" && h3 < 12) h3 += 12;
+      if (ampm === "오전" && h3 === 12) h3 = 0;
+      if (h3 > 23 || mi3 > 59 || s3 > 59) return { error: "시각 범위가 맞지 않아요 — 시 0~23, 분·초 0~59예요." };
+      return { ms: Date.UTC(y3, mo3 - 1, d3, h3, mi3, s3) - KST_MS, kind: "한국어 날짜·시각 (KST)" };
+    }
+
+    return { error: "이 입력은 시각으로 읽을 수 없어요. 예: 1798095600 · 1798095600000 · 2026-12-25T00:00:00Z · 2026-12-25 09:30" };
+  }
+
+  // ---------- DOM ----------
+  var tsInput = document.getElementById("tsInput");
+  var statusEl = document.getElementById("tsStatus");
+  var stTitle = document.getElementById("stTitle");
+  var stDetail = document.getElementById("stDetail");
+  var inputKind = document.getElementById("inputKind");
+  var resultMeta = document.getElementById("resultMeta");
+  var outIds = ["outKst", "outUtc", "outIso", "outIsoKst", "outSec", "outMs", "outRel", "outWd"];
+  var dcIds = ["dcF", "dcR", "dcd", "dct"];
+  var allOut = outIds.concat(dcIds);
+
+  function outEl(id){ return document.getElementById(id); }
+  function copyBtnFor(id){ return document.querySelector('.copy-btn[data-copy="' + id + '"]'); }
+
+  function setOut(id, text){
+    var el = outEl(id);
+    el.textContent = text;
+    if (text === "—") el.classList.add("placeholder");
+    else el.classList.remove("placeholder");
+    var btn = copyBtnFor(id);
+    if (btn) {
+      btn.disabled = (text === "—");
+      resetBtn(btn);
+    }
+  }
+  function resetBtn(btn){
+    if (!btn) return;
+    btn.classList.remove("done");
+    var lbl = btn.querySelector("span");
+    if (lbl && lbl.dataset.orig) lbl.textContent = lbl.dataset.orig;
+  }
+  function clearOut(){
+    for (var i = 0; i < allOut.length; i++) setOut(allOut[i], "—");
+    resultMeta.textContent = "—";
+  }
+  function setStatus(state, title, detail){
+    statusEl.setAttribute("data-state", state);
+    stTitle.textContent = title;
+    if (detail) { stDetail.textContent = detail; stDetail.hidden = false; }
+    else { stDetail.hidden = true; stDetail.textContent = ""; }
+  }
+
+  function render(raw){
+    var res = parseStamp(raw);
+    if (res.empty) {
+      clearOut();
+      inputKind.textContent = "형식 자동 감지";
+      setStatus("idle", "값을 넣으면 형식을 알아서 감지해요", "Unix 초·밀리초, ISO 8601, 날짜·시각 문자열을 넣어 보세요.");
+      return;
+    }
+    if (res.error || !isFinite(res.ms) || Math.abs(res.ms) > 8.64e15) {
+      clearOut();
+      inputKind.textContent = "인식 실패";
+      setStatus("err", res.error || "다룰 수 없는 시각이에요.", "");
+      return;
+    }
+    var p = kstParts(res.ms);
+    if (p.y < MIN_YEAR || p.y > MAX_YEAR) {
+      clearOut();
+      inputKind.textContent = "범위 밖";
+      setStatus("err", "다룰 수 있는 범위를 벗어난 시각이에요 — 연도 " + MIN_YEAR + "~" + MAX_YEAR + " 사이만 바꿀 수 있어요.", "");
+      return;
+    }
+    var now = Date.now();
+    var sec = Math.floor(res.ms / 1000);
+    var rel = relText(res.ms, now);
+    setOut("outKst", fmtKst(res.ms));
+    setOut("outUtc", fmtUtc(res.ms));
+    setOut("outIso", isoOf(res.ms));
+    setOut("outIsoKst", fmtKstIso(res.ms));
+    setOut("outSec", String(sec));
+    setOut("outMs", String(res.ms));
+    setOut("outRel", rel);
+    setOut("outWd", weekdayOf(res.ms));
+    setOut("dcF", "<t:" + sec + ":F>");
+    setOut("dcR", "<t:" + sec + ":R>");
+    setOut("dcd", "<t:" + sec + ":d>");
+    setOut("dct", "<t:" + sec + ":t>");
+    inputKind.textContent = res.kind;
+    resultMeta.textContent = rel;
+    setStatus("ok", res.kind + "로 읽었어요", "KST " + fmtKst(res.ms) + " · " + weekdayOf(res.ms) + " · " + rel);
+  }
+
+  // ---------- 현재 시각 ----------
+  var curSec = document.getElementById("curSec");
+  var curMs = document.getElementById("curMs");
+  var curIso = document.getElementById("curIso");
+  var curKst = document.getElementById("curKst");
+  var liveDot = document.getElementById("liveDot");
+  var liveMeta = document.getElementById("liveMeta");
+  var btnPause = document.getElementById("btnPause");
+  var icoPause = document.getElementById("icoPause");
+  var icoPlay = document.getElementById("icoPlay");
+  var pauseLabel = document.getElementById("pauseLabel");
+  var paused = false;
+
+  function renderNow(ms){
+    curSec.textContent = String(Math.floor(ms / 1000));
+    curMs.textContent = String(ms);
+    curIso.textContent = isoOf(ms);
+    curKst.textContent = fmtKst(ms);
+  }
+
+  function tick(){
+    if (paused) return;
+    renderNow(Date.now());
+  }
+
+  btnPause.addEventListener("click", function(){
+    paused = !paused;
+    btnPause.setAttribute("aria-pressed", paused ? "true" : "false");
+    btnPause.setAttribute("aria-label", paused ? "현재 시각 다시 재생" : "현재 시각 일시정지");
+    icoPause.hidden = paused;
+    icoPlay.hidden = !paused;
+    pauseLabel.textContent = paused ? "다시 재생" : "일시정지";
+    liveDot.classList.toggle("off", paused);
+    liveMeta.textContent = paused ? "일시정지됨 · KST" : "실시간 · KST";
+    if (paused) renderNow(Date.now());
+    else tick();
+  });
+
+  // ---------- 복사 ----------
+  function copyText(text, done){
+    function fallback(){
+      try {
+        var helper = document.createElement("textarea");
+        helper.value = text;
+        helper.setAttribute("readonly", "");
+        helper.style.position = "fixed";
+        helper.style.opacity = "0";
+        document.body.appendChild(helper);
+        helper.select();
+        var ok = document.execCommand("copy");
+        document.body.removeChild(helper);
+        if (ok) done();
+      } catch (e) {}
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  document.addEventListener("click", function(e){
+    var t = e.target;
+    var btn = t && t.closest ? t.closest(".copy-btn[data-copy]") : null;
+    if (!btn || btn.disabled) return;
+    var el = outEl(btn.getAttribute("data-copy"));
+    if (!el) return;
+    var text = el.textContent;
+    if (!text || text === "—") return;
+    copyText(text, function(){
+      var lbl = btn.querySelector("span");
+      if (lbl && !lbl.dataset.orig) lbl.dataset.orig = lbl.textContent;
+      btn.classList.add("done");
+      if (lbl) lbl.textContent = "복사됨";
+      clearTimeout(btn._t);
+      btn._t = setTimeout(function(){ resetBtn(btn); }, 1500);
+    });
+  });
+
+  // ---------- 입력 ----------
+  tsInput.addEventListener("input", function(){ render(tsInput.value); });
+  tsInput.addEventListener("keydown", function(e){
+    if (e.key === "Enter") { e.preventDefault(); render(tsInput.value); tsInput.blur(); }
+  });
+  document.getElementById("btnNow").addEventListener("click", function(){
+    tsInput.value = String(Date.now());
+    render(tsInput.value);
+  });
+  document.getElementById("btnClear").addEventListener("click", function(){
+    tsInput.value = "";
+    render("");
+    tsInput.focus();
+  });
+
+  renderNow(Date.now());
+  setInterval(tick, 50);
+  document.addEventListener("visibilitychange", function(){ if (!document.hidden) tick(); });
+  render("");
+})();
+</script>
+</body>
+</html>

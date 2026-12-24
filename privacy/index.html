@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>개인정보 · 라이선스 안내 — 스텔노트 공개 봇·API</title>
+<meta name="description" content="스텔노트 공개 봇 2종과 공개 API가 무엇을 저장하고 무엇을 저장하지 않는지, 쓰는 디스코드 권한과 라이선스를 공개 저장소의 실제 코드·문서 기준으로 정리했어요. 비공식 팬 프로젝트입니다.">
+<meta name="author" content="panda-lror7l">
+<meta name="theme-color" content="#09090b">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="개인정보 · 라이선스 안내">
+<meta property="og:description" content="스텔노트 공개 봇 2종 · API가 저장하는 것과 저장하지 않는 것, 권한과 라이선스">
+<meta property="og:url" content="https://yongji.is-a.dev/privacy/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://yongji.is-a.dev/privacy/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309090b'/%3E%3Crect x='.75' y='.75' width='62.5' height='62.5' rx='13.4' fill='none' stroke='%23ffffff' stroke-opacity='.16' stroke-width='1.5'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%233ecf8e'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#09090b;
+    --panel:#0c0c10;
+    --panel-2:#101016;
+    --line:rgba(255,255,255,.08);
+    --line-2:rgba(255,255,255,.05);
+    --line-hi:rgba(255,255,255,.18);
+    --fg:#ededf0;
+    --dim:#a1a1aa;
+    --mute:#71717a;
+    --ok:#3ecf8e;
+    --warn:#f0b429;
+    --bad:#f87171;
+    --radius:14px;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Helvetica,Arial,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR","Liberation Sans",system-ui,sans-serif;
+    color-scheme:dark;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  html,body{margin:0;padding:0}
+  body{
+    min-height:100vh;min-height:100dvh;background:var(--bg);color:var(--fg);
+    font-family:var(--sans);font-size:15px;line-height:1.65;letter-spacing:-.011em;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+    word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;
+  }
+  ::selection{background:rgba(255,255,255,.16);color:#fff}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+  h1,h2,h3,h4,p,ul,ol{margin:0}
+  ul,ol{padding:0;list-style:none}
+  .mono{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:0}
+  :focus-visible{outline:1px solid rgba(255,255,255,.55);outline-offset:2px;border-radius:8px}
+
+  .backdrop{position:fixed;inset:0;z-index:0;pointer-events:none}
+  .backdrop .ambient{position:absolute;inset:0;background:radial-gradient(900px 460px at 50% -6%,rgba(255,255,255,.055),transparent 72%)}
+  .backdrop .grid{
+    position:absolute;inset:0;
+    background-image:linear-gradient(to right,rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.028) 1px,transparent 1px);
+    background-size:56px 56px;
+    -webkit-mask-image:radial-gradient(120% 78% at 50% 0%,#000 20%,transparent 82%);
+    mask-image:radial-gradient(120% 78% at 50% 0%,#000 20%,transparent 82%);
+  }
+
+  /* topbar */
+  .topbar{
+    position:sticky;top:0;z-index:40;background:rgba(9,9,11,.86);
+    -webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .wrap{width:min(760px,calc(100% - 32px));margin:0 auto}
+  .bar{height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{display:flex;align-items:center;gap:9px;min-width:0}
+  .brand-mark{
+    width:22px;height:22px;flex:none;display:grid;place-items:center;border-radius:6px;
+    background:linear-gradient(160deg,#fafafa,#cfcfd6);color:#09090b;
+    font-size:12px;font-weight:700;letter-spacing:-.02em;
+    box-shadow:inset 0 0 0 1px rgba(0,0,0,.26),0 1px 2px rgba(0,0,0,.5);
+  }
+  .brand-text{font-family:var(--mono);font-size:13px;color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brand-text .slash{color:var(--mute);margin:0 2px}
+  .brand-text .dim{color:var(--dim)}
+  .bar-link{
+    flex:none;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px;
+    border:1px solid var(--line);border-radius:8px;font-size:12px;color:var(--dim);
+    transition:border-color .16s,color .16s,background .16s;
+  }
+  .bar-link:hover{color:var(--fg);border-color:var(--line-hi);background:rgba(255,255,255,.05)}
+  .bar-link svg{width:13px;height:13px}
+
+  /* suite nav */
+  .suite{border-top:1px solid var(--line-2)}
+  .suite-in{display:flex;align-items:center;gap:4px;height:34px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+  .suite-in::-webkit-scrollbar{display:none}
+  .suite-in a{
+    flex:none;display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:7px;
+    font-size:11.5px;color:var(--mute);letter-spacing:.01em;transition:color .15s,background .15s;
+  }
+  .suite-in a:hover{color:var(--dim)}
+  .suite-in a[aria-current="page"]{color:var(--fg);background:rgba(255,255,255,.06)}
+
+  main{position:relative;z-index:1;padding:30px 0 46px}
+  .page-head{margin-bottom:14px}
+  h1{font-size:clamp(22px,4.6vw,28px);font-weight:600;letter-spacing:-.03em;line-height:1.25}
+  .lead{margin-top:7px;font-size:13.5px;color:var(--dim);max-width:56ch;text-wrap:pretty}
+
+  .priv{
+    display:flex;align-items:flex-start;gap:10px;padding:11px 13px;margin-bottom:10px;
+    border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.02);
+    font-size:12px;line-height:1.6;color:var(--dim);
+  }
+  .priv svg{flex:none;width:15px;height:15px;margin-top:3px;color:var(--ok)}
+  .priv strong{color:#d4d4d8;font-weight:600}
+
+  .tldr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
+  .tldr-item{
+    padding:11px 12px;border:1px solid var(--line);border-radius:13px;
+    background:linear-gradient(180deg,#101015 0%,#0b0b0e 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.04);
+  }
+  .tldr-k{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:600;letter-spacing:.02em;color:#d4d4d8}
+  .tldr-k i{width:6px;height:6px;flex:none;border-radius:50%;background:var(--mute)}
+  .tldr-item.yes .tldr-k i{background:var(--ok)}
+  .tldr-item.no .tldr-k i{background:var(--mute)}
+  .tldr-item.never .tldr-k i{background:var(--warn)}
+  .tldr-v{margin-top:4px;font-size:11.5px;line-height:1.55;color:var(--dim)}
+
+  .quicklinks{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+  .quicklinks a{
+    display:inline-flex;align-items:center;gap:5px;height:29px;padding:0 10px;
+    border:1px solid var(--line);border-radius:8px;background:rgba(255,255,255,.025);
+    font-size:11.5px;color:var(--dim);transition:border-color .16s,color .16s,background .16s;
+  }
+  .quicklinks a:hover{color:var(--fg);border-color:var(--line-hi);background:rgba(255,255,255,.055)}
+  .quicklinks .arr{font-size:10px;opacity:.7}
+
+  /* section head */
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:28px 2px 9px}
+  .sec-title{font-size:11px;font-weight:600;letter-spacing:.12em;color:var(--mute);text-transform:uppercase}
+  .sec-meta{font-size:11px;color:var(--mute);letter-spacing:.02em}
+
+  .card{
+    border:1px solid var(--line);border-radius:16px;overflow:hidden;
+    background:linear-gradient(180deg,#0c0c10 0%,#0a0a0d 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.04);
+  }
+  .card + .card{margin-top:10px}
+  .card-head{padding:13px 15px;border-bottom:1px solid var(--line-2);background:rgba(255,255,255,.012)}
+  .card-title{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;font-size:15px;font-weight:600;letter-spacing:-.02em;line-height:1.35}
+  .card-sub{margin-top:3px;font-size:11.5px;line-height:1.55;color:var(--mute);overflow-wrap:anywhere}
+  .card-sub a{color:var(--dim);text-decoration:underline;text-underline-offset:2px;transition:color .15s}
+  .card-sub a:hover{color:#fff}
+  .card-body{padding:4px 15px 14px}
+  .card-head + .card-body{padding-top:12px}
+
+  .blk{display:flex;align-items:center;gap:7px;margin:14px 0 7px;font-size:12px;font-weight:600;letter-spacing:-.01em;color:#d4d4d8}
+  .blk:first-child{margin-top:2px}
+  .blk i{width:7px;height:7px;flex:none;border-radius:50%}
+  .blk.no i{background:var(--mute)}
+  .blk.yes i{background:var(--ok);box-shadow:0 0 0 3px rgba(62,207,142,.12)}
+  .blk.perm i{background:var(--warn)}
+  .blk .cnt{font-weight:500;font-size:10.5px;color:var(--mute);letter-spacing:0}
+
+  .nolist li{position:relative;padding:4px 0 4px 13px;font-size:12.5px;line-height:1.62;color:var(--dim)}
+  .nolist li::before{content:"";position:absolute;left:2px;top:11px;width:5px;height:5px;border-radius:50%;background:var(--mute);opacity:.75}
+  .nolist li b{color:#d4d4d8;font-weight:600}
+
+  .dlist{border:1px solid var(--line-2);border-radius:12px;overflow:hidden;background:rgba(255,255,255,.014)}
+  .dlist li{padding:8px 12px;font-size:12.5px;line-height:1.62;color:var(--dim)}
+  .dlist li + li{border-top:1px solid var(--line-2)}
+  .dlist b{display:block;margin-bottom:1px;font-size:12px;font-weight:600;color:#d4d4d8;letter-spacing:-.01em}
+  .dlist code,.txt code{font-family:var(--mono);font-size:11px;color:#c9c9d3;background:rgba(255,255,255,.05);padding:1px 4px;border-radius:4px;overflow-wrap:anywhere}
+  .txt{font-size:12.5px;line-height:1.62;color:var(--dim)}
+  .txt b{color:#d4d4d8;font-weight:600}
+  .txt + .txt{margin-top:6px}
+
+  .perms{display:flex;flex-wrap:wrap;gap:6px}
+  .perm{
+    display:inline-flex;align-items:center;gap:6px;height:27px;padding:0 9px;
+    border:1px solid var(--line);border-radius:8px;background:rgba(255,255,255,.025);
+    font-size:11.5px;color:var(--dim);
+  }
+  .perm i{width:5px;height:5px;flex:none;border-radius:50%;background:var(--ok)}
+  .perm.warn i{background:var(--warn)}
+  .note{margin-top:7px;font-size:11px;line-height:1.6;color:var(--mute)}
+  .note b{color:var(--dim);font-weight:500}
+
+  .cache{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+  .cache-item{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    padding:8px 11px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.018);
+    font-size:11.5px;color:var(--dim);
+  }
+  .cache-item code{font-family:var(--mono);font-size:11px;color:#d4d4d8;overflow-wrap:anywhere}
+  .cache-item b{flex:none;font-family:var(--mono);font-weight:600;color:var(--fg);font-size:11px}
+
+  .lic{border:1px solid var(--line-2);border-radius:12px;overflow:hidden;background:rgba(255,255,255,.014)}
+  .lic li{padding:10px 12px;font-size:12.5px;line-height:1.62;color:var(--dim)}
+  .lic li + li{border-top:1px solid var(--line-2)}
+  .lic-top{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;margin-bottom:2px}
+  .lic-name{font-size:12.5px;font-weight:600;color:#e3e3ea;letter-spacing:-.01em;overflow-wrap:anywhere}
+  .lic-name code{font-family:var(--mono);font-size:11.5px;font-weight:500;color:#c9c9d3;background:rgba(255,255,255,.05);padding:1px 5px;border-radius:5px}
+  .badge{
+    flex:none;display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:6px;
+    border:1px solid var(--line);font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.03em;color:var(--dim);
+  }
+  .badge.ok{color:var(--ok);border-color:rgba(62,207,142,.3);background:rgba(62,207,142,.08)}
+  .badge.warn{color:var(--warn);border-color:rgba(240,180,41,.3);background:rgba(240,180,41,.08)}
+  .badge.mute{color:var(--mute);border-color:var(--line);background:rgba(255,255,255,.03)}
+
+  .basebox{
+    display:flex;align-items:center;gap:10px;padding:10px 10px 10px 14px;margin-top:9px;
+    border:1px solid var(--line);border-radius:13px;
+    background:linear-gradient(180deg,#101015 0%,#0b0b0e 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
+  }
+  .basebox .k{flex:none;font-size:10px;font-weight:600;letter-spacing:.1em;color:var(--mute)}
+  .basebox code{flex:1;min-width:0;font-family:var(--mono);font-size:12px;color:#e3e3ea;overflow-wrap:anywhere;line-height:1.5}
+  .copy-btn{
+    flex:none;display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 9px;
+    border:1px solid var(--line);border-radius:8px;background:rgba(255,255,255,.03);
+    font-size:11.5px;color:var(--dim);transition:border-color .16s,color .16s,background .16s;
+  }
+  .copy-btn:hover{border-color:var(--line-hi);color:var(--fg);background:rgba(255,255,255,.06)}
+  .copy-btn.done{color:var(--ok);border-color:rgba(62,207,142,.35);background:rgba(62,207,142,.08)}
+  .copy-btn svg{width:12px;height:12px;flex:none}
+
+  .disclaimer{margin-top:12px;font-size:11.5px;line-height:1.65;color:var(--mute)}
+  .disclaimer a{color:var(--dim);text-decoration:underline;text-underline-offset:2px}
+  .disclaimer a:hover{color:#fff}
+
+  .foot{
+    margin-top:26px;padding-top:16px;border-top:1px solid var(--line-2);
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;
+    font-size:11px;line-height:1.6;color:var(--mute);
+  }
+  .foot .links{display:flex;flex-wrap:wrap;gap:10px 14px}
+  .foot a{transition:color .15s}
+  .foot a:hover{color:var(--dim)}
+
+  @media (max-width:560px){
+    .tldr{grid-template-columns:1fr}
+  }
+  @media (max-width:430px){
+    .wrap{width:calc(100% - 24px)}
+    main{padding-top:22px}
+    .bar-link span{display:none}
+    .bar-link{padding:0 8px}
+    .card-head{padding:12px 13px}
+    .card-body{padding:4px 13px 13px}
+    .card-head + .card-body{padding-top:11px}
+    .cache{grid-template-columns:1fr}
+  }
+  @media (max-width:430px){
+    .suite-in{gap:2px}
+    .suite-in a{padding:0 7px;font-size:11px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important}
+  }
+</style>
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"><div class="ambient"></div><div class="grid"></div></div>
+
+<header class="topbar">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="yongji.is-a.dev 홈">
+      <span class="brand-mark" aria-hidden="true">Y</span>
+      <span class="brand-text">yongji<span class="dim">.is-a.dev</span><span class="slash">/</span>privacy</span>
+    </a>
+    <a class="bar-link" href="/status/" aria-label="서비스 상태판">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-6 4 12 2.5-6h5"/></svg>
+      <span>상태판</span>
+    </a>
+  </div>
+  <nav class="suite" aria-label="개발 도구">
+    <div class="wrap suite-in">
+      <a href="/status/">상태</a>
+      <a href="/bots/">봇</a>
+      <a href="/api-docs/">API 문서</a>
+      <a href="/json/">JSON 도구</a>
+      <a href="/time/">타임스탬프</a>
+      <a href="/privacy/" aria-current="page">개인정보</a>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <h1>개인정보 · 라이선스 안내</h1>
+    <p class="lead">스텔노트 공개 봇 2종과 공개 API가 무엇을 저장하고 무엇을 저장하지 않는지, 쓰는 권한과 라이선스를 공개 저장소의 실제 코드·문서 기준으로 정리했어요.</p>
+  </div>
+
+  <div class="priv" role="note">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v6c0 4.4 3 7.5 7 9 4-1.5 7-4.6 7-9V6l-7-3Z"/><path d="m9.5 12 1.8 1.8L15 10"/></svg>
+    <p><strong>디스코드 채팅 본문과 DM은 읽지 않고, 이메일·전화번호 같은 연락처는 받지 않아요.</strong> 저장하는 건 알림 설정과, 직접 보낸 제보 내용 정도예요.</p>
+  </div>
+
+  <div class="tldr">
+    <div class="tldr-item yes">
+      <p class="tldr-k"><i aria-hidden="true"></i>저장해요</p>
+      <p class="tldr-v">알림 구독 설정(서버·채널 ID, 멤버·종류·멘션·무음)과 <code>/제보</code>로 보낸 내용·처리 상태</p>
+    </div>
+    <div class="tldr-item no">
+      <p class="tldr-k"><i aria-hidden="true"></i>저장하지 않아요</p>
+      <p class="tldr-v">디스코드 채팅·DM 본문, 이메일·전화번호, 비밀번호·계정 로그인</p>
+    </div>
+    <div class="tldr-item never">
+      <p class="tldr-k"><i aria-hidden="true"></i>하지 않아요</p>
+      <p class="tldr-v">광고·추적, 데이터 판매, 제3자 제공</p>
+    </div>
+  </div>
+
+  <div class="quicklinks">
+    <a href="#notify">알림 봇 ↓</a>
+    <a href="#clip">클립 봇 ↓</a>
+    <a href="#api">팬 API ↓</a>
+    <a href="#delete">삭제 · 문의 ↓</a>
+    <a href="#license">라이선스 ↓</a>
+    <a href="/bots/">봇 설치 가이드 <span class="arr" aria-hidden="true">→</span></a>
+    <a href="/api-docs/">API 문서 <span class="arr" aria-hidden="true">→</span></a>
+  </div>
+
+  <!-- ============ 01 알림 봇 ============ -->
+  <div class="sec-head">
+    <h2 class="sec-title">01 · 스텔노트 알림 봇</h2>
+    <span class="sec-meta mono">stelnote-bot</span>
+  </div>
+  <article class="card" id="notify">
+    <div class="card-head">
+      <h3 class="card-title">스텔노트 알림 봇 <span class="badge ok">알림</span></h3>
+      <p class="card-sub">카페 공지·치지직 생방 시작을 디스코드로 알려 줘요 · <a href="https://github.com/panda-lror7l/stelnote-bot" target="_blank" rel="noopener">github.com/panda-lror7l/stelnote-bot ↗</a></p>
+    </div>
+    <div class="card-body">
+      <h4 class="blk no"><i aria-hidden="true"></i>읽거나 저장하지 않아요</h4>
+      <ul class="nolist">
+        <li><b>디스코드 채팅 메시지 본문 · DM · 음성</b> — 봇은 서버 채팅을 읽지 않아요. 디스코드와는 슬래시 커맨드 상호작용(서명 검증)과 웹훅 발송만 주고받아요.</li>
+        <li><b>이메일 · 전화번호 · 주소</b> 같은 연락처 — 어디에서도 요청하지 않아요.</li>
+        <li><b>비밀번호 · 계정 로그인</b> — 봇은 초대만으로 동작하고, 사용자 계정에 로그인하지 않아요.</li>
+        <li><b>광고 · 추적 · 프로파일링</b> — 하지 않아요.</li>
+      </ul>
+
+      <h4 class="blk yes"><i aria-hidden="true"></i>저장하는 것</h4>
+      <ul class="dlist">
+        <li>
+          <b>알림 구독 설정 (채널별)</b>
+          서버 ID, 채널 ID, 봇이 그 채널에 만든 웹훅 ID·토큰, 대상 멤버 필터(전체 또는 멤버 1명), 중요 공지만 여부, 알림 종류(전체 · 카페 공지만 · 방송 시작만), 무음 설정(끄기 · 카페만 · 전체), 멘션 설정(없음 · @everyone · @here · 서버장 · 원하는 역할과 그 역할 ID·이름), 만든 시각
+        </li>
+        <li>
+          <b><code>/봇 공지받기</code> 설정</b>
+          서버 ID, 공지 전용 채널 ID·웹훅, 멘션 설정, 받기 / 받지 않기
+        </li>
+        <li>
+          <b>중복 알림을 막는 스냅샷</b>
+          마지막으로 본 카페 글 ID(최근 300개), 생방 중인 멤버와 방송 시작 시각, 마지막 확인 시각, 회원 전용 공지의 방송 시각을 기다리는 웹훅 메시지 목록(최대 30분)
+        </li>
+        <li>
+          <b>서버 변동 기록 (최근 50건)</b>
+          알림 설정이 바뀔 때 서버 ID·이름, 실행자 이름(닉네임·표시 이름), 바뀐 내용, 시각. 서버 이름은 하루 동안 캐시해요.
+        </li>
+        <li>
+          <b><code>/제보</code> 기록</b>
+          제보 번호(<code>R-1001</code>…), 유형, 내용, 보낸 사람 디스코드 사용자 ID·사용자 이름, 서버 ID·이름, 처리 상태(접수됨 · 확인 중 · 반영 완료 · 답변 완료), 시각, 운영자 채널 카드의 메시지 ID. 1분에 한 번으로 제한하려고 사용자 ID를 60초 동안만 남겨요.
+        </li>
+      </ul>
+      <p class="note"><b>/제보를 보내면</b> 비공개 제보 표(노션)에 한 줄 — 접수일, 유형, 내용 요약(260자), 상태, 답변·처리 메모(제보 번호 · 서버 이름 · 사용자 이름 포함) — 이 쌓이고, 운영자 전용 디스코드 채널에 카드가 올라가요. 답장은 운영자만 보낼 수 있고, 제보한 사람에게 이 봇의 DM으로 도착해요.</p>
+
+      <h4 class="blk perm"><i aria-hidden="true"></i>쓰는 디스코드 권한</h4>
+      <div class="perms">
+        <span class="perm"><i aria-hidden="true"></i>웹훅 관리</span>
+        <span class="perm"><i aria-hidden="true"></i>채널 보기</span>
+        <span class="perm"><i aria-hidden="true"></i>메시지 보내기</span>
+        <span class="perm"><i aria-hidden="true"></i>링크 임베드</span>
+      </div>
+      <p class="note">초대 링크에 이 네 가지 권한만 들어 있어요. 웹훅 관리는 <code>/공지 설정</code>에서 채널 웹훅을 만들 때 쓰고, 봇 토큰은 웹훅 생성 · 서버 이름·역할 조회 · 제보 답장 DM 발송에만 써요. 메시지를 읽는 API는 쓰지 않아요.</p>
+    </div>
+  </article>
+
+  <!-- ============ 02 클립 봇 ============ -->
+  <div class="sec-head">
+    <h2 class="sec-title">02 · 자동클립 수집 봇</h2>
+    <span class="sec-meta mono">stelnote-clip-bot</span>
+  </div>
+  <article class="card" id="clip">
+    <div class="card-head">
+      <h3 class="card-title">자동클립 수집 봇 <span class="badge ok">하이라이트</span></h3>
+      <p class="card-sub">치지직 생방 채팅 화력으로 하이라이트 시점을 알려 줘요 · <a href="https://github.com/panda-lror7l/stelnote-clip-bot" target="_blank" rel="noopener">github.com/panda-lror7l/stelnote-clip-bot ↗</a></p>
+    </div>
+    <div class="card-body">
+      <h4 class="blk no"><i aria-hidden="true"></i>읽는 것 · 저장하지 않는 것</h4>
+      <ul class="nolist">
+        <li><b>치지직 공개 생방 채팅</b> — 로그인 없는 읽기 전용 연결로 10초마다 채팅이 몇 건인지만 세고, <b>원문은 저장하지 않아요</b>(ㅋ·?·후원 수 같은 숫자만 계산에 쓰고 버려요).</li>
+        <li><b>디스코드 채팅 · DM 본문</b> — 받지 않아요. 디스코드는 서버 참여·이탈과 슬래시 커맨드·버튼 상호작용만 받아요(서버 목록 권한뿐, 메시지 내용 권한 없음).</li>
+        <li><b>이메일 · 전화번호</b> 같은 연락처 — 어디에서도 받지 않아요.</li>
+        <li><b>광고 · 추적</b> — 하지 않아요.</li>
+      </ul>
+
+      <h4 class="blk yes"><i aria-hidden="true"></i>저장하는 것</h4>
+      <ul class="dlist">
+        <li>
+          <b>서버별 구독 설정</b>
+          서버 ID·이름, 알림 채널 ID, 알림 받을 멤버(전체 또는 선택), 알림 방식(실시간 + 방종 요약 · 실시간 · 방종 직후 · 방종 직후 + 아침 · 아침 요약), 민감도(보통 · 민감 · 조용), 멘션 설정(종류 · 역할 ID·이름 · 서버장 ID), 야간 방해금지 시간대(KST), 마지막 아침 요약 날짜
+        </li>
+        <li>
+          <b><code>/봇 공지받기</code> 설정</b>
+          서버 ID·이름, 채널 ID, 받기 / 받지 않기, 멘션 설정
+        </li>
+        <li>
+          <b>방송 세션 (최근 400개)</b>
+          멤버, 방제, 시작·종료 시각, 다시보기 번호, 피크 최대 5개(방송 시작 후 초 · 채팅량 · 배수 · 인기 단어 최대 3개), 1분 칸 채팅 수(최대 720칸, 화력 그래프용), 실시간 알림 메시지 ID(최대 20개)와 방종 요약 메시지 ID — 다시보기가 붙을 때 그 메시지에 시점 버튼을 달기 위해서만 써요.
+        </li>
+        <li>
+          <b>서버 변동 기록 (최근 100건)</b>
+          서버 이름, 실행자 이름(표시 이름·사용자 이름), 종류(알림 설정 · 해제 · 참여 · 추방), 내용, 시각. 공개 <code>GET /events</code>에는 서버 이름·종류·내용·시각만 나가고 실행자와 서버 ID는 공개되지 않아요.
+        </li>
+        <li>
+          <b>멤버별 마지막 방송 상태와 누적 카운터</b>
+        </li>
+        <li>
+          <b><code>/제보</code></b>
+          내용은 비공개 제보 표와 운영자 채널에 기록돼요(위 알림 봇과 같은 방식). 1분에 한 번 제한은 메모리에서만 세고 파일에 저장하지 않아요.
+        </li>
+      </ul>
+      <p class="note"><b>파일 3개</b> — 위 설정과 세션은 봇이 쓰는 <code>settings.json</code>, <code>sessions.json</code>, <code>events.json</code>에만 저장돼요. 세션 400개, 변동 기록 100건을 넘으면 오래된 것부터 지워요.</p>
+
+      <h4 class="blk perm"><i aria-hidden="true"></i>쓰는 디스코드 권한</h4>
+      <div class="perms">
+        <span class="perm warn"><i aria-hidden="true"></i>채널 보기</span>
+        <span class="perm warn"><i aria-hidden="true"></i>메시지 보내기</span>
+        <span class="perm warn"><i aria-hidden="true"></i>메시지 관리</span>
+      </div>
+      <p class="note">초대 링크에 들어 있는 권한이에요. 설정한 채널에 하이라이트와 방종 요약을 보내고, 방송이 끝난 뒤 그 알림 메시지에 다시보기 시점 버튼을 답니다. 웹훅 관리나 메시지 내용 읽기 권한은 요청하지 않아요.</p>
+    </div>
+  </article>
+
+  <!-- ============ 03 API ============ -->
+  <div class="sec-head">
+    <h2 class="sec-title">03 · 스텔노트 팬 API</h2>
+    <span class="sec-meta mono">stelnote-api</span>
+  </div>
+  <article class="card" id="api">
+    <div class="card-head">
+      <h3 class="card-title">스텔노트 팬 API <span class="badge ok">MIT</span></h3>
+      <p class="card-sub">카페 공지·생방 상태·곡 목록·채팅 화력을 돌려주는 공개 GET API · <a href="https://github.com/panda-lror7l/stelnote-api" target="_blank" rel="noopener">github.com/panda-lror7l/stelnote-api ↗</a></p>
+    </div>
+    <div class="card-body">
+      <h4 class="blk no"><i aria-hidden="true"></i>받지도 저장하지도 않아요</h4>
+      <ul class="nolist">
+        <li><b>계정 · 로그인 · 쿠키 · API 키</b> — 없어요. 누구나 주소만으로 부를 수 있고, 요청 본문으로 개인정보를 받지 않아요.</li>
+        <li><b>요청자 IP · 계정 · 쿠키 조회</b> — 서비스 코드는 요청한 사람이 누구인지 읽거나 저장하지 않아요.</li>
+        <li><b>광고 · 추적</b> — 없어요.</li>
+      </ul>
+
+      <h4 class="blk yes"><i aria-hidden="true"></i>읽는 공개 데이터</h4>
+      <ul class="dlist">
+        <li><b>네이버 카페 공개 글</b> 스텔라이브 멤버 게시판 14곳의 공개 게시글 (설립자 강지 게시판은 카페에 없어 빠져요). 회원 전용 글은 본문을 읽지 못해 잠금 안내(<code>previewLocked: true</code>)만 돌려줘요.</li>
+        <li><b>치지직 공개 채널 API</b> 생방송 상태·제목·카테고리·시청자 수·시작 시각</li>
+        <li><b>StelLight</b> 공개 일정 API (MIT 라이선스 오픈소스 팬 프로젝트 <a href="https://github.com/doras/stellight-api" target="_blank" rel="noopener" style="color:var(--dim);text-decoration:underline;text-underline-offset:2px">doras/stellight-api</a>) — 오늘(KST) 일정만 씀</li>
+        <li><b>스텔노트 공개 곡 목록</b> 원곡 20곡 · 커버 57곡</li>
+      </ul>
+
+      <h4 class="blk yes"><i aria-hidden="true"></i>응답에 담는 것</h4>
+      <p class="txt">공개 글 제목·링크·시각·본문 앞부분(180자, 최신 8건)·방송 예정 시각·휴방 여부, 멤버 생방 상태, 곡 목록, 그리고 클립봇이 <b>숫자로만</b> 센 실시간 채팅 화력(원문 없음)이에요. 응답은 요청 주소별로 호스팅 캐시에 잠깐 담아 두고 써요.</p>
+      <div class="cache">
+        <div class="cache-item"><code>/api/status</code><b>45초</b></div>
+        <div class="cache-item"><code>/api/live/chat-stats</code><b>20초</b></div>
+        <div class="cache-item"><code>/api/notices</code><b>45초</b></div>
+        <div class="cache-item"><code>/api/songs</code><b>1시간</b></div>
+        <div class="cache-item"><code>/api/members</code><b>1일</b></div>
+        <div class="cache-item"><code>StelLight 일정</code><b>2분</b></div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ============ 04 삭제·문의 ============ -->
+  <div class="sec-head">
+    <h2 class="sec-title">04 · 삭제 · 문의</h2>
+    <span class="sec-meta">내 기록 지우기</span>
+  </div>
+  <article class="card" id="delete">
+    <div class="card-body" style="padding-top:12px">
+      <h4 class="blk no"><i aria-hidden="true"></i>명령어로 바로 지우기</h4>
+      <ul class="dlist">
+        <li><b>알림 봇 — <code>/공지 해제</code></b> 그 채널의 알림 구독과 봇이 만든 웹훅을 지워요. <code>/봇 공지받기 수신:받지 않기</code>를 고르면 봇 공지 수신만 꺼요. 봇을 서버에서 추방하면 그 채널의 웹훅이 사라지고, 구독은 다음 확인 때 자동으로 정리돼요.</li>
+        <li><b>클립 봇 — <code>/하이라이트 끄기</code></b> 그 서버의 하이라이트 구독을 지워요. <code>/봇 공지받기 알림:받지 않기</code>로 봇 공지 수신만 끌 수 있어요. 봇을 추방하면 그 서버 설정이 자동으로 삭제돼요.</li>
+      </ul>
+
+      <h4 class="blk perm"><i aria-hidden="true"></i>제보 · 남은 기록 삭제 요청</h4>
+      <p class="txt"><code>/제보</code>로 보낸 내용과 처리 기록, 또는 남아 있는 서버 설정을 지우고 싶으면 아래 메일로 <b>제보 번호(<code>R-1001</code>…) 또는 보낸 디스코드 사용자 이름</b>을 알려 주세요. 제보 표와 제보함 기록을 지워 드려요.</p>
+      <div class="basebox">
+        <span class="k mono">MAIL</span>
+        <code id="mailAddr">contact@yongji.is-a.dev</code>
+        <button type="button" class="copy-btn" id="btnCopyMail" aria-label="문의 이메일 주소 복사">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+          <span>복사</span>
+        </button>
+      </div>
+
+      <h4 class="blk no"><i aria-hidden="true"></i>얼마나 보관하나요</h4>
+      <p class="txt">별도 회원 탈퇴 절차는 없고, 서비스 운영에 필요한 동안만 보관해요. 스냅샷·세션·변동 기록은 최근 것만 남기고 오래된 것부터 자동으로 덮어써요(글 ID 300개 · 세션 400개 · 변동 기록 50~100건, 제보 1분 제한은 60초 뒤 자동 만료).</p>
+    </div>
+  </article>
+
+  <!-- ============ 05 라이선스 ============ -->
+  <div class="sec-head">
+    <h2 class="sec-title">05 · 라이선스</h2>
+    <span class="sec-meta">저장소 LICENSE 기준</span>
+  </div>
+  <article class="card" id="license">
+    <div class="card-body" style="padding-top:12px">
+      <ul class="lic">
+        <li>
+          <div class="lic-top"><span class="lic-name"><code>stelnote-api</code></span><span class="badge ok">MIT</span></div>
+          MIT License · Copyright (c) 2026 panda-lror7l — 사용·복사·수정·병합·배포·판매가 가능하고, 저작권과 허가 고지를 함께 넣어야 해요.
+        </li>
+        <li>
+          <div class="lic-top"><span class="lic-name"><code>stelnote-bot</code></span><span class="badge warn">커스텀 소스 라이선스</span></div>
+          Panda-LrOr7l Custom Source License — 비상업·개인 목적의 사용·복사·수정·병합만 허용해요. 출판과 상업적 이용은 원작자의 사전 서면 허가가 필요하고, 비상업적으로 배포할 때는 원작자 <b>panda-lror7l</b> · 원본 저장소 주소 · 라이선스 전문을 그대로 표시해야 해요. OSI가 승인한 오픈소스 라이선스가 아니에요.
+        </li>
+        <li>
+          <div class="lic-top"><span class="lic-name"><code>stelnote-clip-bot</code></span><span class="badge mute">라이선스 파일 없음</span></div>
+          저장소에 LICENSE 파일이 따로 없어요. 코드는 공개돼 있지만 별도 라이선스가 없는 코드는 원작자(panda-lror7l)의 권리가 그대로 유지돼요 — 복사·재배포는 원작자의 허락을 받아 주세요.
+        </li>
+        <li>
+          <div class="lic-top"><span class="lic-name">스텔라이브 · 멤버 · StelLight 등 제3자 콘텐츠</span><span class="badge mute">각 권리자</span></div>
+          이름·프로필·일정·음원·영상·아트워크의 모든 권리는 해당 권리자에게 있고, 위 라이선스는 저장소의 코드에만 적용돼요. 알림 카드에 곁들이는 오늘 일정은 StelLight 공개 API를 쓰며 출처를 표기해요.
+        </li>
+      </ul>
+      <p class="disclaimer">스텔노트(StelNote)는 스텔라이브(STELLIVE) 및 각 원작자와 공식적인 관련이 없는 비공식 팬 프로젝트예요. 이 안내는 2026-12-25 기준으로 공개 저장소 <a href="https://github.com/panda-lror7l/stelnote-bot" target="_blank" rel="noopener">stelnote-bot</a> · <a href="https://github.com/panda-lror7l/stelnote-clip-bot" target="_blank" rel="noopener">stelnote-clip-bot</a> · <a href="https://github.com/panda-lror7l/stelnote-api" target="_blank" rel="noopener">stelnote-api</a>의 코드·README·LICENSE를 직접 확인해 작성했어요. 코드가 바뀌면 이 안내도 따라 고쳐요.</p>
+    </div>
+  </article>
+
+  <footer class="foot">
+    <span>스텔노트는 스텔라이브와 관계없는 비공식 팬 프로젝트예요 · 개인 제작</span>
+    <span class="links">
+      <a href="/status/">상태판</a>
+      <a href="/bots/">봇 설치 가이드</a>
+      <a href="/api-docs/">API 문서</a>
+      <a href="/json/">JSON 도구</a>
+      <a href="/time/">타임스탬프</a>
+      <a href="/">yongji.is-a.dev</a>
+    </span>
+  </footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var btn = document.getElementById("btnCopyMail");
+  var addr = document.getElementById("mailAddr");
+  if (!btn || !addr) return;
+  var timer = null;
+  function reset(){
+    btn.classList.remove("done");
+    var lbl = btn.querySelector("span");
+    if (lbl) lbl.textContent = "복사";
+  }
+  function done(){
+    btn.classList.add("done");
+    var lbl = btn.querySelector("span");
+    if (lbl) lbl.textContent = "복사됨";
+    clearTimeout(timer);
+    timer = setTimeout(reset, 1500);
+  }
+  btn.addEventListener("click", function(){
+    var text = addr.textContent;
+    function fallback(){
+      try {
+        var helper = document.createElement("textarea");
+        helper.value = text;
+        helper.setAttribute("readonly", "");
+        helper.style.position = "fixed";
+        helper.style.opacity = "0";
+        document.body.appendChild(helper);
+        helper.select();
+        var ok = document.execCommand("copy");
+        document.body.removeChild(helper);
+        if (ok) done();
+      } catch (e) {}
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else {
+      fallback();
+    }
+  });
+})();
+</script>
+</body>
+</html>
