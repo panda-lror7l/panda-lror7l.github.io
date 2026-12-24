@@ -210,6 +210,86 @@
   .svc[data-state="fail"] .badge{color:var(--bad);border-color:rgba(248,113,113,.32);background:rgba(248,113,113,.09)}
   .lat{font-size:12px;color:var(--dim);white-space:nowrap}
 
+  /* suite nav */
+  .suite{border-top:1px solid var(--line-2)}
+  .suite-in{display:flex;align-items:center;gap:4px;height:34px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+  .suite-in::-webkit-scrollbar{display:none}
+  .suite-in a{
+    flex:none;display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:7px;
+    font-size:11.5px;color:var(--mute);letter-spacing:.01em;transition:color .15s,background .15s;
+  }
+  .suite-in a:hover{color:var(--dim)}
+  .suite-in a[aria-current="page"]{color:var(--fg);background:rgba(255,255,255,.06)}
+
+  /* maintenance banner */
+  .banner{
+    display:flex;align-items:flex-start;gap:11px;margin-bottom:16px;padding:13px 15px;
+    border:1px solid rgba(240,180,41,.32);border-radius:14px;
+    background:linear-gradient(180deg,rgba(240,180,41,.11),rgba(240,180,41,.04));
+  }
+  .banner[hidden]{display:none}
+  .banner-ico{
+    flex:none;width:26px;height:26px;display:grid;place-items:center;margin-top:1px;border-radius:8px;
+    background:rgba(240,180,41,.16);color:var(--warn);
+  }
+  .banner-ico svg{width:15px;height:15px}
+  .banner-body{flex:1;min-width:0}
+  .banner-title{font-size:13.5px;font-weight:600;color:#f6d27a;letter-spacing:-.01em;line-height:1.4}
+  .banner-msg{margin-top:2px;font-size:12.5px;color:var(--dim);line-height:1.55}
+  .banner-scope{margin-top:4px;font-size:11px;color:var(--mute)}
+
+  /* history charts */
+  .charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .chart{
+    border:1px solid var(--line);border-radius:14px;padding:13px 14px 11px;min-width:0;
+    background:linear-gradient(180deg,#0c0c10 0%,#0a0a0d 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.04);
+  }
+  .chart-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+  .chart-name{font-size:12.5px;font-weight:600;letter-spacing:-.01em;color:var(--fg)}
+  .chart-last{font-size:11px;color:var(--dim);white-space:nowrap}
+  .chart-svg{display:block;width:100%;height:46px;margin-top:9px}
+  .chart-empty{
+    display:flex;align-items:center;justify-content:center;height:46px;margin-top:9px;
+    border-radius:8px;background:rgba(255,255,255,.02);font-size:11px;color:var(--mute);
+  }
+  .chart-foot{margin-top:7px;font-size:10.5px;color:var(--mute);display:flex;flex-wrap:wrap;gap:2px 10px}
+  .chart-foot b{font-weight:600;color:var(--dim);font-family:var(--mono)}
+
+  /* benchmark */
+  .bench{
+    border:1px solid var(--line);border-radius:16px;overflow:hidden;
+    background:linear-gradient(180deg,#0c0c10 0%,#0a0a0d 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.04);
+  }
+  .bench-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 15px;border-bottom:1px solid var(--line-2)}
+  .bench-title{font-size:13px;font-weight:600;letter-spacing:-.01em}
+  .bench-sub{margin-top:1px;font-size:11.5px;color:var(--mute);line-height:1.5}
+  .run-btn{
+    flex:none;display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px;
+    border:1px solid var(--line);border-radius:9px;background:rgba(255,255,255,.035);
+    font-size:12.5px;color:var(--fg);font-weight:500;
+    transition:border-color .16s,background .16s,transform .1s,opacity .16s;
+  }
+  .run-btn:hover:not(:disabled){border-color:var(--line-hi);background:rgba(255,255,255,.07)}
+  .run-btn:active:not(:disabled){transform:scale(.97)}
+  .run-btn:disabled{opacity:.6;cursor:default}
+  .run-btn.busy svg{animation:spin .9s linear infinite}
+  .run-btn svg{width:13px;height:13px}
+  .bench-list{padding:4px 0}
+  .bench-row{padding:8px 15px;display:grid;gap:5px}
+  .bench-row + .bench-row{border-top:1px solid var(--line-2)}
+  .bench-top{display:flex;align-items:baseline;justify-content:space-between;gap:2px 10px;flex-wrap:wrap}
+  .bench-path{font-size:11.5px;color:#c9c9d3;overflow-wrap:anywhere;transition:color .15s}
+  .bench-path:hover{color:#fff}
+  .bench-nums{font-size:11px;color:var(--dim);white-space:nowrap}
+  .bench-row[data-state="fail"] .bench-nums{color:#d99a9a}
+  .bench-track{height:5px;border-radius:999px;background:rgba(255,255,255,.055);overflow:hidden}
+  .bench-fill{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,rgba(62,207,142,.55),var(--ok));transition:width .35s cubic-bezier(.22,.61,.36,1)}
+  .bench-row[data-state="run"] .bench-fill{background:rgba(255,255,255,.25);width:35%}
+  .bench-row[data-state="fail"] .bench-fill{background:var(--bad);opacity:.7}
+  .bench-note{padding:10px 15px 13px;font-size:11px;color:var(--mute);line-height:1.55;border-top:1px solid var(--line-2)}
+
   /* method */
   .method{
     border:1px solid var(--line);border-radius:16px;padding:15px 17px;
@@ -245,6 +325,10 @@
     .svc-desc{font-size:12px}
     .refresh span{display:none}
     .refresh{padding:0 9px}
+    .charts{grid-template-columns:1fr}
+    .bench-head{padding:12px}
+    .bench-row{padding:9px 12px}
+    .bench-note{padding:9px 12px 12px}
   }
   @media (prefers-reduced-motion:reduce){
     *{animation:none !important;transition:none !important}
@@ -265,6 +349,14 @@
       <span>새로고침</span>
     </button>
   </div>
+  <nav class="suite" aria-label="개발 도구">
+    <div class="wrap suite-in">
+      <a href="/status/" aria-current="page">상태</a>
+      <a href="/bots/">봇</a>
+      <a href="/api-docs/">API 문서</a>
+      <a href="/json/">JSON 도구</a>
+    </div>
+  </nav>
 </header>
 
 <main class="wrap">
@@ -272,6 +364,15 @@
     <h1>스텔노트 서비스 상태</h1>
     <p class="lead">공개 봇과 API, 웹이 지금 응답하는지 이 브라우저에서 직접 확인해요.</p>
   </div>
+
+  <section class="banner" id="maintBanner" role="status" aria-live="polite" hidden>
+    <span class="banner-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.3 2.3-2.4-2.4 2.3-2.3Z"/></svg></span>
+    <div class="banner-body">
+      <p class="banner-title">일부 서비스가 점검 중이에요</p>
+      <p class="banner-msg" id="maintMsg"></p>
+      <p class="banner-scope mono" id="maintScope" hidden></p>
+    </div>
+  </section>
 
   <section class="summary" id="summary" data-state="pending" aria-label="전체 상태">
     <span class="big-dot" aria-hidden="true"></span>
@@ -362,6 +463,31 @@
   </ul>
 
   <div class="sec-head">
+    <h2 class="sec-title">응답 시간 기록</h2>
+    <span class="sec-meta mono">LAST 30 · THIS BROWSER</span>
+  </div>
+  <section class="charts" id="charts" aria-label="서비스별 응답 시간 기록"></section>
+
+  <div class="sec-head">
+    <h2 class="sec-title">API 벤치마크</h2>
+    <span class="sec-meta mono">STELNOTE-API · 6 ENDPOINTS</span>
+  </div>
+  <section class="bench" aria-label="API 엔드포인트 응답 시간 벤치마크">
+    <div class="bench-head">
+      <div>
+        <p class="bench-title">엔드포인트별 응답 시간</p>
+        <p class="bench-sub">버튼을 누르면 공개 엔드포인트를 차례로 호출해 시간·HTTP 코드·크기를 재요.</p>
+      </div>
+      <button type="button" class="run-btn" id="benchRun">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        <span id="benchRunLabel">측정</span>
+      </button>
+    </div>
+    <ul class="bench-list" id="benchList"></ul>
+    <p class="bench-note" id="benchNote">아직 측정하지 않았어요. 측정은 이 브라우저에서 직접 요청을 보내고, 응답은 Cloudflare 캐시에서 나올 수 있어요.</p>
+  </section>
+
+  <div class="sec-head">
     <h2 class="sec-title">측정 방식</h2>
   </div>
   <section class="method" aria-label="측정 방식">
@@ -371,6 +497,9 @@
       <li><strong>스텔노트 알림 봇</strong>의 <code>/health</code>는 응답에 CORS 헤더가 없어 브라우저가 본문을 읽지 못해요. 그래서 <strong>연결 여부와 응답 시간만</strong> 확인하고, 응답 코드가 오류인지까지는 이 페이지에서 구분하지 못해요.</li>
       <li><strong>자동클립 수집 봇</strong>은 스텔노트 API의 실시간 채팅 통계(<code>/api/live/chat-stats</code>)를 통해 응답 여부를 확인해요. 이 응답은 최대 20초 동안 캐시돼요.</li>
       <li>응답이 <strong>2,000ms</strong>를 넘으면 ‘지연’으로 표시하고, 응답이 없거나 상태 확인에 실패하면 ‘확인 불가’로 표시해요.</li>
+      <li><strong>응답 시간 기록</strong>은 이 브라우저의 <code>localStorage</code>에 서비스마다 최근 30회까지 쌓이고, 다른 기기와는 공유되지 않아요.</li>
+      <li><strong>API 벤치마크</strong>는 버튼을 누를 때만 공개 엔드포인트를 차례로 호출해 응답 시간·HTTP 코드·응답 크기를 재요. 응답은 Cloudflare 캐시에서 나올 수 있어요.</li>
+      <li>API가 점검 중 상태(<code>maintenance</code>)를 응답에 담아 보내면 페이지 맨 위에 안내 배너가 나타나요. 평소에는 숨겨져 있어요.</li>
     </ul>
   </section>
 
@@ -378,8 +507,10 @@
     <span>스텔노트는 스텔라이브와 관계없는 비공식 팬 프로젝트예요 · 개인 제작</span>
     <span class="links">
       <a href="https://yongji.is-a.dev/stelnote/" target="_blank" rel="noopener">스텔노트</a>
-      <a href="https://stelnote-api.stelnote.workers.dev/" target="_blank" rel="noopener">API 문서</a>
-      <a href="/" >yongji.is-a.dev</a>
+      <a href="/bots/">봇 설치 가이드</a>
+      <a href="/api-docs/">API 문서</a>
+      <a href="/json/">JSON 도구</a>
+      <a href="/">yongji.is-a.dev</a>
     </span>
   </footer>
 </main>
@@ -394,8 +525,20 @@
   var SLOW_MS = 2000;
   var TIMEOUT_MS = 12000;
   var AUTO_MS = 60000;
+  var HISTORY_KEY = "yn.status.history.v1";
+  var HISTORY_MAX = 30;
+  var DEFAULT_MAINT_MSG = "일부 기능이 점검 중이에요. 잠시 뒤 다시 이용해 주세요.";
 
   var BADGE = { pending: "확인 중", ok: "정상", slow: "지연", fail: "확인 불가" };
+  var CHART_META = { api: "스텔노트 API", notify: "스텔노트 알림 봇", clip: "자동클립 수집 봇", web: "스텔노트 웹" };
+  var BENCH_ENDPOINTS = [
+    { path: "/api" },
+    { path: "/api/members" },
+    { path: "/api/status" },
+    { path: "/api/songs?limit=5" },
+    { path: "/api/notices?limit=3" },
+    { path: "/api/live/chat-stats" }
+  ];
 
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 
@@ -430,11 +573,12 @@
       var body = null;
       try { body = await res.json(); } catch (e) {}
       var ms = performance.now() - t0;
+      var maint = parseMaintenance(body);
       if (res.ok && body && body.ok === true) {
         var ver = body.version ? " · v" + String(body.version) : "";
-        return { ok: true, ms: ms, note: "응답 JSON 확인 · HTTP " + res.status + ver };
+        return { ok: true, ms: ms, note: "응답 JSON 확인 · HTTP " + res.status + ver, maintenance: maint };
       }
-      return { ok: false, ms: ms, note: res.ok ? "응답 형식이 예상과 달라요" : "HTTP " + res.status + " 응답" };
+      return { ok: false, ms: ms, note: res.ok ? "응답 형식이 예상과 달라요" : "HTTP " + res.status + " 응답", maintenance: maint };
     } catch (e) {
       return { ok: false, ms: null, note: isAbort(e) ? "응답 시간이 너무 길어요" : "요청을 보내지 못했어요" };
     } finally { s.done(); }
@@ -513,8 +657,292 @@
     els.lat.textContent = result.ms == null ? "—" : fmtMs(result.ms);
     els.note.textContent = result.note;
     results[def.id] = { state: state, ms: result.ms };
+    if (def.id === "api") applyMaintenance(result.maintenance || null);
+    pushHistory(def.id, result.ms);
+    renderCharts();
     updateSummary();
   }
+
+  /* ---- maintenance banner ---- */
+  function parseMaintenance(body){
+    if (!body || typeof body !== "object") return null;
+    var m = body.maintenance;
+    if (!m) return null;
+    if (m === true) return { message: DEFAULT_MAINT_MSG, scope: "" };
+    if (typeof m !== "object") return null;
+    var msg = typeof m.message === "string" && m.message.trim() ? m.message.trim() : "";
+    var scopes = [];
+    var active = m.active === true || m.maintenance === true || m.all === true;
+    if (Array.isArray(m.features) && m.features.length) active = true;
+    if (m.locked && typeof m.locked === "object") {
+      var keys = Object.keys(m.locked);
+      if (keys.length) {
+        active = true;
+        scopes = scopes.concat(keys);
+        if (!msg && m.locked[keys[0]] && m.locked[keys[0]].message) msg = String(m.locked[keys[0]].message);
+      }
+    }
+    if (m.bots && typeof m.bots === "object") {
+      ["stelnote", "clip", "all"].forEach(function(scope){
+        var obj = m.bots[scope];
+        if (!obj || typeof obj !== "object") return;
+        var names = Object.keys(obj);
+        if (!names.length) return;
+        active = true;
+        names.forEach(function(name){
+          scopes.push((scope === "all" ? "" : scope + " · ") + name);
+        });
+        if (!msg && obj[names[0]] && obj[names[0]].message) msg = String(obj[names[0]].message);
+      });
+    }
+    if (!active) return null;
+    return { message: msg || DEFAULT_MAINT_MSG, scope: scopes.join(", ") };
+  }
+
+  function applyMaintenance(m){
+    var banner = document.getElementById("maintBanner");
+    if (!banner) return;
+    if (!m) { banner.hidden = true; return; }
+    document.getElementById("maintMsg").textContent = m.message || DEFAULT_MAINT_MSG;
+    var scopeEl = document.getElementById("maintScope");
+    if (m.scope) {
+      scopeEl.textContent = "점검 범위 · " + m.scope;
+      scopeEl.hidden = false;
+    } else {
+      scopeEl.hidden = true;
+      scopeEl.textContent = "";
+    }
+    banner.hidden = false;
+  }
+
+  /* ---- latency history ---- */
+  function loadHistory(){
+    var base = { api: [], notify: [], clip: [], web: [] };
+    try {
+      var raw = localStorage.getItem(HISTORY_KEY);
+      if (!raw) return base;
+      var parsed = JSON.parse(raw);
+      Object.keys(base).forEach(function(k){
+        if (parsed && Array.isArray(parsed[k])) {
+          base[k] = parsed[k].filter(function(v){ return typeof v === "number" && isFinite(v) && v >= 0; }).slice(-HISTORY_MAX);
+        }
+      });
+    } catch (e) {}
+    return base;
+  }
+  var latencyHistory = loadHistory();
+
+  function saveHistory(){
+    try { localStorage.setItem(HISTORY_KEY, JSON.stringify(latencyHistory)); } catch (e) {}
+  }
+
+  function pushHistory(id, ms){
+    if (ms == null || !isFinite(ms)) return;
+    if (!latencyHistory[id]) latencyHistory[id] = [];
+    latencyHistory[id].push(Math.round(ms));
+    if (latencyHistory[id].length > HISTORY_MAX) latencyHistory[id] = latencyHistory[id].slice(-HISTORY_MAX);
+    saveHistory();
+  }
+
+  function renderCharts(){
+    var host = document.getElementById("charts");
+    if (!host) return;
+    var NS = "http://www.w3.org/2000/svg";
+    var W = 240, H = 46, PAD = 4;
+    host.textContent = "";
+    Object.keys(CHART_META).forEach(function(id){
+      var arr = latencyHistory[id] || [];
+      var card = document.createElement("div");
+      card.className = "chart";
+      card.setAttribute("data-id", id);
+      var head = document.createElement("div");
+      head.className = "chart-head";
+      var name = document.createElement("span");
+      name.className = "chart-name";
+      name.textContent = CHART_META[id];
+      var last = document.createElement("span");
+      last.className = "chart-last mono";
+      last.textContent = arr.length ? fmtMs(arr[arr.length - 1]) : "—";
+      head.appendChild(name); head.appendChild(last);
+      card.appendChild(head);
+      if (!arr.length) {
+        var empty = document.createElement("div");
+        empty.className = "chart-empty";
+        empty.textContent = "측정하면 여기에 기록돼요";
+        card.appendChild(empty);
+      } else {
+        var min = Math.min.apply(null, arr), max = Math.max.apply(null, arr);
+        var lo = min, hi = max;
+        if (hi === lo) { var pad = Math.max(1, lo * 0.1); hi = lo + pad; lo = Math.max(0, lo - pad); }
+        var svg = document.createElementNS(NS, "svg");
+        svg.setAttribute("class", "chart-svg");
+        svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+        svg.setAttribute("preserveAspectRatio", "none");
+        svg.setAttribute("role", "img");
+        svg.setAttribute("aria-label", CHART_META[id] + " 최근 " + arr.length + "회 응답 시간 · 최소 " + min + "ms · 최대 " + max + "ms");
+        function px(i){ return arr.length === 1 ? W / 2 : PAD + (i * (W - PAD * 2)) / (arr.length - 1); }
+        function py(v){ return (H - PAD) - ((v - lo) / (hi - lo)) * (H - PAD * 2); }
+        var base = document.createElementNS(NS, "line");
+        base.setAttribute("x1", 0); base.setAttribute("x2", W);
+        base.setAttribute("y1", H - 0.5); base.setAttribute("y2", H - 0.5);
+        base.setAttribute("stroke", "rgba(255,255,255,.07)");
+        base.setAttribute("stroke-width", "1");
+        base.setAttribute("vector-effect", "non-scaling-stroke");
+        svg.appendChild(base);
+        if (arr.length > 1) {
+          var pts = arr.map(function(v, i){ return px(i).toFixed(2) + "," + py(v).toFixed(2); }).join(" ");
+          var area = document.createElementNS(NS, "polygon");
+          area.setAttribute("points", px(0).toFixed(2) + "," + H + " " + pts + " " + px(arr.length - 1).toFixed(2) + "," + H);
+          area.setAttribute("fill", "rgba(62,207,142,.10)");
+          svg.appendChild(area);
+          var poly = document.createElementNS(NS, "polyline");
+          poly.setAttribute("points", pts);
+          poly.setAttribute("fill", "none");
+          poly.setAttribute("stroke", "#3ecf8e");
+          poly.setAttribute("stroke-width", "1.6");
+          poly.setAttribute("stroke-linejoin", "round");
+          poly.setAttribute("stroke-linecap", "round");
+          poly.setAttribute("vector-effect", "non-scaling-stroke");
+          svg.appendChild(poly);
+        }
+        var dot = document.createElementNS(NS, "circle");
+        dot.setAttribute("cx", px(arr.length - 1).toFixed(2));
+        dot.setAttribute("cy", py(arr[arr.length - 1]).toFixed(2));
+        dot.setAttribute("r", "2.2");
+        dot.setAttribute("fill", "#3ecf8e");
+        svg.appendChild(dot);
+        card.appendChild(svg);
+      }
+      var foot = document.createElement("div");
+      foot.className = "chart-foot mono";
+      if (arr.length) {
+        var sum = arr.reduce(function(a, b){ return a + b; }, 0);
+        var avg = Math.round(sum / arr.length);
+        function addStat(label, val){
+          var s = document.createElement("span");
+          s.textContent = label + " ";
+          var b = document.createElement("b");
+          b.textContent = val;
+          s.appendChild(b);
+          foot.appendChild(s);
+        }
+        addStat("최소", min + " ms");
+        addStat("평균", avg + " ms");
+        addStat("최대", max + " ms");
+        addStat("기록", arr.length + "/" + HISTORY_MAX);
+      } else {
+        foot.textContent = "기록 0/" + HISTORY_MAX;
+      }
+      card.appendChild(foot);
+      host.appendChild(card);
+    });
+  }
+
+  /* ---- endpoint benchmark ---- */
+  var benchListEl = document.getElementById("benchList");
+  var benchRunBtn = document.getElementById("benchRun");
+  var benchRunLabel = document.getElementById("benchRunLabel");
+  var benchNoteEl = document.getElementById("benchNote");
+  var benchRows = {};
+  var benchRunning = false;
+
+  function fmtBytes(b){
+    if (b == null) return "—";
+    if (b < 1024) return b + " B";
+    return (b / 1024).toFixed(1) + " KB";
+  }
+
+  function buildBenchList(){
+    benchListEl.textContent = "";
+    benchRows = {};
+    BENCH_ENDPOINTS.forEach(function(ep){
+      var li = document.createElement("li");
+      li.className = "bench-row";
+      li.setAttribute("data-path", ep.path);
+      li.setAttribute("data-state", "idle");
+      var top = document.createElement("div");
+      top.className = "bench-top";
+      var a = document.createElement("a");
+      a.className = "bench-path mono";
+      a.href = API_BASE + ep.path;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.textContent = ep.path;
+      var nums = document.createElement("span");
+      nums.className = "bench-nums mono";
+      nums.textContent = "—";
+      top.appendChild(a); top.appendChild(nums);
+      var track = document.createElement("div");
+      track.className = "bench-track";
+      var fill = document.createElement("span");
+      fill.className = "bench-fill";
+      track.appendChild(fill);
+      li.appendChild(top); li.appendChild(track);
+      benchListEl.appendChild(li);
+      benchRows[ep.path] = { li: li, nums: nums, fill: fill };
+    });
+  }
+
+  function setBenchRow(ep, state, text, pct){
+    var row = benchRows[ep.path];
+    if (!row) return;
+    row.li.setAttribute("data-state", state);
+    row.nums.textContent = text;
+    if (pct != null) row.fill.style.width = pct + "%";
+  }
+
+  async function benchOne(ep){
+    var s = makeSignal();
+    var t0 = performance.now();
+    try {
+      var res = await fetch(API_BASE + ep.path, { cache: "no-store", signal: s.signal });
+      var buf = await res.arrayBuffer();
+      var ms = performance.now() - t0;
+      return { ok: res.ok, status: res.status, ms: ms, bytes: buf.byteLength };
+    } catch (e) {
+      return { ok: false, status: 0, ms: null, bytes: null, error: isAbort(e) ? "timeout" : "network" };
+    } finally { s.done(); }
+  }
+
+  async function runBench(){
+    if (benchRunning) return;
+    benchRunning = true;
+    benchRunBtn.disabled = true;
+    benchRunBtn.classList.add("busy");
+    benchRunLabel.textContent = "측정 중";
+    benchNoteEl.textContent = "엔드포인트를 차례로 호출하고 있어요…";
+    var out = [];
+    for (var i = 0; i < BENCH_ENDPOINTS.length; i++) {
+      var ep = BENCH_ENDPOINTS[i];
+      setBenchRow(ep, "run", "측정 중…", null);
+      var r = await benchOne(ep);
+      out.push({ ep: ep, r: r });
+      if (r.ms == null) {
+        setBenchRow(ep, "fail", r.error === "timeout" ? "응답 시간 초과" : "요청 실패", 100);
+      } else {
+        setBenchRow(ep, r.ok ? "ok" : "fail", fmtMs(r.ms) + " · HTTP " + r.status + " · " + fmtBytes(r.bytes), null);
+      }
+    }
+    var maxMs = 0;
+    out.forEach(function(o){ if (o.r.ms != null && o.r.ms > maxMs) maxMs = o.r.ms; });
+    if (maxMs <= 0) maxMs = 1;
+    out.forEach(function(o){
+      if (o.r.ms == null) return;
+      var pct = Math.max(2, Math.min(100, Math.round((o.r.ms / maxMs) * 100)));
+      o.r.pct = pct;
+      setBenchRow(o.ep, o.r.ok ? "ok" : "fail", fmtMs(o.r.ms) + " · HTTP " + o.r.status + " · " + fmtBytes(o.r.bytes), pct);
+    });
+    var okCount = out.filter(function(o){ return o.r.ok; }).length;
+    benchNoteEl.textContent = "측정 " + timeText(new Date()) + " · " + okCount + "/" + BENCH_ENDPOINTS.length + "개 정상 응답 · 막대는 가장 느린 응답 대비 비율이에요. 응답은 Cloudflare 캐시에서 나올 수 있어요.";
+    benchRunning = false;
+    benchRunBtn.disabled = false;
+    benchRunBtn.classList.remove("busy");
+    benchRunLabel.textContent = "다시 측정";
+  }
+
+  benchRunBtn.addEventListener("click", runBench);
+  buildBenchList();
+  renderCharts();
 
   function updateSummary(){
     var counts = { ok: 0, slow: 0, fail: 0, pending: 0 };

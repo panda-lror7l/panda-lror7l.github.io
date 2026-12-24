@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>스텔노트 공개 봇 — 카페·생방 알림, 자동클립 수집</title>
+<meta name="description" content="스텔노트 공개 디스코드 봇 2종의 초대 링크와 설치 가이드. 카페 공지·생방 알림 봇과 채팅 화력 자동클립 수집 봇을 소개하는 비공식 팬 프로젝트예요.">
+<meta name="author" content="panda-lror7l">
+<meta name="theme-color" content="#09090b">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="스텔노트 공개 봇">
+<meta property="og:description" content="카페 공지·생방 알림 봇과 자동클립 수집 봇의 초대 링크·명령어·설치 가이드">
+<meta property="og:url" content="https://yongji.is-a.dev/bots/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://yongji.is-a.dev/bots/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309090b'/%3E%3Crect x='.75' y='.75' width='62.5' height='62.5' rx='13.4' fill='none' stroke='%23ffffff' stroke-opacity='.16' stroke-width='1.5'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%233ecf8e'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#09090b;
+    --panel:#0c0c10;
+    --panel-2:#101016;
+    --line:rgba(255,255,255,.08);
+    --line-2:rgba(255,255,255,.05);
+    --line-hi:rgba(255,255,255,.18);
+    --fg:#ededf0;
+    --dim:#a1a1aa;
+    --mute:#71717a;
+    --ok:#3ecf8e;
+    --warn:#f0b429;
+    --bad:#f87171;
+    --radius:14px;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Helvetica,Arial,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR","Liberation Sans",system-ui,sans-serif;
+    color-scheme:dark;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  html,body{margin:0;padding:0}
+  body{
+    min-height:100vh;
+    min-height:100dvh;
+    background:var(--bg);
+    color:var(--fg);
+    font-family:var(--sans);
+    font-size:15px;
+    line-height:1.65;
+    letter-spacing:-.011em;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    word-break:keep-all;
+    overflow-wrap:break-word;
+    overflow-x:hidden;
+  }
+  ::selection{background:rgba(255,255,255,.16);color:#fff}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+  h1,h2,h3,p,ul,ol{margin:0}
+  ul,ol{padding:0;list-style:none}
+  .mono{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:0}
+  :focus-visible{outline:1px solid rgba(255,255,255,.55);outline-offset:2px;border-radius:8px}
+
+  .backdrop{position:fixed;inset:0;z-index:0;pointer-events:none}
+  .backdrop .ambient{position:absolute;inset:0;background:radial-gradient(900px 460px at 50% -6%,rgba(255,255,255,.055),transparent 72%)}
+  .backdrop .grid{
+    position:absolute;inset:0;
+    background-image:linear-gradient(to right,rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.028) 1px,transparent 1px);
+    background-size:56px 56px;
+    -webkit-mask-image:radial-gradient(120% 78% at 50% 0%,#000 20%,transparent 82%);
+    mask-image:radial-gradient(120% 78% at 50% 0%,#000 20%,transparent 82%);
+  }
+
+  /* topbar */
+  .topbar{
+    position:sticky;top:0;z-index:40;
+    background:rgba(9,9,11,.86);
+    -webkit-backdrop-filter:saturate(180%) blur(14px);
+    backdrop-filter:saturate(180%) blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .wrap{width:min(760px,calc(100% - 32px));margin:0 auto}
+  .bar{height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{display:flex;align-items:center;gap:9px;min-width:0}
+  .brand-mark{
+    width:22px;height:22px;flex:none;display:grid;place-items:center;border-radius:6px;
+    background:linear-gradient(160deg,#fafafa,#cfcfd6);color:#09090b;
+    font-size:12px;font-weight:700;letter-spacing:-.02em;
+    box-shadow:inset 0 0 0 1px rgba(0,0,0,.26),0 1px 2px rgba(0,0,0,.5);
+  }
+  .brand-text{font-family:var(--mono);font-size:13px;color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brand-text .slash{color:var(--mute);margin:0 2px}
+  .brand-text .dim{color:var(--dim)}
+  .bar-link{
+    flex:none;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px;
+    border:1px solid var(--line);border-radius:8px;font-size:12px;color:var(--dim);
+    transition:border-color .16s,color .16s,background .16s;
+  }
+  .bar-link:hover{color:var(--fg);border-color:var(--line-hi);background:rgba(255,255,255,.05)}
+  .bar-link svg{width:13px;height:13px}
+
+  /* suite nav */
+  .suite{border-top:1px solid var(--line-2)}
+  .suite-in{display:flex;align-items:center;gap:4px;height:34px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+  .suite-in::-webkit-scrollbar{display:none}
+  .suite-in a{
+    flex:none;display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:7px;
+    font-size:11.5px;color:var(--mute);letter-spacing:.01em;transition:color .15s,background .15s;
+  }
+  .suite-in a:hover{color:var(--dim)}
+  .suite-in a[aria-current="page"]{color:var(--fg);background:rgba(255,255,255,.06)}
+
+  main{position:relative;z-index:1;padding:30px 0 46px}
+  .page-head{margin-bottom:18px}
+  h1{font-size:clamp(22px,4.6vw,28px);font-weight:600;letter-spacing:-.03em;line-height:1.25}
+  .lead{margin-top:7px;font-size:13.5px;color:var(--dim);max-width:56ch;text-wrap:pretty}
+
+  .notice{
+    display:flex;align-items:flex-start;gap:10px;padding:12px 14px;margin-bottom:18px;
+    border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.02);
+    font-size:12px;line-height:1.6;color:var(--dim);
+  }
+  .notice svg{flex:none;width:15px;height:15px;margin-top:3px;color:var(--mute)}
+  .notice strong{color:#d4d4d8;font-weight:600}
+  .notice code{font-family:var(--mono);font-size:11px;color:#c9c9d3;background:rgba(255,255,255,.05);padding:1px 4px;border-radius:4px}
+
+  /* bot card */
+  .bot{
+    position:relative;overflow:hidden;
+    border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;
+    background:linear-gradient(180deg,#101015 0%,#0b0b0e 100%);
+    box-shadow:0 24px 60px -32px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.05);
+  }
+  .bot + .bot{margin-top:14px}
+  .bot::before{
+    content:"";position:absolute;inset:0 0 auto 0;height:130px;pointer-events:none;
+    background:radial-gradient(300px 120px at 14% 0%,rgba(255,255,255,.055),transparent 70%);
+  }
+  .bot > *{position:relative}
+  .bot-head{display:flex;align-items:flex-start;gap:12px}
+  .bot-mark{
+    flex:none;width:36px;height:36px;display:grid;place-items:center;border-radius:10px;
+    border:1px solid var(--line);background:rgba(255,255,255,.035);color:var(--fg);
+  }
+  .bot-mark svg{width:18px;height:18px}
+  .bot-mark.clip{color:var(--warn)}
+  .bot-titles{min-width:0;flex:1}
+  .bot-name{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+  .bot h2{font-size:17px;font-weight:600;letter-spacing:-.02em;line-height:1.35}
+  .chip{
+    display:inline-flex;align-items:center;height:20px;padding:0 7px;
+    border:1px solid var(--line);border-radius:6px;background:rgba(255,255,255,.03);
+    font-size:10.5px;color:var(--mute);letter-spacing:.01em;white-space:nowrap;
+  }
+  .bot-sub{margin-top:2px;font-size:12.5px;color:var(--dim);line-height:1.55}
+
+  .actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 13px;
+    border-radius:9px;font-size:12.5px;font-weight:600;letter-spacing:-.01em;
+    transition:transform .1s,border-color .16s,background .16s,filter .16s;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn .arr{font-size:11px;opacity:.75;font-weight:400}
+  .btn.primary{
+    background:linear-gradient(180deg,#fafafa,#dcdce2);color:#09090b;
+    box-shadow:inset 0 0 0 1px rgba(0,0,0,.18),0 2px 8px rgba(0,0,0,.4);
+  }
+  .btn.primary:hover{filter:brightness(1.05)}
+  .btn.ghost{border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--dim);font-weight:500}
+  .btn.ghost:hover{color:var(--fg);border-color:var(--line-hi);background:rgba(255,255,255,.055)}
+
+  .bot-sec{margin-top:18px}
+  .sub-h{
+    display:flex;align-items:center;gap:8px;margin-bottom:8px;
+    font-size:10.5px;font-weight:600;letter-spacing:.12em;color:var(--mute);text-transform:uppercase;
+  }
+  .sub-h::after{content:"";height:1px;flex:1;background:var(--line-2)}
+  .feat{display:grid;gap:6px}
+  .feat li{position:relative;padding-left:13px;font-size:12.5px;line-height:1.65;color:var(--dim)}
+  .feat li::before{content:"";position:absolute;left:0;top:.72em;width:4px;height:4px;border-radius:50%;background:var(--mute)}
+  .feat strong{color:#d4d4d8;font-weight:600}
+  .feat code{font-family:var(--mono);font-size:11px;color:#c9c9d3;background:rgba(255,255,255,.05);padding:1px 4px;border-radius:4px}
+
+  .cmds{border:1px solid var(--line-2);border-radius:12px;overflow:hidden;background:rgba(255,255,255,.014)}
+  .cmd{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:8px 11px}
+  .cmd + .cmd{border-top:1px solid var(--line-2)}
+  .cmd code{
+    flex:none;font-family:var(--mono);font-size:11.5px;color:#e3e3ea;white-space:nowrap;
+    background:rgba(255,255,255,.05);border:1px solid var(--line-2);padding:1px 6px;border-radius:5px;
+  }
+  .cmd p{flex:1;min-width:170px;font-size:12px;line-height:1.55;color:var(--dim)}
+
+  .perms{display:flex;flex-wrap:wrap;gap:6px}
+  .perm{
+    display:inline-flex;align-items:center;gap:6px;height:25px;padding:0 9px;
+    border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.025);
+    font-size:11.5px;color:var(--dim);white-space:nowrap;
+  }
+  .perm i{width:5px;height:5px;border-radius:50%;background:var(--ok);flex:none}
+  .perm-note{margin-top:7px;font-size:11.5px;color:var(--mute);line-height:1.55}
+  .perm-note code{font-family:var(--mono);font-size:10.5px;color:#c9c9d3;background:rgba(255,255,255,.05);padding:1px 4px;border-radius:4px}
+
+  .steps{display:grid;gap:7px;counter-reset:st}
+  .steps li{position:relative;padding-left:24px;font-size:12.5px;line-height:1.6;color:var(--dim);counter-increment:st}
+  .steps li::before{
+    content:counter(st);position:absolute;left:0;top:.12em;
+    width:17px;height:17px;display:grid;place-items:center;border-radius:50%;
+    border:1px solid var(--line);background:rgba(255,255,255,.035);
+    font-family:var(--mono);font-size:10px;color:var(--dim);
+  }
+  .steps code{font-family:var(--mono);font-size:11px;color:#c9c9d3;background:rgba(255,255,255,.05);padding:1px 4px;border-radius:4px}
+
+  .bot-foot{
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;
+    margin-top:16px;padding-top:12px;border-top:1px solid var(--line-2);
+    font-size:11px;color:var(--mute);
+  }
+  .bot-foot a{color:var(--dim);transition:color .15s}
+  .bot-foot a:hover{color:#fff}
+  .bot-foot .links{display:flex;flex-wrap:wrap;gap:12px}
+
+  /* status strip */
+  .strip{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    margin-top:14px;padding:13px 15px;border:1px solid var(--line);border-radius:14px;
+    background:rgba(255,255,255,.02);transition:border-color .16s,background .16s;
+  }
+  .strip:hover{border-color:var(--line-hi);background:rgba(255,255,255,.035)}
+  .strip-l{display:flex;align-items:center;gap:10px;min-width:0}
+  .strip-dot{width:8px;height:8px;flex:none;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(62,207,142,.13)}
+  .strip-title{display:block;font-size:12.5px;font-weight:600;letter-spacing:-.01em}
+  .strip-sub{display:block;margin-top:1px;font-size:11px;color:var(--mute);line-height:1.5}
+  .strip-arrow{flex:none;font-size:12px;color:var(--mute)}
+
+  .foot{
+    margin-top:26px;padding-top:16px;border-top:1px solid var(--line-2);
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;
+    font-size:11px;line-height:1.6;color:var(--mute);
+  }
+  .foot .links{display:flex;flex-wrap:wrap;gap:14px}
+  .foot a{transition:color .15s}
+  .foot a:hover{color:var(--dim)}
+
+  @media (max-width:430px){
+    .wrap{width:calc(100% - 24px)}
+    main{padding-top:22px}
+    .bot{padding:15px 14px 14px}
+    .bar-link span{display:none}
+    .bar-link{padding:0 8px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important}
+  }
+</style>
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"><div class="ambient"></div><div class="grid"></div></div>
+
+<header class="topbar">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="yongji.is-a.dev 홈">
+      <span class="brand-mark" aria-hidden="true">Y</span>
+      <span class="brand-text">yongji<span class="dim">.is-a.dev</span><span class="slash">/</span>bots</span>
+    </a>
+    <a class="bar-link" href="/status/" aria-label="서비스 상태판">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-6 4 12 2.5-6h5"/></svg>
+      <span>상태판</span>
+    </a>
+  </div>
+  <nav class="suite" aria-label="개발 도구">
+    <div class="wrap suite-in">
+      <a href="/status/">상태</a>
+      <a href="/bots/" aria-current="page">봇</a>
+      <a href="/api-docs/">API 문서</a>
+      <a href="/json/">JSON 도구</a>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <h1>스텔노트 공개 봇</h1>
+    <p class="lead">카페 공지·생방 알림 봇과 채팅 화력 자동클립 수집 봇, 두 가지 디스코드 봇의 초대 링크와 설치 방법을 모았어요.</p>
+  </div>
+
+  <div class="notice" role="note">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+    <p>두 봇 모두 <strong>스텔라이브와 관계없는 비공식 팬 프로젝트</strong>예요. 초대 링크에는 필요한 권한만 담겨 있고, 명령어는 디스코드에서 <code>/</code>로 실행해요. 같은 서버에 둘 다 초대해도 돼요.</p>
+  </div>
+
+  <!-- ============ 스텔노트 알림 봇 ============ -->
+  <article class="bot" id="notify">
+    <header class="bot-head">
+      <span class="bot-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6Z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>
+      </span>
+      <div class="bot-titles">
+        <div class="bot-name">
+          <h2>스텔노트 알림 봇</h2>
+          <span class="chip">카페 공지 · 생방 알림</span>
+        </div>
+        <p class="bot-sub">네이버 카페 새 공지와 치지직 생방송 시작을 디스코드 채널로 알려 줘요.</p>
+      </div>
+    </header>
+
+    <div class="actions">
+      <a class="btn primary" href="https://discord.com/oauth2/authorize?client_id=1581669770468524074&amp;permissions=536890368&amp;scope=bot+applications.commands" target="_blank" rel="noopener">봇 초대하기 <span class="arr" aria-hidden="true">↗</span></a>
+      <a class="btn ghost" href="https://stelnote-bot.stelnote.workers.dev/guide" target="_blank" rel="noopener">3단계 세팅 가이드 <span class="arr" aria-hidden="true">↗</span></a>
+      <a class="btn ghost" href="https://github.com/panda-lror7l/stelnote-bot" target="_blank" rel="noopener">GitHub <span class="arr" aria-hidden="true">↗</span></a>
+    </div>
+
+    <div class="bot-sec">
+      <h3 class="sub-h">무엇을 하나요</h3>
+      <ul class="feat">
+        <li>새 카페 글이 올라오면 지정한 채널에 <strong>웹훅 카드</strong>로 알려요 — 제목, 본문 앞부분(180자), 방송 예정 시각과 휴방 여부를 배너 한 줄에 담아요.</li>
+        <li>치지직에서 <strong>생방송이 시작</strong>되면 같은 채널로 알려요.</li>
+        <li>채널마다 <strong>멤버·종류</strong>(전체 · 카페 공지만 · 방송 시작만)·<strong>중요만</strong>·<strong>멘션</strong>(@everyone · @here · 서버장 · 역할)·<strong>무음</strong>을 고를 수 있어요.</li>
+        <li><code>/상태</code>로 지금 방송 중인 멤버, 오늘 방종·휴방·일정 공지를 한 번에 볼 수 있어요.</li>
+        <li>1분마다 새 글과 새 생방송을 확인하고, 같은 글은 두 번 알리지 않아요. 서버 채팅은 읽지 않고 지정한 채널에만 보내요.</li>
+      </ul>
+    </div>
+
+    <div class="bot-sec">
+      <h3 class="sub-h">명령어</h3>
+      <div class="cmds">
+        <div class="cmd"><code>/공지 설정</code><p>알림 받을 채널과 멤버·종류·멘션·무음을 정해요 (채널에 웹훅을 자동으로 만들어요)</p></div>
+        <div class="cmd"><code>/공지 보기</code><p>지금 올라온 최신 카페 공지를 바로 확인해요</p></div>
+        <div class="cmd"><code>/공지 해제</code><p>그 채널의 알림을 꺼요</p></div>
+        <div class="cmd"><code>/공지 목록</code><p>이 서버에 걸린 알림과 대상 멤버·종류를 확인해요</p></div>
+        <div class="cmd"><code>/공지 테스트</code><p>설정한 채널로 예시 알림을 한 번 보내 봐요</p></div>
+        <div class="cmd"><code>/상태</code><p>생방·방종·휴방·일정 공지를 한 번에 봐요</p></div>
+        <div class="cmd"><code>/대시보드</code><p>봇이 지금 잘 돌고 있는지 한 장으로 확인해요</p></div>
+        <div class="cmd"><code>/봇 공지받기</code><p>봇 업데이트·운영 공지를 받을 채널과 멘션을 정해요</p></div>
+        <div class="cmd"><code>/제보</code> <code>/제보확인</code><p>버그·건의·문의를 보내고 처리 상태를 확인해요</p></div>
+        <div class="cmd"><code>/도움말</code><p>명령어 안내와 세팅 가이드 버튼을 열어요</p></div>
+      </div>
+    </div>
+
+    <div class="bot-sec">
+      <h3 class="sub-h">필요한 권한</h3>
+      <div class="perms">
+        <span class="perm"><i></i>웹훅 관리</span>
+        <span class="perm"><i></i>채널 보기</span>
+        <span class="perm"><i></i>메시지 보내기</span>
+        <span class="perm"><i></i>링크 임베드</span>
+      </div>
+      <p class="perm-note">초대 링크에 이 네 가지 권한만 들어 있어요. 웹훅 관리는 <code>/공지 설정</code>에서 채널 웹훅을 만들 때 쓰고, 다른 권한은 요청하지 않아요.</p>
+    </div>
+
+    <div class="bot-sec">
+      <h3 class="sub-h">설치 순서</h3>
+      <ol class="steps">
+        <li><strong>봇 초대하기</strong>로 서버에 추가하고 권한 네 가지를 확인해요.</li>
+        <li><code>/공지 설정</code>에서 알림 받을 채널과 멤버·종류·멘션·무음을 골라요.</li>
+        <li><code>/공지 테스트</code>로 예시 알림을 확인하고, <code>/봇 공지받기</code>로 봇 소식도 받아 봐요.</li>
+      </ol>
+    </div>
+
+    <div class="bot-foot">
+      <span>스텔노트 · 비공식 팬 프로젝트</span>
+      <span class="links">
+        <a href="https://stelnote-bot.stelnote.workers.dev/guide" target="_blank" rel="noopener">세팅 가이드 ↗</a>
+        <a href="https://github.com/panda-lror7l/stelnote-bot" target="_blank" rel="noopener">소스 코드 ↗</a>
+      </span>
+    </div>
+  </article>
+
+  <!-- ============ 자동클립 수집 봇 ============ -->
+  <article class="bot" id="clip">
+    <header class="bot-head">
+      <span class="bot-mark clip" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg>
+      </span>
+      <div class="bot-titles">
+        <div class="bot-name">
+          <h2>자동클립 수집 봇</h2>
+          <span class="chip">하이라이트 · 채팅 화력</span>
+        </div>
+        <p class="bot-sub">생방 중 채팅이 터진 순간과 방종 뒤 다시보기 하이라이트 시점을 디스코드로 알려 줘요.</p>
+      </div>
+    </header>
+
+    <div class="actions">
+      <a class="btn primary" href="https://discord.com/oauth2/authorize?client_id=1581793070502912093&amp;scope=bot%20applications.commands&amp;permissions=11264" target="_blank" rel="noopener">봇 초대하기 <span class="arr" aria-hidden="true">↗</span></a>
+      <a class="btn ghost" href="https://github.com/panda-lror7l/stelnote-clip-bot" target="_blank" rel="noopener">GitHub <span class="arr" aria-hidden="true">↗</span></a>
+    </div>
+
+    <div class="bot-sec">
+      <h3 class="sub-h">무엇을 하나요</h3>
+      <ul class="feat">
+        <li>생방 중 채팅 화력이 확 올라가면 그 자리에서 <strong>실시간 알림</strong>을 보내요 — 급등 · ? 몰림 · 활발 세 갈래로 판단하고, 같은 방송은 5분에 한 번 알려요.</li>
+        <li>방송이 끝나고 다시보기가 올라오면 <strong>하이라이트 TOP 5</strong>를 시점 링크로 보내고, 방송 전체 화력은 14칸 스파크라인으로 요약해요.</li>
+        <li><strong>[🎬 그 시점 바로 열기]</strong> 버튼으로 다시보기를 그 초부터 재생하고, <strong>[📋 타임라인 복사]</strong>로 타임라인 글을 복사할 수 있어요.</li>
+        <li>서버마다 <strong>멤버·알림 방식</strong>(실시간 + 방종 요약 · 실시간 · 방종 직후 · 방종 직후 + 아침 · 아침 요약)·<strong>민감도</strong>(보통 · 민감 · 조용)·<strong>멘션</strong>·<strong>야간 방해금지</strong> 시간대를 고를 수 있어요.</li>
+        <li>최근 20초 채팅에서 <strong>인기 단어 3개</strong>를 뽑아 알림에 함께 보여 줘요.</li>
+      </ul>
+    </div>
+
+    <div class="bot-sec">
+      <h3 class="sub-h">명령어</h3>
+      <div class="cmds">
+        <div class="cmd"><code>/하이라이트 설정</code><p>알림 받을 채널·멤버·알림 방식·민감도·멘션을 정해요 (서버 관리 권한 필요)</p></div>
+        <div class="cmd"><code>/하이라이트 보기</code><p>최근 하이라이트를 시점 링크로 봐요 (최신순 · 화력순)</p></div>
+        <div class="cmd"><code>/하이라이트 상태</code><p>감시 중인 멤버와 방송 중인 멤버를 확인해요</p></div>
+        <div class="cmd"><code>/하이라이트 내설정</code><p>이 서버의 현재 설정을 한 장으로 보여 줘요</p></div>
+        <div class="cmd"><code>/하이라이트 방해금지</code><p>KST 기준으로 실시간 알림을 조용히 건너뛸 시간대를 정해요</p></div>
+        <div class="cmd"><code>/하이라이트 끄기</code><p>이 서버의 하이라이트 구독을 꺼요</p></div>
+        <div class="cmd"><code>/대시보드</code><p>수집기·치지직 연결·가동 시간을 한 장으로 봐요</p></div>
+        <div class="cmd"><code>/봇 공지받기</code><p>봇 공지 수신 여부와 공지 채널·멘션을 정해요 (서버 관리 권한 필요)</p></div>
+        <div class="cmd"><code>/제보</code><p>버그·건의·문의를 보내요</p></div>
+      </div>
+    </div>
+
+    <div class="bot-sec">
+      <h3 class="sub-h">필요한 권한</h3>
+      <div class="perms">
+        <span class="perm"><i></i>채널 보기</span>
+        <span class="perm"><i></i>메시지 보내기</span>
+        <span class="perm"><i></i>링크 임베드</span>
+      </div>
+      <p class="perm-note">초대 링크에 이 세 가지 권한만 들어 있어요. 웹훅 관리 같은 추가 권한은 요청하지 않아요.</p>
+    </div>
+
+    <div class="bot-sec">
+      <h3 class="sub-h">설치 순서</h3>
+      <ol class="steps">
+        <li><strong>봇 초대하기</strong>로 서버에 추가해요.</li>
+        <li><code>/하이라이트 설정</code>에서 알림 채널과 멤버, 알림 방식을 골라요. (서버 관리 권한 필요)</li>
+        <li><code>/하이라이트 상태</code>와 <code>/대시보드</code>로 잘 돌고 있는지 확인해요.</li>
+      </ol>
+    </div>
+
+    <div class="bot-foot">
+      <span>스텔노트 · 비공식 팬 프로젝트</span>
+      <span class="links">
+        <a href="https://github.com/panda-lror7l/stelnote-clip-bot" target="_blank" rel="noopener">소스 코드 ↗</a>
+      </span>
+    </div>
+  </article>
+
+  <a class="strip" href="/status/">
+    <span class="strip-l">
+      <span class="strip-dot" aria-hidden="true"></span>
+      <span>
+        <span class="strip-title">실시간 상태가 궁금하다면</span>
+        <span class="strip-sub">상태판에서 공개 봇 2종과 API, 웹의 응답 상태를 확인할 수 있어요.</span>
+      </span>
+    </span>
+    <span class="strip-arrow" aria-hidden="true">/status/ →</span>
+  </a>
+
+  <footer class="foot">
+    <span>스텔노트는 스텔라이브와 관계없는 비공식 팬 프로젝트예요 · 개인 제작</span>
+    <span class="links">
+      <a href="https://yongji.is-a.dev/stelnote/" target="_blank" rel="noopener">스텔노트</a>
+      <a href="/status/">상태판</a>
+      <a href="/api-docs/">API 문서</a>
+      <a href="/json/">JSON 도구</a>
+      <a href="/">yongji.is-a.dev</a>
+    </span>
+  </footer>
+</main>
+</body>
+</html>
