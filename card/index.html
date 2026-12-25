@@ -321,6 +321,9 @@
       copyLink: "Copy link",
       copiedLink: "Link copied",
       emailCopied: "Email copied",
+      copyAria: "Copy email address",
+      mailAria: "Send mail",
+      copyLinkAria: "Copy card link",
       footNote: "Fan tools are unofficial and not affiliated with STELIVE."
     },
     kr: {
@@ -339,6 +342,9 @@
       copyLink: "링크 복사",
       copiedLink: "링크 복사됨",
       emailCopied: "이메일 복사됨",
+      copyAria: "이메일 주소 복사",
+      mailAria: "메일 보내기",
+      copyLinkAria: "명함 주소 복사",
       footNote: "팬 도구는 스텔라이브와 관계없는 비공식 프로젝트입니다."
     }
   };
@@ -377,6 +383,9 @@
     btnKr.setAttribute("aria-pressed", lang === "kr" ? "true" : "false");
     copyEmailLabel.textContent = emailState === "copied" ? t("copied") : t("copy");
     if (!copyLinkBtn.classList.contains("busy")) copyLinkLabel.textContent = t("copyLink");
+    copyEmailBtn.setAttribute("aria-label", t("copyAria"));
+    if (mailSend) mailSend.setAttribute("aria-label", t("mailAria"));
+    copyLinkBtn.setAttribute("aria-label", t("copyLinkAria"));
   }
 
   function setLang(next){
