@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>변경 기록 — 스텔노트 · 공개 봇 · API · 사이트</title>
+<meta name="description" content="스텔노트와 공개 디스코드 봇 2종, 스텔노트 API, yongji.is-a.dev 사이트의 최근 업데이트를 실제 GitHub 커밋 기준으로 모은 변경 기록이에요.">
+<meta name="author" content="panda-lror7l">
+<meta name="theme-color" content="#09090b">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="변경 기록">
+<meta property="og:description" content="스텔노트 · 공개 봇 · API · 사이트의 최근 업데이트 — 실제 커밋 기준">
+<meta property="og:url" content="https://yongji.is-a.dev/changelog/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://yongji.is-a.dev/changelog/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309090b'/%3E%3Crect x='.75' y='.75' width='62.5' height='62.5' rx='13.4' fill='none' stroke='%23ffffff' stroke-opacity='.16' stroke-width='1.5'/%3E%3Cpath d='M23 45V19h9.9c5.5 0 8.9 2.7 8.9 7.4s-3.4 7.6-8.9 7.6H28.6V45Zm5.6-15.3h3.6c2.5 0 3.9-1.1 3.9-3.2s-1.4-3.2-3.9-3.2h-3.6Z' fill='%23ededf0'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#09090b;--panel:#0c0c10;--panel-2:#101016;
+    --line:rgba(255,255,255,.08);--line-2:rgba(255,255,255,.05);--line-hi:rgba(255,255,255,.18);
+    --fg:#ededf0;--dim:#a1a1aa;--mute:#71717a;
+    --ok:#3ecf8e;--warn:#f0b429;--bad:#f87171;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Helvetica,Arial,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR","Liberation Sans",system-ui,sans-serif;
+    color-scheme:dark;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  html,body{margin:0;padding:0}
+  body{
+    min-height:100vh;min-height:100dvh;background:var(--bg);color:var(--fg);
+    font-family:var(--sans);font-size:15px;line-height:1.65;letter-spacing:-.011em;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+    word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;
+  }
+  ::selection{background:rgba(255,255,255,.16);color:#fff}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+  h1,h2,h3,p{margin:0}
+  .mono{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:0}
+  .dim{color:var(--mute)}
+  :focus-visible{outline:1px solid rgba(255,255,255,.55);outline-offset:2px;border-radius:8px}
+
+  .backdrop{position:fixed;inset:0;z-index:0;pointer-events:none}
+  .backdrop .ambient{position:absolute;inset:0;background:radial-gradient(900px 460px at 50% -6%,rgba(255,255,255,.055),transparent 72%)}
+  .backdrop .grid{
+    position:absolute;inset:0;
+    background-image:linear-gradient(to right,rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.028) 1px,transparent 1px);
+    background-size:56px 56px;
+    -webkit-mask-image:radial-gradient(120% 78% at 50% 0%,#000 20%,transparent 82%);
+    mask-image:radial-gradient(120% 78% at 50% 0%,#000 20%,transparent 82%);
+  }
+
+  .topbar{
+    position:sticky;top:0;z-index:40;background:rgba(9,9,11,.86);
+    -webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .wrap{width:min(760px,calc(100% - 32px));margin:0 auto}
+  .bar{height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{display:flex;align-items:center;gap:9px;min-width:0}
+  .brand-mark{
+    width:22px;height:22px;flex:none;display:grid;place-items:center;border-radius:6px;
+    background:linear-gradient(160deg,#fafafa,#cfcfd6);color:#09090b;
+    font-size:12px;font-weight:700;letter-spacing:-.02em;
+    box-shadow:inset 0 0 0 1px rgba(0,0,0,.26),0 1px 2px rgba(0,0,0,.5);
+  }
+  .brand-text{font-family:var(--mono);font-size:13px;color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brand-text .slash{color:var(--mute);margin:0 2px}
+  .brand-text .dim{color:var(--dim)}
+  .bar-link{
+    flex:none;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px;
+    border:1px solid var(--line);border-radius:8px;font-size:12px;color:var(--dim);
+    transition:border-color .16s,color .16s,background .16s;
+  }
+  .bar-link:hover{color:var(--fg);border-color:var(--line-hi);background:rgba(255,255,255,.05)}
+  .bar-link svg{width:13px;height:13px}
+
+  .suite{border-top:1px solid var(--line-2)}
+  .suite-in{display:flex;align-items:center;gap:4px;height:34px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+  .suite-in::-webkit-scrollbar{display:none}
+  .suite-in a{
+    flex:none;display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:7px;
+    font-size:11.5px;color:var(--mute);letter-spacing:.01em;transition:color .15s,background .15s;
+  }
+  .suite-in a:hover{color:var(--dim)}
+  .suite-in a[aria-current="page"]{color:var(--fg);background:rgba(255,255,255,.06)}
+
+  main{position:relative;z-index:1;padding:30px 0 46px}
+  .page-head{margin-bottom:12px}
+  h1{font-size:clamp(22px,4.6vw,28px);font-weight:600;letter-spacing:-.03em;line-height:1.25}
+  .lead{margin-top:7px;font-size:13.5px;color:var(--dim);max-width:58ch;text-wrap:pretty}
+
+  .filters{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .filters button{
+    display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 10px;
+    border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.02);
+    font-size:11.5px;color:var(--dim);transition:border-color .16s,color .16s,background .16s;
+  }
+  .filters button:hover{color:var(--fg);border-color:var(--line-hi)}
+  .filters button.on{color:#09090b;background:#fafafa;border-color:#fafafa;font-weight:600}
+  .filters button .n{font-family:var(--mono);font-size:10px;opacity:.6;font-weight:500}
+  .count{margin-top:8px;font-size:11px;color:var(--mute)}
+
+  .timeline{margin-top:16px}
+  .day{margin-bottom:18px}
+  .day[hidden]{display:none}
+  .day-head{display:flex;align-items:center;gap:10px;margin:0 2px 8px}
+  .day-date{font-size:12px;font-weight:600;color:var(--dim);letter-spacing:.02em;white-space:nowrap}
+  .day-line{flex:1;height:1px;background:var(--line-2)}
+  .entry{
+    padding:10px 13px;border:1px solid var(--line);border-radius:12px;
+    background:linear-gradient(180deg,#0e0e13 0%,#0a0a0d 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.03);
+  }
+  .entry[hidden]{display:none}
+  .entry + .entry{margin-top:6px}
+  .entry-tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:3px}
+  .tag{
+    display:inline-flex;align-items:center;height:18px;padding:0 6px;border-radius:5px;
+    border:1px solid var(--line);font-size:10px;font-weight:600;letter-spacing:.02em;
+    color:var(--dim);background:rgba(255,255,255,.025);
+  }
+  .tag.stelnote{color:#f0abfc;border-color:rgba(240,171,252,.28);background:rgba(240,171,252,.07)}
+  .tag.notify{color:#3ecf8e;border-color:rgba(62,207,142,.28);background:rgba(62,207,142,.07)}
+  .tag.clip{color:#f0b429;border-color:rgba(240,180,41,.28);background:rgba(240,180,41,.07)}
+  .tag.api{color:#7ee8fa;border-color:rgba(126,232,250,.26);background:rgba(126,232,250,.06)}
+  .tag.site{color:#b7a0ff;border-color:rgba(183,160,255,.28);background:rgba(183,160,255,.07)}
+  .entry-text{font-size:12.5px;line-height:1.6;color:var(--dim)}
+  .entry-text code{font-family:var(--mono);font-size:11px;color:#c9c9d3;background:rgba(255,255,255,.05);padding:1px 4px;border-radius:4px;overflow-wrap:anywhere}
+  .shas{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+  .sha{
+    display:inline-flex;align-items:center;height:20px;padding:0 6px;border-radius:6px;
+    border:1px solid var(--line-2);background:rgba(255,255,255,.02);
+    font-size:10px;color:var(--mute);white-space:nowrap;transition:color .15s,border-color .15s,background .15s;
+  }
+  .sha:hover{color:var(--fg);border-color:var(--line-hi);background:rgba(255,255,255,.05)}
+
+  .note-box{
+    display:flex;align-items:flex-start;gap:9px;margin-top:20px;padding:11px 13px;
+    border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.02);
+    font-size:11.5px;line-height:1.65;color:var(--mute);
+  }
+  .note-box svg{flex:none;width:14px;height:14px;margin-top:3px;color:var(--dim)}
+  .note-box a{color:var(--dim);text-decoration:underline;text-underline-offset:2px}
+  .note-box a:hover{color:#fff}
+  .note-box code{font-family:var(--mono);font-size:10.5px;color:#c9c9d3;background:rgba(255,255,255,.05);padding:1px 4px;border-radius:4px}
+
+  .foot{
+    margin-top:26px;padding-top:16px;border-top:1px solid var(--line-2);
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;
+    font-size:11px;line-height:1.6;color:var(--mute);
+  }
+  .foot .links{display:flex;flex-wrap:wrap;gap:10px 14px}
+  .foot a{transition:color .15s}
+  .foot a:hover{color:var(--dim)}
+
+  @media (max-width:430px){
+    .wrap{width:calc(100% - 24px)}
+    main{padding-top:22px}
+    .bar-link span{display:none}
+    .bar-link{padding:0 8px}
+    .entry{padding:10px 11px}
+    .suite-in{gap:2px}
+    .suite-in a{padding:0 7px;font-size:11px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important}
+  }
+</style>
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"><div class="ambient"></div><div class="grid"></div></div>
+
+<header class="topbar">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="yongji.is-a.dev 홈">
+      <span class="brand-mark" aria-hidden="true">Y</span>
+      <span class="brand-text">yongji<span class="dim">.is-a.dev</span><span class="slash">/</span>changelog</span>
+    </a>
+    <a class="bar-link" href="/status/" aria-label="서비스 상태판">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-6 4 12 2.5-6h5"/></svg>
+      <span>상태판</span>
+    </a>
+  </div>
+  <nav class="suite" aria-label="개발 도구">
+    <div class="wrap suite-in">
+      <a href="/status/">상태</a>
+      <a href="/bots/">봇</a>
+      <a href="/api-docs/">API 문서</a>
+      <a href="/changelog/" aria-current="page">변경 기록</a>
+      <a href="/faq/">FAQ</a>
+      <a href="/contact/">문의</a>
+      <a href="/privacy/">개인정보</a>
+      <a href="/dns/">DNS</a>
+      <a href="/json/">JSON 도구</a>
+      <a href="/time/">타임스탬프</a>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <h1>변경 기록</h1>
+    <p class="lead">스텔노트와 공개 봇 2종, 스텔노트 API, 이 사이트의 최근 업데이트를 실제 GitHub 커밋 기준으로 모았어요.</p>
+  </div>
+
+  <div class="filters" role="group" aria-label="프로젝트로 거르기">
+    <button type="button" class="on" data-filter="all" aria-pressed="true">전체 <span class="n">48</span></button>
+    <button type="button" data-filter="stelnote" aria-pressed="false">스텔노트</button>
+    <button type="button" data-filter="notify" aria-pressed="false">알림 봇</button>
+    <button type="button" data-filter="clip" aria-pressed="false">클립 봇</button>
+    <button type="button" data-filter="api" aria-pressed="false">API</button>
+    <button type="button" data-filter="site" aria-pressed="false">사이트</button>
+  </div>
+  <p class="count mono" id="count" aria-live="polite">48개 업데이트 · 2026.12.13 – 2026.12.25</p>
+
+  <div class="timeline" id="timeline">
+    <section class="day" data-day>
+      <div class="day-head"><h2 class="day-date mono">2026.12.25</h2><span class="day-line" aria-hidden="true"></span></div>
+      <div class="day-list">
+      <article class="entry" data-cat="site">
+        <div class="entry-body">
+          <div class="entry-tags"><span class="tag site">사이트</span></div>
+          <p class="entry-text">contact 이메일 난독화 — 평문 노출을 없애고 JS로 주소를 조립해 복사·mailto 연결</p>
+          <div class="shas"><a class="sha mono" href="https://github.com/panda-lror7l/panda-lror7l.github.io/commit/a3ae462" target="_blank" rel="noopener" title="panda-lror7l.github.io · a3ae462"> a3ae462 ↗</a></div>
+        </div>
+      </article>
+      <article class="entry" data-cat="site">
+        <div class="entry-body">
+          <div class="entry-tags"><span class="tag site">사이트</span></div>
+          <p class="entry-text">404 페이지 · <code>/.well-known/security.txt</code> · <code>/contact/</code> 문의 페이지 · 상태판에 메일 도메인 인증 카드</p>
+          <div class="shas"><a class="sha mono" href="https://github.com/panda-lror7l/panda-lror7l.github.io/commit/ab3ce8d" target="_blank" rel="noopener" title="panda-lror7l.github.io · ab3ce8d"> ab3ce8d ↗</a></div>
+        </div>
+      </article>
+      <article class="entry" data-cat="notify api">
+        <div class="entry-body">
+          <div class="entry-tags"><span class="tag notify">알림 봇</span><span class="tag api">API</span></div>
+          <p class="entry-text">카페 공지 본문 미리보기 3,500자 · 줄바꿈 유지 <span class="dim">(캐시 preview-v5)</span></p>
+          <div class="shas"><a class="sha mono" href="https://github.com/panda-lror7l/stelnote-bot/commit/be1ccaa" target="_blank" rel="noopener" title="stelnote-bot · be1ccaa"> be1ccaa ↗</a><a class="sha mono" href="https://github.com/panda-lror7l/stelnote-api/commit/97eb5e9" target="_blank" rel="noopener" title="stelnote-api · 97eb5e9"> 97eb5e9 ↗</a></div>
+        </div>
+      </article>
+      <article class="entry" data-cat="site">
+        <div class="entry-body">
+          <div class="entry-tags"><span class="tag site">사이트</span></div>
+          <p class="entry-text">클립 봇 초대 권한 19456으로 통일 — 메시지 관리 빼고 링크 임베드, 개인정보 페이지 권한 표기 일치</p>
+          <div class="shas"><a class="sha mono" href="https://github.com/panda-lror7l/panda-lror7l.github.io/commit/b4d3c74" target="_blank" rel="noopener" title="panda-lror7l.github.io · b4d3c74"> b4d3c74 ↗</a></div>
+        </div>
+      </article>
+      <article class="entry" data-cat="site">
+        <div class="entry-body">
+          <div class="entry-tags"><span class="tag site">사이트</span></div>
+          <p class="entry-text"><code>/time/</code> 타임스탬프 변환기 · <code>/privacy/</code> 개인정보·라이선스 안내 신설</p>
+          <div class="shas"><a class="sha mono" href="https://github.com/panda-lror7l/panda-lror7l.github.io/commit/ea0d7e2" target="_blank" rel="noopener" title="panda-lror7l.github.io · ea0d7e2"> ea0d7e2 ↗</a></div>
+        </div>
+      </article>
+      <article class="entry" data-cat="notify api">
+        <div class="entry-body">
+          <div class="entry-tags"><span class="tag notify">알림 봇</span><span class="tag api">API</span></div>
+          <p class="entry-text">공개 점검 요약 <code>GET /api/maintenance</code> · <code>/api</code> 색인에 점검 상태 필드 추가</p>
+          <div class="shas"><a class="sha mono" href="https://github.com/panda-lror7l/stelnote-bot/commit/f9e08e9" target="_blank" rel="noopener" title="stelnote-bot · f9e08e9"> f9e08e9 ↗</a><a class="sha mono" href="https://github.com/panda-lror7l/stelnote-api/commit/f46cb50" target="_blank" rel="noopener" title="stelnote-api · f46cb50"> f46cb50 ↗</a></div>
+        </div>
+      </article>
+      <article class="entry" data-cat="site">
+        <div class="entry-body">
+          <div class="entry-tags"><span class="tag site">사이트</span></div>
+          <p class="entry-text"><code>/status/</code> 상태판 · <code>/bots</code> · <code>/api-docs</code> · <code>/json</code> 도구 신설 — 응답 기록 · API 벤치마크 · 점검 배너</p>
+          <div class="shas"><a class="sha mono" href="https://github.com/panda-lror7l/panda-lror7l.github.io/commit/8949a85" target="_blank" rel="noopener" title="panda-lror7l.github.io · 8949a85"> 8949a85 ↗</a><a class="sha mono" href="https://github.com/panda-lror7l/panda-lror7l.github.io/commit/dd1791e" target="_blank" rel="noopener" title="panda-lror7l.github.io · dd1791e"> dd1791e ↗</a></div>
+        </div>
+      </article>
+      <article class="entry" data-cat="site">
+        <div class="entry-body">
+          <div class="entry-tags"><span class="tag site">사이트</span></div>
+          <p class="entry-text"><code>yongji.is-a.dev</code> 개통 · CNAME · <code>/card/</code> 미니 명함</p>
+          <div class="shas"><a class="sha mono" href="https://github.com/panda-lror7l/panda-lror7l.github.io/commit/d40c78b" target="_blank" rel="noopener" title="panda-lror7l.github.io · d40c78b"> d40c78b ↗</a><a class="sha mono" href="https://github.com/panda-lror7l/panda-lror7l.github.io/commit/3794d27" target="_blank" rel="noopener" title="panda-lror7l.github.io · 3794d27"> 3794d27 ↗</a></div>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="day" data-day>
+      <div class="day-head"><h2 class="day-date mono">2026.12.24</h2><span class="day-line" aria-hidden="true"></span></div>
+      <div class="day-list">
+      <article class="entry" data-cat="notify">
+        <div class="entry-body">
+          <div class="entry-tags"><span class="tag notify">알림 봇</span></div>
+          <p class="entry-text"><code>/공지 설정</code> 멤버 빈값 오류 수정 — 선택지에 ‘전체 (모든 멤버)’ 추가</p>
+          <div class="shas"><a class="sha mono" href="https://github.com/panda-lror7l/stelnote-bot/commit/1b7acc7" target="_blank" rel="noopener" title="stelnote-bot · 1b7acc7"> 1b7acc7 ↗</a></div>
+        </div>
+      </article>
+      <article class="entry" data-cat="notify">
+        <div class="entry-body">
+          <div class="entry-tags"><span class="tag notify">알림 봇</span></div>
+          <p class="entry-text">알림 무음 옵션 <code>/공지 설정 → 무음</code> — 끄기 · 카페 공지만 무음 · 전체 무음</p>
+          <div class="shas"><a class="sha mono" href="https://github.com/panda-lror7l/stelnote-bot/commit/091c675" target="_blank" rel="noopener" title="stelnote-bot · 091c675"> 091c675 ↗</a></div>
+        </div>
+      </article>
+      <article class="entry" data-cat="xclips">
+        <div class="entry-body">
+          <div class="entry-tags"><span class="tag xclips">사이트</span></div>
+          <p class="entry-text"><code>x-clips</code> 멤버별 클립 아카이브 사이트</p>
+          <div class="shas"><a class="sha mono" href="https://github.com/panda-lror7l/x-clips/commit/8cd6502" target="_blank" rel="noopener" title="x-clips · 8cd6502"> 8cd6502 ↗</a></div>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="day" data-day>
+      <div class="day-head"><h2 class="day-date mono">2026.12.21</h2><span class="day-line" aria-hidden="true"></span></div>
+      <div class="day-list">
+      <article class="entry" data-cat="notify clip">
+        <div class="entry-body">
+          <div class="entry-tags"><span class="tag notify">알림 봇</span><span class="tag clip">클립 봇</span></div>
+          <p class="entry-text">콘서트 기간 한정 기능 정리 — <code>/콘서트</code> 명령어와 공식 채널 감시 제거</p>
+          <div class="shas"><a class="sha mono" href="https://github.com/panda-lror7l/stelnote-bot/commit/011685b" target="_blank" rel="noopener" title="stelnote-bot · 011685b"> 011685b ↗</a><a class="sha mono" href="https://github.com/panda-lror7l/stelnote-clip-bot/commit/d449b52" target="_blank" rel="noopener" title="stelnote-clip-bot · d449b52"> d449b52 ↗</a></div>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="day" data-day>
+      <div class="day-head"><h2 class="day-date mono">2026.12.20</h2><span class="day-line" aria-hidden="true"></span></div>
+      <div class="day-list">
+      <article class="entry" data-cat="site">
+        <div class="entry-body">
+          <div class="entry-tags"><span class="tag site">사이트</span></div>
+          <p class="entry-text">메인 페이지 개발자 포트폴리오 중심 개편 — 영문 기본 · EN/KR 토글 · 기술 스택 · 아키텍처</p>
+          <div class="shas"><a class="sha mono" href="https://github.com/panda-lror7l/panda-lror7l.github.io/commit/85462a9" target="_blank" rel="noopener" title="panda-lror7l.github.io · 85462a9"> 85462a9 ↗</a></div>
+        </div>
+      </article>
+      <article class="entry" data-cat="site">
+        <div class="entry-body">
+          <div class="entry-tags"><span class="tag site">사이트</span></div>
+          <p class="entry-text">방문자 카운터 저장 실패 시 읽기 전용 폴백</p>
+          <div class="shas"><a class="sha mono" href="https://github.com/panda-lror7l/panda-lror7l.github.io/commit/165ecb2" target="_blank" rel="noopener" title="panda-lror7l.github.io · 165ecb2"> 165ecb2 ↗</a></div>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="day" data-day>
+      <div class="day-head"><h2 class="day-date mono">2026.12.19</h2><span class="day-line" aria-hidden="true"></span></div>
+      <div class="day-list">
+      <article class="entry" data-cat="notify">
+        <div class="entry-body">
+          <div class="entry-tags"><span class="tag notify">알림 봇</span></div>
+          <p class="entry-text"><code>/guide</code> 모던 다크 UI 리디자인 — 3단계 세팅 가이드</p>
+          <div class="shas"><a class="sha mono" href="https://github.com/panda-lror7l/stelnote-bot/commit/7798e09" target="_blank" rel="noopener" title="stelnote-bot · 7798e09"> 7798e09 ↗</a></div>
+        </div>
+      </article>
+      <article class="entry" data-cat="notify">
+        <div class="entry-body">
+          <div class="entry-tags"><span class="tag notify">알림 봇</span></div>
+          <p class="entry-text"><code>/제보</code> 처리 상태 <code>R-1001</code> · <code>/제보확인</code> · <code>/제보상태</code> 추가</p>
+          <div class="shas"><a class="sha mono" href="https://github.com/panda-lror7l/stelnote-bot/commit/7877027" target="_blank" rel="noopener" title="stelnote-bot · 7877027"> 7877027 ↗</a></div>
+        </div>
+      </article>
+      <article class="entry" data-cat="stel">
+        <div class="entry-body">
+          <div class="entry-tags"><span class="tag stel">스텔노트</span></div>
+          <p class="entry-text">시스템 테마 · 최애 컬러 홈 확장 · 하단 탭 스와이프 — <code>v1.7.15</code></p>
+          <div class="shas"><a class="sha mono" href="https://github.com/panda-lror7l/stelnote/commit/5ef48e4" target="_blank" rel="noopener" title="stelnote · 5ef48e4"> 5ef48e4 ↗</a></div>
+        </div>
+      </article>
+      <article class="entry" data-cat="stel">
+        <div class="entry-body">
+          <div class="entry-tags"><span class="tag stel">스텔노트</span></div>
+          <p class="entry-text">홈 상단 크리스마스 전구 줄 · 트리 · 눈송이 — <code>v1.7.14</code></p>
+          <div class="shas"><a class="sha mono" href="https://github.com/panda-lror7l/stelnote/commit/67d2bf9" target="_blank" rel="noopener" title="stelnote · 67d2bf9"> 67d2bf9 ↗</a></div>
+        </div>
+      </article>
+      <article class="entry" data-cat="notify">
+        <div class="entry-body">
+          <div class="entry-tags"><span class="tag notify">알림 봇</span></div>
+          <p class="entry-text">카페 공지 알림 배너(content)와 임베드 제목 분리 — 한 줄 요약·멘션 병합</p>
+          <div class="shas"><a class="sha mono" href="https://github.com/panda-lror7l/stelnote-bot/commit/f1acc67" target="_blank" rel="noopener" title="stelnote-bot · f1acc67"> f1acc67 ↗</a></div>
+        </div>
+      </article>
+      <article class="entry" data-cat="notify api">
+        <div class="entry-body">
+          <div class="entry-tags"><span class="tag notify">알림 봇</span><span class="tag api">API</span></div>
+          <p class="entry-text">방송 시각 정정·변경 문맥이면 바뀐 뒤 시각을 고르게 수정</p>
+          <div class="shas"><a class="sha mono" href="https://github.com/panda-lror7l/stelnote-bot/commit/b11062e" target="_blank" rel="noopener" title="stelnote-bot · b11062e"> b11062e ↗</a><a class="sha mono" href="https://github.com/panda-lror7l/stelnote-api/commit/19adcf9" target="_blank" rel="noopener" title="stelnote-api · 19adcf9"> 19adcf9 ↗</a></div>
+        </div>
+      </article>
+      <article class="entry" data-cat="notify clip">
+        <div class="entry-body">
+          <div class="entry-tags"><span class="tag notify">알림 봇</span><span class="tag clip">클립 봇</span></div>
+          <p class="entry-text">개인 봇 <code>/점검모드</code> 잠금을 공개 봇 2종에도 적용 — 봇별 잠금</p>
+          <div class="shas"><a class="sha mono" href="https://github.com/panda-lror7l/stelnote-bot/commit/a3ebb16" target="_blank" rel="noopener" title="stelnote-bot · a3ebb16"> a3ebb16 ↗</a><a class="sha mono" href="https://github.com/panda-lror7l/stelnote-clip-bot/commit/a98daab" target="_blank" rel="noopener" title="stelnote-clip-bot · a98daab"> a98daab ↗</a></div>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="day" data-day>
+      <div class="day-head"><h2 class="day-date mono">2026.12.18</h2><span class="day-line" aria-hidden="true"></span></div>
+      <div class="day-list">
+      <article class="entry" data-cat="notify">
+        <div class="entry-body">
+          <div class="entry-tags"><span class="tag notify">알림 봇</span></div>
+          <p class="entry-text">멤버 오시마크를 알림 제목·생방 알림에 붙이고 웹훅에 최신 로고·봇 이름 적용</p>
+          <div class="shas"><a class="sha mono" href="https://github.com/panda-lror7l/stelnote-bot/commit/ea3f68d" target="_blank" rel="noopener" title="stelnote-bot · ea3f68d"> ea3f68d ↗</a></div>
+        </div>
+      </article>
+      <article class="entry" data-cat="site">
+        <div class="entry-body">
+          <div class="entry-tags"><span class="tag site">사이트</span></div>
+          <p class="entry-text"><code>/me/</code> 페이지 · <code>/stats/</code> 활동 대시보드 · 방문자 배지</p>
+          <div class="shas"><a class="sha mono" href="https://github.com/panda-lror7l/panda-lror7l.github.io/commit/3eb3943" target="_blank" rel="noopener" title="panda-lror7l.github.io · 3eb3943"> 3eb3943 ↗</a><a class="sha mono" href="https://github.com/panda-lror7l/panda-lror7l.github.io/commit/1c16a7d" target="_blank" rel="noopener" title="panda-lror7l.github.io · 1c16a7d"> 1c16a7d ↗</a><a class="sha mono" href="https://github.com/panda-lror7l/panda-lror7l.github.io/commit/9d4fd40" target="_blank" rel="noopener" title="panda-lror7l.github.io · 9d4fd40"> 9d4fd40 ↗</a></div>
+        </div>
+      </article>
+      <article class="entry" data-cat="clip">
+        <div class="entry-body">
+          <div class="entry-tags"><span class="tag clip">클립 봇</span></div>
+          <p class="entry-text">다시보기 시점 원클릭 버튼 — <code>[그 시점 바로 열기]</code></p>
+          <div class="shas"><a class="sha mono" href="https://github.com/panda-lror7l/stelnote-clip-bot/commit/9db74ce" target="_blank" rel="noopener" title="stelnote-clip-bot · 9db74ce"> 9db74ce ↗</a></div>
+        </div>
+      </article>
+      <article class="entry" data-cat="stel">
+        <div class="entry-body">
+          <div class="entry-tags"><span class="tag stel">스텔노트</span></div>
+          <p class="entry-text">크리스마스 콘서트 D-Day 카운트다운 배너 — <code>v1.7.13</code></p>
+          <div class="shas"><a class="sha mono" href="https://github.com/panda-lror7l/stelnote/commit/7de8cb4" target="_blank" rel="noopener" title="stelnote · 7de8cb4"> 7de8cb4 ↗</a></div>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="day" data-day>
+      <div class="day-head"><h2 class="day-date mono">2026.12.17</h2><span class="day-line" aria-hidden="true"></span></div>
+      <div class="day-list">
+      <article class="entry" data-cat="clip">
+        <div class="entry-body">
+          <div class="entry-tags"><span class="tag clip">클립 봇</span></div>
+          <p class="entry-text">정식 출시 전 기능 9종 — 민감도 · 멘션 · 내설정 · 방해금지 · 봇 공지받기 · 정렬 · 인기 단어 · 스파크라인 · 타임라인 복사</p>
+          <div class="shas"><a class="sha mono" href="https://github.com/panda-lror7l/stelnote-clip-bot/commit/714ce06" target="_blank" rel="noopener" title="stelnote-clip-bot · 714ce06"> 714ce06 ↗</a></div>
+        </div>
+      </article>
+      <article class="entry" data-cat="notify clip">
+        <div class="entry-body">
+          <div class="entry-tags"><span class="tag notify">알림 봇</span><span class="tag clip">클립 봇</span></div>
+          <p class="entry-text">서버 변동 기록과 공개 <code>GET /api/events</code> · <code>GET /events</code></p>
+          <div class="shas"><a class="sha mono" href="https://github.com/panda-lror7l/stelnote-bot/commit/c3a4d14" target="_blank" rel="noopener" title="stelnote-bot · c3a4d14"> c3a4d14 ↗</a><a class="sha mono" href="https://github.com/panda-lror7l/stelnote-clip-bot/commit/3cf584b" target="_blank" rel="noopener" title="stelnote-clip-bot · 3cf584b"> 3cf584b ↗</a></div>
+        </div>
+      </article>
+      <article class="entry" data-cat="notify">
+        <div class="entry-body">
+          <div class="entry-tags"><span class="tag notify">알림 봇</span></div>
+          <p class="entry-text">카페 공지 알림 제목 맨 앞에 멤버 이름 · 알림 카드 간결화</p>
+          <div class="shas"><a class="sha mono" href="https://github.com/panda-lror7l/stelnote-bot/commit/d18d5db" target="_blank" rel="noopener" title="stelnote-bot · d18d5db"> d18d5db ↗</a><a class="sha mono" href="https://github.com/panda-lror7l/stelnote-bot/commit/88d4ada" target="_blank" rel="noopener" title="stelnote-bot · 88d4ada"> 88d4ada ↗</a></div>
+        </div>
+      </article>
+      <article class="entry" data-cat="api notify">
+        <div class="entry-body">
+          <div class="entry-tags"><span class="tag api">API</span><span class="tag notify">알림 봇</span></div>
+          <p class="entry-text">휴방 날짜를 분리해 오늘 방송 시각을 지키고 알림 제목에 휴방 날짜 표시</p>
+          <div class="shas"><a class="sha mono" href="https://github.com/panda-lror7l/stelnote-api/commit/5972d20" target="_blank" rel="noopener" title="stelnote-api · 5972d20"> 5972d20 ↗</a><a class="sha mono" href="https://github.com/panda-lror7l/stelnote-bot/commit/a5bc542" target="_blank" rel="noopener" title="stelnote-bot · a5bc542"> a5bc542 ↗</a></div>
+        </div>
+      </article>
+      <article class="entry" data-cat="site">
+        <div class="entry-body">
+          <div class="entry-tags"><span class="tag site">사이트</span></div>
+          <p class="entry-text">모던 개발자 포털로 리디자인 — 벤토 그리드 · 실시간 위젯 · ⌘K 팔레트 · 릴리즈 노트</p>
+          <div class="shas"><a class="sha mono" href="https://github.com/panda-lror7l/panda-lror7l.github.io/commit/dc9c37a" target="_blank" rel="noopener" title="panda-lror7l.github.io · dc9c37a"> dc9c37a ↗</a></div>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="day" data-day>
+      <div class="day-head"><h2 class="day-date mono">2026.12.16</h2><span class="day-line" aria-hidden="true"></span></div>
+      <div class="day-list">
+      <article class="entry" data-cat="notify">
+        <div class="entry-body">
+          <div class="entry-tags"><span class="tag notify">알림 봇</span></div>
+          <p class="entry-text"><code>/봇 공지받기</code> — 공지 전용 채널·멘션 설정, 받기 / 받지 않기</p>
+          <div class="shas"><a class="sha mono" href="https://github.com/panda-lror7l/stelnote-bot/commit/65b120a" target="_blank" rel="noopener" title="stelnote-bot · 65b120a"> 65b120a ↗</a></div>
+        </div>
+      </article>
+      <article class="entry" data-cat="api notify">
+        <div class="entry-body">
+          <div class="entry-tags"><span class="tag api">API</span><span class="tag notify">알림 봇</span></div>
+          <p class="entry-text">카페 공지 방송 시각·휴방 추출, 알림 제목 앞에 표시 · 회원 전용 공지에 StelLight 오늘 일정 힌트</p>
+          <div class="shas"><a class="sha mono" href="https://github.com/panda-lror7l/stelnote-api/commit/3b3a000" target="_blank" rel="noopener" title="stelnote-api · 3b3a000"> 3b3a000 ↗</a><a class="sha mono" href="https://github.com/panda-lror7l/stelnote-bot/commit/48ec4bb" target="_blank" rel="noopener" title="stelnote-bot · 48ec4bb"> 48ec4bb ↗</a><a class="sha mono" href="https://github.com/panda-lror7l/stelnote-api/commit/159e4fb" target="_blank" rel="noopener" title="stelnote-api · 159e4fb"> 159e4fb ↗</a><a class="sha mono" href="https://github.com/panda-lror7l/stelnote-bot/commit/9f76a2f" target="_blank" rel="noopener" title="stelnote-bot · 9f76a2f"> 9f76a2f ↗</a></div>
+        </div>
+      </article>
+      <article class="entry" data-cat="api notify">
+        <div class="entry-body">
+          <div class="entry-tags"><span class="tag api">API</span><span class="tag notify">알림 봇</span></div>
+          <p class="entry-text">카페 공지 본문 미리보기 추가 — 공개 글 앞부분, 회원 전용 글은 잠금 안내</p>
+          <div class="shas"><a class="sha mono" href="https://github.com/panda-lror7l/stelnote-api/commit/9e5d7d2" target="_blank" rel="noopener" title="stelnote-api · 9e5d7d2"> 9e5d7d2 ↗</a><a class="sha mono" href="https://github.com/panda-lror7l/stelnote-bot/commit/d5409bc" target="_blank" rel="noopener" title="stelnote-bot · d5409bc"> d5409bc ↗</a></div>
+        </div>
+      </article>
+      <article class="entry" data-cat="notify">
+        <div class="entry-body">
+          <div class="entry-tags"><span class="tag notify">알림 봇</span></div>
+          <p class="entry-text"><code>/공지 설정</code> 알림 종류 분리 — 전체 · 카페 공지만 · 방송 시작만</p>
+          <div class="shas"><a class="sha mono" href="https://github.com/panda-lror7l/stelnote-bot/commit/971cb2c" target="_blank" rel="noopener" title="stelnote-bot · 971cb2c"> 971cb2c ↗</a></div>
+        </div>
+      </article>
+      <article class="entry" data-cat="notify clip">
+        <div class="entry-body">
+          <div class="entry-tags"><span class="tag notify">알림 봇</span><span class="tag clip">클립 봇</span></div>
+          <p class="entry-text"><code>/제보</code> 답장 — 카드의 <code>[답변하기]</code> 버튼으로 제보한 사람에게 DM</p>
+          <div class="shas"><a class="sha mono" href="https://github.com/panda-lror7l/stelnote-bot/commit/3f0b9b5" target="_blank" rel="noopener" title="stelnote-bot · 3f0b9b5"> 3f0b9b5 ↗</a><a class="sha mono" href="https://github.com/panda-lror7l/stelnote-clip-bot/commit/9f0d963" target="_blank" rel="noopener" title="stelnote-clip-bot · 9f0d963"> 9f0d963 ↗</a></div>
+        </div>
+      </article>
+      <article class="entry" data-cat="notify">
+        <div class="entry-body">
+          <div class="entry-tags"><span class="tag notify">알림 봇</span></div>
+          <p class="entry-text">모든 서버 공지 — 서버당 대표 채널 1곳에만 발송</p>
+          <div class="shas"><a class="sha mono" href="https://github.com/panda-lror7l/stelnote-bot/commit/8c43a73" target="_blank" rel="noopener" title="stelnote-bot · 8c43a73"> 8c43a73 ↗</a></div>
+        </div>
+      </article>
+      <article class="entry" data-cat="clip">
+        <div class="entry-body">
+          <div class="entry-tags"><span class="tag clip">클립 봇</span></div>
+          <p class="entry-text"><code>/하이라이트 보기</code>가 늘 ‘없어요’로 비던 버그 수정</p>
+          <div class="shas"><a class="sha mono" href="https://github.com/panda-lror7l/stelnote-clip-bot/commit/db87e25" target="_blank" rel="noopener" title="stelnote-clip-bot · db87e25"> db87e25 ↗</a></div>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="day" data-day>
+      <div class="day-head"><h2 class="day-date mono">2026.12.15</h2><span class="day-line" aria-hidden="true"></span></div>
+      <div class="day-list">
+      <article class="entry" data-cat="notify clip">
+        <div class="entry-body">
+          <div class="entry-tags"><span class="tag notify">알림 봇</span><span class="tag clip">클립 봇</span></div>
+          <p class="entry-text"><code>/대시보드</code> — 봇 상태 한 장과 제보 버튼·모달</p>
+          <div class="shas"><a class="sha mono" href="https://github.com/panda-lror7l/stelnote-bot/commit/5653f74" target="_blank" rel="noopener" title="stelnote-bot · 5653f74"> 5653f74 ↗</a><a class="sha mono" href="https://github.com/panda-lror7l/stelnote-clip-bot/commit/930dd6a" target="_blank" rel="noopener" title="stelnote-clip-bot · 930dd6a"> 930dd6a ↗</a></div>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="day" data-day>
+      <div class="day-head"><h2 class="day-date mono">2026.12.14</h2><span class="day-line" aria-hidden="true"></span></div>
+      <div class="day-list">
+      <article class="entry" data-cat="notify">
+        <div class="entry-body">
+          <div class="entry-tags"><span class="tag notify">알림 봇</span></div>
+          <p class="entry-text"><code>POST /api/broadcast</code> 모든 서버 공지 엔드포인트</p>
+          <div class="shas"><a class="sha mono" href="https://github.com/panda-lror7l/stelnote-bot/commit/ac5520b" target="_blank" rel="noopener" title="stelnote-bot · ac5520b"> ac5520b ↗</a></div>
+        </div>
+      </article>
+      <article class="entry" data-cat="clip">
+        <div class="entry-body">
+          <div class="entry-tags"><span class="tag clip">클립 봇</span></div>
+          <p class="entry-text">실시간 하이라이트 알림 · 방송 시작 10분 워밍업</p>
+          <div class="shas"><a class="sha mono" href="https://github.com/panda-lror7l/stelnote-clip-bot/commit/6c9f73b" target="_blank" rel="noopener" title="stelnote-clip-bot · 6c9f73b"> 6c9f73b ↗</a><a class="sha mono" href="https://github.com/panda-lror7l/stelnote-clip-bot/commit/8de8e10" target="_blank" rel="noopener" title="stelnote-clip-bot · 8de8e10"> 8de8e10 ↗</a></div>
+        </div>
+      </article>
+      <article class="entry" data-cat="clip">
+        <div class="entry-body">
+          <div class="entry-tags"><span class="tag clip">클립 봇</span></div>
+          <p class="entry-text">치지직 채팅 화력으로 다시보기 하이라이트 시점을 찾는 봇</p>
+          <div class="shas"><a class="sha mono" href="https://github.com/panda-lror7l/stelnote-clip-bot/commit/df849a3" target="_blank" rel="noopener" title="stelnote-clip-bot · df849a3"> df849a3 ↗</a></div>
+        </div>
+      </article>
+      <article class="entry" data-cat="notify clip">
+        <div class="entry-body">
+          <div class="entry-tags"><span class="tag notify">알림 봇</span><span class="tag clip">클립 봇</span></div>
+          <p class="entry-text"><code>/제보</code> 명령어 추가 — 노션 제보 표와 운영자 채널로 전달</p>
+          <div class="shas"><a class="sha mono" href="https://github.com/panda-lror7l/stelnote-bot/commit/2a7e9bc" target="_blank" rel="noopener" title="stelnote-bot · 2a7e9bc"> 2a7e9bc ↗</a><a class="sha mono" href="https://github.com/panda-lror7l/stelnote-clip-bot/commit/d586411" target="_blank" rel="noopener" title="stelnote-clip-bot · d586411"> d586411 ↗</a></div>
+        </div>
+      </article>
+      <article class="entry" data-cat="api notify">
+        <div class="entry-body">
+          <div class="entry-tags"><span class="tag api">API</span><span class="tag notify">알림 봇</span></div>
+          <p class="entry-text">방송 상태 분류 세분화 — 오늘 방종 · 휴방 추가</p>
+          <div class="shas"><a class="sha mono" href="https://github.com/panda-lror7l/stelnote-api/commit/e857fef" target="_blank" rel="noopener" title="stelnote-api · e857fef"> e857fef ↗</a><a class="sha mono" href="https://github.com/panda-lror7l/stelnote-bot/commit/ff886e3" target="_blank" rel="noopener" title="stelnote-bot · ff886e3"> ff886e3 ↗</a></div>
+        </div>
+      </article>
+      <article class="entry" data-cat="api">
+        <div class="entry-body">
+          <div class="entry-tags"><span class="tag api">API</span></div>
+          <p class="entry-text">실시간 채팅 화력 API <code>/api/live/chat-stats</code></p>
+          <div class="shas"><a class="sha mono" href="https://github.com/panda-lror7l/stelnote-api/commit/1bcb573" target="_blank" rel="noopener" title="stelnote-api · 1bcb573"> 1bcb573 ↗</a></div>
+        </div>
+      </article>
+      <article class="entry" data-cat="notify api">
+        <div class="entry-body">
+          <div class="entry-tags"><span class="tag notify">알림 봇</span><span class="tag api">API</span></div>
+          <p class="entry-text">카페·생방 확인 주기 1분 · 카페 공지 캐시 45초</p>
+          <div class="shas"><a class="sha mono" href="https://github.com/panda-lror7l/stelnote-bot/commit/6f39fce" target="_blank" rel="noopener" title="stelnote-bot · 6f39fce"> 6f39fce ↗</a><a class="sha mono" href="https://github.com/panda-lror7l/stelnote-api/commit/e284db8" target="_blank" rel="noopener" title="stelnote-api · e284db8"> e284db8 ↗</a></div>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section class="day" data-day>
+      <div class="day-head"><h2 class="day-date mono">2026.12.13</h2><span class="day-line" aria-hidden="true"></span></div>
+      <div class="day-list">
+      <article class="entry" data-cat="stel">
+        <div class="entry-body">
+          <div class="entry-tags"><span class="tag stel">스텔노트</span></div>
+          <p class="entry-text">새 로고(하늘·연보라 4각 별) 적용 — <code>v1.7.12</code></p>
+          <div class="shas"><a class="sha mono" href="https://github.com/panda-lror7l/stelnote/commit/0d5507b" target="_blank" rel="noopener" title="stelnote · 0d5507b"> 0d5507b ↗</a><a class="sha mono" href="https://github.com/panda-lror7l/stelnote/commit/f4deda3" target="_blank" rel="noopener" title="stelnote · f4deda3"> f4deda3 ↗</a></div>
+        </div>
+      </article>
+      <article class="entry" data-cat="notify">
+        <div class="entry-body">
+          <div class="entry-tags"><span class="tag notify">알림 봇</span></div>
+          <p class="entry-text">스텔노트 알림 봇 — 카페 공지·치지직 생방송 디스코드 알림</p>
+          <div class="shas"><a class="sha mono" href="https://github.com/panda-lror7l/stelnote-bot/commit/06fbe12" target="_blank" rel="noopener" title="stelnote-bot · 06fbe12"> 06fbe12 ↗</a></div>
+        </div>
+      </article>
+      <article class="entry" data-cat="api">
+        <div class="entry-body">
+          <div class="entry-tags"><span class="tag api">API</span></div>
+          <p class="entry-text">StelNote Fan API — 카페 공지·방송 상태·곡 목록 공개 API</p>
+          <div class="shas"><a class="sha mono" href="https://github.com/panda-lror7l/stelnote-api/commit/315fe1b" target="_blank" rel="noopener" title="stelnote-api · 315fe1b"> 315fe1b ↗</a></div>
+        </div>
+      </article>
+      </div>
+    </section>
+  </div>
+
+  <div class="note-box">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+    <p>날짜는 KST(UTC+9) 기준이고, 추측 없이 공개 저장소의 실제 커밋만 담았어요. 옆의 짧은 해시를 누르면 GitHub에서 해당 커밋을 볼 수 있어요. 스텔노트는 스텔라이브와 관계없는 비공식 팬 프로젝트예요.</p>
+  </div>
+
+  <footer class="foot">
+    <span>스텔노트는 스텔라이브와 관계없는 비공식 팬 프로젝트예요 · 개인 제작</span>
+    <span class="links">
+      <a href="/status/">상태판</a>
+      <a href="/bots/">봇 설치 가이드</a>
+      <a href="/api-docs/">API 문서</a>
+      <a href="/faq/">FAQ</a>
+      <a href="/privacy/">개인정보</a>
+      <a href="/contact/">문의</a>
+      <a href="/">yongji.is-a.dev</a>
+    </span>
+  </footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var buttons = Array.prototype.slice.call(document.querySelectorAll(".filters button"));
+  var entries = Array.prototype.slice.call(document.querySelectorAll(".entry"));
+  var days = Array.prototype.slice.call(document.querySelectorAll(".day"));
+  var countEl = document.getElementById("count");
+  var total = entries.length;
+
+  function apply(filter){
+    var shown = 0;
+    entries.forEach(function(el){
+      var cats = (el.getAttribute("data-cat") || "").split(" ");
+      var on = filter === "all" || cats.indexOf(filter) >= 0;
+      if (on) shown++;
+      if (on) el.removeAttribute("hidden"); else el.setAttribute("hidden", "");
+    });
+    days.forEach(function(day){
+      var any = day.querySelector(".entry:not([hidden])");
+      if (any) day.removeAttribute("hidden"); else day.setAttribute("hidden", "");
+    });
+    if (countEl) countEl.textContent = shown + "개 업데이트" + (filter === "all" ? " · 2026.12.13 – 2026.12.25" : "");
+  }
+
+  buttons.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      buttons.forEach(function(b){ b.classList.remove("on"); b.setAttribute("aria-pressed", "false"); });
+      btn.classList.add("on");
+      btn.setAttribute("aria-pressed", "true");
+      apply(btn.getAttribute("data-filter"));
+    });
+  });
+})();
+</script>
+</body>
+</html>
