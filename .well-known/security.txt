@@ -1,0 +1,4 @@
+Contact: mailto:contact@yongji.is-a.dev
+Expires: 2027-12-25T00:00:00Z
+Preferred-Languages: ko, en
+Canonical: https://yongji.is-a.dev/.well-known/security.txt

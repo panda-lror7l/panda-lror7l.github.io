@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>문의 · 연락 — yongji.is-a.dev</title>
+<meta name="description" content="스텔노트 공개 봇·API·사이트에 대한 버그 제보, 기능 제안, 제보 기록 삭제 요청을 보내는 곳이에요. 이메일과 디스코드 /제보를 안내해요.">
+<meta name="author" content="panda-lror7l">
+<meta name="theme-color" content="#09090b">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="문의 · 연락">
+<meta property="og:description" content="버그 제보 · 기능 제안 · 제보 기록 삭제 요청 — 이메일과 디스코드 /제보">
+<meta property="og:url" content="https://yongji.is-a.dev/contact/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://yongji.is-a.dev/contact/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309090b'/%3E%3Crect x='.75' y='.75' width='62.5' height='62.5' rx='13.4' fill='none' stroke='%23ffffff' stroke-opacity='.16' stroke-width='1.5'/%3E%3Cpath d='M23 45V19h9.9c5.5 0 8.9 2.7 8.9 7.4s-3.4 7.6-8.9 7.6H28.6V45Zm5.6-15.3h3.6c2.5 0 3.9-1.1 3.9-3.2s-1.4-3.2-3.9-3.2h-3.6Z' fill='%23ededf0'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#09090b;
+    --panel:#0c0c10;
+    --panel-2:#101016;
+    --line:rgba(255,255,255,.08);
+    --line-2:rgba(255,255,255,.05);
+    --line-hi:rgba(255,255,255,.18);
+    --fg:#ededf0;
+    --dim:#a1a1aa;
+    --mute:#71717a;
+    --ok:#3ecf8e;
+    --warn:#f0b429;
+    --bad:#f87171;
+    --radius:14px;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Helvetica,Arial,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR","Liberation Sans",system-ui,sans-serif;
+    color-scheme:dark;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  html,body{margin:0;padding:0}
+  body{
+    min-height:100vh;min-height:100dvh;background:var(--bg);color:var(--fg);
+    font-family:var(--sans);font-size:15px;line-height:1.65;letter-spacing:-.011em;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+    word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;
+  }
+  ::selection{background:rgba(255,255,255,.16);color:#fff}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+  h1,h2,h3,p,ul{margin:0}
+  ul{padding:0;list-style:none}
+  .mono{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:0}
+  :focus-visible{outline:1px solid rgba(255,255,255,.55);outline-offset:2px;border-radius:8px}
+
+  .backdrop{position:fixed;inset:0;z-index:0;pointer-events:none}
+  .backdrop .ambient{position:absolute;inset:0;background:radial-gradient(900px 460px at 50% -6%,rgba(255,255,255,.055),transparent 72%)}
+  .backdrop .grid{
+    position:absolute;inset:0;
+    background-image:linear-gradient(to right,rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.028) 1px,transparent 1px);
+    background-size:56px 56px;
+    -webkit-mask-image:radial-gradient(120% 78% at 50% 0%,#000 20%,transparent 82%);
+    mask-image:radial-gradient(120% 78% at 50% 0%,#000 20%,transparent 82%);
+  }
+
+  /* topbar */
+  .topbar{
+    position:sticky;top:0;z-index:40;background:rgba(9,9,11,.86);
+    -webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .wrap{width:min(760px,calc(100% - 32px));margin:0 auto}
+  .bar{height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{display:flex;align-items:center;gap:9px;min-width:0}
+  .brand-mark{
+    width:22px;height:22px;flex:none;display:grid;place-items:center;border-radius:6px;
+    background:linear-gradient(160deg,#fafafa,#cfcfd6);color:#09090b;
+    font-size:12px;font-weight:700;letter-spacing:-.02em;
+    box-shadow:inset 0 0 0 1px rgba(0,0,0,.26),0 1px 2px rgba(0,0,0,.5);
+  }
+  .brand-text{font-family:var(--mono);font-size:13px;color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brand-text .slash{color:var(--mute);margin:0 2px}
+  .brand-text .dim{color:var(--dim)}
+  .bar-link{
+    flex:none;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px;
+    border:1px solid var(--line);border-radius:8px;font-size:12px;color:var(--dim);
+    transition:border-color .16s,color .16s,background .16s;
+  }
+  .bar-link:hover{color:var(--fg);border-color:var(--line-hi);background:rgba(255,255,255,.05)}
+  .bar-link svg{width:13px;height:13px}
+
+  /* suite nav */
+  .suite{border-top:1px solid var(--line-2)}
+  .suite-in{display:flex;align-items:center;gap:4px;height:34px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+  .suite-in::-webkit-scrollbar{display:none}
+  .suite-in a{
+    flex:none;display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:7px;
+    font-size:11.5px;color:var(--mute);letter-spacing:.01em;transition:color .15s,background .15s;
+  }
+  .suite-in a:hover{color:var(--dim)}
+  .suite-in a[aria-current="page"]{color:var(--fg);background:rgba(255,255,255,.06)}
+
+  main{position:relative;z-index:1;padding:30px 0 46px}
+  .page-head{margin-bottom:14px}
+  h1{font-size:clamp(22px,4.6vw,28px);font-weight:600;letter-spacing:-.03em;line-height:1.25}
+  .lead{margin-top:7px;font-size:13.5px;color:var(--dim);max-width:56ch;text-wrap:pretty}
+  .lead code,.txt code,.note code,.dlist code{font-family:var(--mono);font-size:11px;color:#c9c9d3;background:rgba(255,255,255,.05);padding:1px 4px;border-radius:4px;white-space:nowrap}
+
+  .priv{
+    display:flex;align-items:flex-start;gap:10px;padding:11px 13px;margin-bottom:10px;
+    border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.02);
+    font-size:12px;line-height:1.6;color:var(--dim);
+  }
+  .priv svg{flex:none;width:15px;height:15px;margin-top:3px;color:var(--ok)}
+  .priv strong{color:#d4d4d8;font-weight:600}
+
+  /* section head */
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:26px 2px 9px}
+  .sec-title{font-size:11px;font-weight:600;letter-spacing:.12em;color:var(--mute);text-transform:uppercase}
+  .sec-meta{font-size:11px;color:var(--mute);letter-spacing:.02em}
+
+  .card{
+    border:1px solid var(--line);border-radius:16px;overflow:hidden;
+    background:linear-gradient(180deg,#0c0c10 0%,#0a0a0d 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.04);
+  }
+  .card + .card{margin-top:10px}
+  .card-head{padding:13px 15px;border-bottom:1px solid var(--line-2);background:rgba(255,255,255,.012)}
+  .card-title{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;font-size:15px;font-weight:600;letter-spacing:-.02em;line-height:1.35}
+  .card-sub{margin-top:3px;font-size:11.5px;line-height:1.55;color:var(--mute);overflow-wrap:anywhere}
+  .card-sub a,.note a{color:var(--dim);text-decoration:underline;text-underline-offset:2px;transition:color .15s}
+  .card-sub a:hover,.note a:hover{color:#fff}
+  .card-body{padding:13px 15px 15px}
+
+  .badge{
+    flex:none;display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:6px;
+    border:1px solid var(--line);font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.03em;color:var(--dim);
+  }
+  .badge.ok{color:var(--ok);border-color:rgba(62,207,142,.3);background:rgba(62,207,142,.08)}
+
+  .mailbox{
+    display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;
+    padding:12px 13px;border:1px solid var(--line);border-radius:13px;
+    background:linear-gradient(180deg,#101015 0%,#0b0b0e 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
+  }
+  .mailbox .k{flex:none;font-size:10px;font-weight:600;letter-spacing:.1em;color:var(--mute)}
+  .mail-addr{flex:1;min-width:0;font-size:13.5px;color:#e3e3ea;overflow-wrap:anywhere;line-height:1.5}
+  .mail-addr:hover{color:#fff}
+  .mail-actions{display:flex;gap:6px;flex:none}
+  .act{
+    display:inline-flex;align-items:center; justify-content:center;gap:5px;height:30px;padding:0 10px;
+    border:1px solid var(--line);border-radius:8px;background:rgba(255,255,255,.03);
+    font-size:12px;color:var(--dim);transition:border-color .16s,color .16s,background .16s,transform .1s;
+  }
+  .act:hover{border-color:var(--line-hi);color:var(--fg);background:rgba(255,255,255,.06)}
+  .act:active{transform:scale(.97)}
+  .act.primary{background:#fafafa;border-color:#fafafa;color:#09090b;font-weight:600}
+  .act.primary:hover{background:#fff;border-color:#fff}
+  .act.ok{color:var(--ok);border-color:rgba(62,207,142,.35);background:rgba(62,207,142,.08)}
+  .act svg{width:13px;height:13px;flex:none}
+
+  .txt{margin-top:11px;font-size:12.5px;line-height:1.62;color:var(--dim)}
+  .txt b,.note b{color:#d4d4d8;font-weight:600}
+  .note{margin-top:8px;font-size:11.5px;line-height:1.62;color:var(--mute)}
+
+  .dlist{border:1px solid var(--line-2);border-radius:12px;overflow:hidden;background:rgba(255,255,255,.014)}
+  .dlist li{padding:10px 12px;font-size:12.5px;line-height:1.62;color:var(--dim)}
+  .dlist li + li{border-top:1px solid var(--line-2)}
+  .dlist b{display:block;margin-bottom:1px;font-size:12px;font-weight:600;color:#d4d4d8;letter-spacing:-.01em}
+  .dlist code{font-size:11.5px}
+
+  .quicklinks{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+  .quicklinks a{
+    display:inline-flex;align-items:center;gap:5px;height:29px;padding:0 10px;
+    border:1px solid var(--line);border-radius:8px;background:rgba(255,255,255,.025);
+    font-size:11.5px;color:var(--dim);transition:border-color .16s,color .16s,background .16s;
+  }
+  .quicklinks a:hover{color:var(--fg);border-color:var(--line-hi);background:rgba(255,255,255,.055)}
+  .quicklinks .arr{font-size:10px;opacity:.7}
+
+  .foot{
+    margin-top:26px;padding-top:16px;border-top:1px solid var(--line-2);
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;
+    font-size:11px;line-height:1.6;color:var(--mute);
+  }
+  .foot .links{display:flex;flex-wrap:wrap;gap:10px 14px}
+  .foot a{transition:color .15s}
+  .foot a:hover{color:var(--dim)}
+
+  .toast{
+    position:fixed;left:50%;bottom:max(22px,env(safe-area-inset-bottom));z-index:20;
+    transform:translate(-50%,10px);opacity:0;pointer-events:none;
+    padding:8px 14px;border:1px solid var(--line-hi);border-radius:999px;
+    background:#141419;color:var(--fg);font-size:12px;white-space:nowrap;
+    box-shadow:0 12px 30px -12px rgba(0,0,0,.8);
+    transition:opacity .18s,transform .18s;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-width:430px){
+    .wrap{width:calc(100% - 24px)}
+    main{padding-top:22px}
+    .bar-link span{display:none}
+    .bar-link{padding:0 8px}
+    .card-head{padding:12px 13px}
+    .card-body{padding:12px 13px 13px}
+    .mail-actions{width:100%}
+    .act{flex:1}
+    .suite-in{gap:2px}
+    .suite-in a{padding:0 7px;font-size:11px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important}
+  }
+</style>
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"><div class="ambient"></div><div class="grid"></div></div>
+
+<header class="topbar">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="yongji.is-a.dev 홈">
+      <span class="brand-mark" aria-hidden="true">Y</span>
+      <span class="brand-text">yongji<span class="dim">.is-a.dev</span><span class="slash">/</span>contact</span>
+    </a>
+    <a class="bar-link" href="/status/" aria-label="서비스 상태판">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-6 4 12 2.5-6h5"/></svg>
+      <span>상태판</span>
+    </a>
+  </div>
+  <nav class="suite" aria-label="개발 도구">
+    <div class="wrap suite-in">
+      <a href="/status/">상태</a>
+      <a href="/bots/">봇</a>
+      <a href="/api-docs/">API 문서</a>
+      <a href="/json/">JSON 도구</a>
+      <a href="/time/">타임스탬프</a>
+      <a href="/privacy/">개인정보</a>
+      <a href="/contact/" aria-current="page">문의</a>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <h1>문의 · 연락</h1>
+    <p class="lead">버그 제보, 기능 제안, 그냥 안부 — 이메일이나 디스코드 <code>/제보</code>로 편하게 보내 주세요.</p>
+  </div>
+
+  <div class="priv" role="note">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v6c0 4.4 3 7.5 7 9 4-1.5 7-4.6 7-9V6l-7-3Z"/><path d="m9.5 12 1.8 1.8L15 10"/></svg>
+    <p><strong>스텔노트(StelNote)는 스텔라이브(STELLIVE)와 관계없는 비공식 팬 프로젝트예요.</strong> 공개 봇 2종과 팬 API, 웹에 대한 문의를 이곳에서 받아요.</p>
+  </div>
+
+  <!-- ============ 01 이메일 ============ -->
+  <div class="sec-head">
+    <h2 class="sec-title">01 · 이메일</h2>
+    <span class="sec-meta mono">MAIL</span>
+  </div>
+  <article class="card" id="email">
+    <div class="card-head">
+      <h3 class="card-title">메일로 문의하기 <span class="badge ok">EMAIL</span></h3>
+      <p class="card-sub">버그 제보 · 기능 제안 · 제보 기록 삭제 요청 · 협업 문의 모두 이 주소로 받아요.</p>
+    </div>
+    <div class="card-body">
+      <div class="mailbox">
+        <span class="k mono">MAIL</span>
+        <a class="mail-addr mono" id="mailAddr" href="#">contact [at] yongji.is-a.dev</a>
+        <div class="mail-actions">
+          <button type="button" id="btnCopyMail" class="act primary" aria-label="이메일 주소 복사">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.2"/><path d="M5 15H4.2A1.2 1.2 0 0 1 3 13.8V4.2A1.2 1.2 0 0 1 4.2 3h9.6A1.2 1.2 0 0 1 15 4.2V5"/></svg>
+            <span id="copyLabel">복사</span>
+          </button>
+          <a class="act" id="mailSend" href="#" aria-label="메일 쓰기">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.2"/><path d="m3.6 7 7.5 5.4a1.5 1.5 0 0 0 1.8 0L20.4 7"/></svg>
+            <span>메일 쓰기</span>
+          </a>
+        </div>
+      </div>
+      <p class="txt">제보 기록이나 서버 설정 삭제를 요청할 때는 <b>제보 번호(<code>R-1001</code>…) 또는 보낸 디스코드 사용자 이름</b>을 함께 적어 주세요.</p>
+      <p class="note">받은 메일은 문의 확인과 답장 목적으로만 사용해요. 저장하는 항목은 <a href="/privacy/">개인정보 안내</a>에 정리해 뒀어요.</p>
+    </div>
+  </article>
+
+  <!-- ============ 02 디스코드 봇 ============ -->
+  <div class="sec-head">
+    <h2 class="sec-title">02 · 디스코드 봇 문의</h2>
+    <span class="sec-meta mono">/제보</span>
+  </div>
+  <article class="card" id="discord">
+    <div class="card-head">
+      <h3 class="card-title">봇 버그 · 건의 <span class="badge ok">/제보</span></h3>
+      <p class="card-sub">스텔노트 공개 봇 2종에 설치하면 슬래시 명령어로 바로 제보할 수 있어요 · <a href="/bots/">봇 설치 가이드 →</a></p>
+    </div>
+    <div class="card-body">
+      <ul class="dlist">
+        <li><b>스텔노트 알림 봇</b><code>/제보</code> 로 버그·건의·문의를 보내고, <code>/제보확인</code> 으로 처리 상태를 확인해요.</li>
+        <li><b>자동클립 수집 봇</b><code>/제보</code> 로 버그·건의·문의를 보내요.</li>
+      </ul>
+      <p class="note">제보에는 번호(<code>R-1001</code>…)가 붙고, 내용은 비공개 제보 표와 운영자 채널에만 기록돼요. 자세한 저장 범위와 삭제 방법은 <a href="/privacy/#delete">개인정보 안내</a>에서 확인해요.</p>
+    </div>
+  </article>
+
+  <!-- ============ 바로가기 ============ -->
+  <div class="sec-head">
+    <h2 class="sec-title">바로가기</h2>
+  </div>
+  <div class="quicklinks" style="margin-top:0">
+    <a href="/bots/">봇 설치 가이드 <span class="arr" aria-hidden="true">→</span></a>
+    <a href="/privacy/">개인정보 · 라이선스 <span class="arr" aria-hidden="true">→</span></a>
+    <a href="/card/">명함 <span class="arr" aria-hidden="true">→</span></a>
+    <a href="/status/">서비스 상태 <span class="arr" aria-hidden="true">→</span></a>
+    <a href="/">yongji.is-a.dev <span class="arr" aria-hidden="true">→</span></a>
+  </div>
+
+  <footer class="foot">
+    <span>스텔노트는 스텔라이브와 관계없는 비공식 팬 프로젝트예요 · 개인 제작</span>
+    <span class="links">
+      <a href="/status/">상태판</a>
+      <a href="/bots/">봇 설치 가이드</a>
+      <a href="/api-docs/">API 문서</a>
+      <a href="/json/">JSON 도구</a>
+      <a href="/time/">타임스탬프</a>
+      <a href="/privacy/">개인정보</a>
+      <a href="/">yongji.is-a.dev</a>
+    </span>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var MAIL = ["contact", "yongji.is-a.dev"].join("@");
+  var addr = document.getElementById("mailAddr");
+  var copyBtn = document.getElementById("btnCopyMail");
+  var copyLabel = document.getElementById("copyLabel");
+  var sendBtn = document.getElementById("mailSend");
+  var toastEl = document.getElementById("toast");
+  if (addr) { addr.textContent = MAIL; addr.href = "mailto:" + MAIL; }
+  if (sendBtn) sendBtn.href = "mailto:" + MAIL;
+  if (!copyBtn || !addr) return;
+  var timer = null, toastTimer = null;
+
+  function toast(msg){
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 1800);
+  }
+  function reset(){
+    copyBtn.classList.remove("ok");
+    if (copyLabel) copyLabel.textContent = "복사";
+  }
+  function done(){
+    copyBtn.classList.add("ok");
+    if (copyLabel) copyLabel.textContent = "복사됨";
+    toast("이메일 주소를 복사했어요");
+    clearTimeout(timer);
+    timer = setTimeout(reset, 1600);
+  }
+  copyBtn.addEventListener("click", function(){
+    var text = MAIL;
+    function fallback(){
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        if (ok) done();
+      } catch (e) {}
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else {
+      fallback();
+    }
+  });
+})();
+</script>
+</body>
+</html>

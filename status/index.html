@@ -290,6 +290,32 @@
   .bench-row[data-state="fail"] .bench-fill{background:var(--bad);opacity:.7}
   .bench-note{padding:10px 15px 13px;font-size:11px;color:var(--mute);line-height:1.55;border-top:1px solid var(--line-2)}
 
+  /* mail domain auth */
+  .mailauth{
+    border:1px solid var(--line);border-radius:16px;overflow:hidden;
+    background:linear-gradient(180deg,#0c0c10 0%,#0a0a0d 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.04);
+  }
+  .ma-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:13px 16px;border-bottom:1px solid var(--line-2)}
+  .ma-title{font-size:13.5px;font-weight:600;letter-spacing:-.012em;line-height:1.4}
+  .ma-sub{margin-top:2px;font-size:11.5px;line-height:1.5;color:var(--mute)}
+  .ma-sub code{font-family:var(--mono);font-size:10.5px;color:#c9c9d3;background:rgba(255,255,255,.05);padding:1px 4px;border-radius:4px}
+  .ma-head .badge{flex:none;margin-top:1px}
+  .ma-row{display:flex;align-items:flex-start;gap:11px;padding:11px 16px}
+  .ma-row + .ma-row{border-top:1px solid var(--line-2)}
+  .ma-row .dot{margin-top:6px}
+  .ma-row[data-state="ok"] .dot{background:var(--ok);box-shadow:0 0 0 3px rgba(62,207,142,.13)}
+  .ma-row[data-state="pending"] .dot{background:var(--warn);box-shadow:0 0 0 3px rgba(240,180,41,.13)}
+  .ma-row[data-state="fail"] .dot{background:var(--bad);box-shadow:0 0 0 3px rgba(248,113,113,.13)}
+  .ma-info{flex:1;min-width:0}
+  .ma-name{display:flex;align-items:center;flex-wrap:wrap;gap:7px;font-size:13.5px;font-weight:600;letter-spacing:-.014em;line-height:1.4}
+  .ma-note{margin-top:2px;font-size:11.5px;line-height:1.55;color:var(--mute);overflow-wrap:anywhere}
+  .ma-row[data-state="fail"] .ma-note{color:#d99a9a}
+  .ma-row .badge{flex:none;margin-top:1px}
+  .badge.ok{color:var(--ok);border-color:rgba(62,207,142,.32);background:rgba(62,207,142,.09)}
+  .badge.warn{color:var(--warn);border-color:rgba(240,180,41,.32);background:rgba(240,180,41,.09)}
+  .badge.bad{color:var(--bad);border-color:rgba(248,113,113,.32);background:rgba(248,113,113,.09)}
+
   /* method */
   .method{
     border:1px solid var(--line);border-radius:16px;padding:15px 17px;
@@ -329,6 +355,8 @@
     .bench-head{padding:12px}
     .bench-row{padding:9px 12px}
     .bench-note{padding:9px 12px 12px}
+    .ma-head{padding:12px 13px}
+    .ma-row{padding:10px 13px}
   }
   @media (max-width:430px){
     .suite-in{gap:2px}
@@ -361,6 +389,7 @@
       <a href="/json/">JSON 도구</a>
       <a href="/time/">타임스탬프</a>
       <a href="/privacy/">개인정보</a>
+      <a href="/contact/">문의</a>
     </div>
   </nav>
 </header>
@@ -469,6 +498,54 @@
   </ul>
 
   <div class="sec-head">
+    <h2 class="sec-title">메일 도메인 인증</h2>
+    <span class="sec-meta mono">yongji.is-a.dev · DNS</span>
+  </div>
+  <section class="mailauth" id="mailAuth" aria-label="yongji.is-a.dev 메일 도메인 인증 상태">
+    <div class="ma-head">
+      <div>
+        <p class="ma-title">yongji.is-a.dev 메일 인증</p>
+        <p class="ma-sub"><code>dns.google</code> 공개 DNS로 MX·SPF·DKIM·DMARC 레코드를 실시간 조회해요.</p>
+      </div>
+      <span class="badge" id="mailSummary">확인 중</span>
+    </div>
+    <ul>
+      <li class="ma-row" data-key="mx" data-state="pending">
+        <span class="dot" aria-hidden="true"></span>
+        <div class="ma-info">
+          <div class="ma-name">MX <span class="chip">수신 서버</span></div>
+          <p class="ma-note" data-role="note">확인 중…</p>
+        </div>
+        <span class="badge" data-role="badge">확인 중</span>
+      </li>
+      <li class="ma-row" data-key="spf" data-state="pending">
+        <span class="dot" aria-hidden="true"></span>
+        <div class="ma-info">
+          <div class="ma-name">SPF <span class="chip">발신 서버</span></div>
+          <p class="ma-note" data-role="note">확인 중…</p>
+        </div>
+        <span class="badge" data-role="badge">확인 중</span>
+      </li>
+      <li class="ma-row" data-key="dkim" data-state="pending">
+        <span class="dot" aria-hidden="true"></span>
+        <div class="ma-info">
+          <div class="ma-name">DKIM <span class="chip">발신 서명</span></div>
+          <p class="ma-note" data-role="note">확인 중…</p>
+        </div>
+        <span class="badge" data-role="badge">확인 중</span>
+      </li>
+      <li class="ma-row" data-key="dmarc" data-state="pending">
+        <span class="dot" aria-hidden="true"></span>
+        <div class="ma-info">
+          <div class="ma-name">DMARC <span class="chip">정책</span></div>
+          <p class="ma-note" data-role="note">확인 중…</p>
+        </div>
+        <span class="badge" data-role="badge">확인 중</span>
+      </li>
+    </ul>
+  </section>
+
+  <div class="sec-head">
     <h2 class="sec-title">응답 시간 기록</h2>
     <span class="sec-meta mono">LAST 30 · THIS BROWSER</span>
   </div>
@@ -506,6 +583,7 @@
       <li><strong>응답 시간 기록</strong>은 이 브라우저의 <code>localStorage</code>에 서비스마다 최근 30회까지 쌓이고, 다른 기기와는 공유되지 않아요.</li>
       <li><strong>API 벤치마크</strong>는 버튼을 누를 때만 공개 엔드포인트를 차례로 호출해 응답 시간·HTTP 코드·응답 크기를 재요. 응답은 Cloudflare 캐시에서 나올 수 있어요.</li>
       <li>API가 점검 중 상태(<code>maintenance</code>)를 응답에 담아 보내면 페이지 맨 위에 안내 배너가 나타나요. 평소에는 숨겨져 있어요.</li>
+      <li><strong>메일 도메인 인증</strong>은 Google 공개 DNS(<code>dns.google/resolve</code>)로 <code>MX</code>·<code>SPF</code>·<code>DKIM</code>·<code>DMARC</code> 레코드를 직접 조회해 설정 여부만 확인해요. 레코드 값은 공개 DNS 정보예요.</li>
     </ul>
   </section>
 
@@ -518,6 +596,7 @@
       <a href="/json/">JSON 도구</a>
       <a href="/time/">타임스탬프</a>
       <a href="/privacy/">개인정보</a>
+      <a href="/contact/">문의</a>
       <a href="/">yongji.is-a.dev</a>
     </span>
   </footer>
@@ -846,6 +925,97 @@
     });
   }
 
+  /* ---- mail domain auth ---- */
+  var MAIL_DOMAIN = "yongji.is-a.dev";
+  var mailAuthEl = document.getElementById("mailAuth");
+  var mailSummaryEl = document.getElementById("mailSummary");
+
+  async function dnsQuery(name, type){
+    var ctrl = new AbortController();
+    var timer = setTimeout(function(){ ctrl.abort(); }, TIMEOUT_MS);
+    var url = "https://dns.google/resolve?name=" + encodeURIComponent(name) + "&type=" + encodeURIComponent(type);
+    try {
+      var res = await fetch(url, { cache: "no-store", signal: ctrl.signal });
+      if (!res.ok) return { error: "HTTP " + res.status };
+      var body = await res.json();
+      var ans = body && Array.isArray(body.Answer) ? body.Answer : [];
+      return { answers: ans.map(function(a){ return a && typeof a.data === "string" ? a.data : ""; }).filter(Boolean) };
+    } catch (e) {
+      return { error: isAbort(e) ? "timeout" : "network" };
+    } finally { clearTimeout(timer); }
+  }
+
+  function setMailRow(key, state, badge, note){
+    if (!mailAuthEl) return;
+    var row = mailAuthEl.querySelector('.ma-row[data-key="' + key + '"]');
+    if (!row) return;
+    row.setAttribute("data-state", state);
+    var b = row.querySelector('[data-role="badge"]');
+    var n = row.querySelector('[data-role="note"]');
+    if (b) {
+      b.textContent = badge;
+      b.className = "badge " + (state === "ok" ? "ok" : state === "pending" ? "warn" : "bad");
+    }
+    if (n) n.textContent = note;
+  }
+
+  async function checkMailAuth(){
+    if (!mailAuthEl) return;
+    var r = await Promise.all([
+      dnsQuery(MAIL_DOMAIN, "MX"),
+      dnsQuery(MAIL_DOMAIN, "TXT"),
+      dnsQuery("zmail._domainkey." + MAIL_DOMAIN, "TXT"),
+      dnsQuery("_dmarc." + MAIL_DOMAIN, "TXT")
+    ]);
+    var out = {};
+    var mx = r[0], txt = r[1], dk = r[2], dm = r[3];
+
+    if (mx.error) out.mx = { state: "fail", badge: "확인 불가", note: "DNS 조회에 실패했어요" };
+    else if (mx.answers && mx.answers.length) {
+      var recs = mx.answers.map(function(a){
+        var p = a.trim().split(/\s+/);
+        var pref = parseInt(p[0], 10);
+        return { pref: isNaN(pref) ? 999 : pref, host: (p.length > 1 ? p[1] : p[0] || "").replace(/\.$/, "") };
+      }).filter(function(x){ return x.host; }).sort(function(a, b){ return a.pref - b.pref; });
+      var hosts = recs.map(function(x){ return x.host; });
+      var hasZoho = hosts.some(function(h){ return /(^|\.)zoho\.(eu|com|in)$/i.test(h); });
+      out.mx = { state: hasZoho ? "ok" : "pending", badge: hasZoho ? "정상" : "확인 필요", note: hosts.join(" · ") };
+    } else out.mx = { state: "fail", badge: "없음", note: "MX 레코드를 찾지 못했어요" };
+
+    if (txt.error) out.spf = { state: "fail", badge: "확인 불가", note: "DNS 조회에 실패했어요" };
+    else {
+      var spf = (txt.answers || []).filter(function(a){ return /^v=spf1\b/i.test(a); })[0];
+      if (spf) out.spf = { state: /zoho/i.test(spf) ? "ok" : "pending", badge: /zoho/i.test(spf) ? "정상" : "확인 필요", note: spf };
+      else out.spf = { state: "fail", badge: "없음", note: "SPF 레코드를 찾지 못했어요" };
+    }
+
+    if (dk.error) out.dkim = { state: "fail", badge: "확인 불가", note: "DNS 조회에 실패했어요" };
+    else {
+      var dkRec = (dk.answers || []).filter(function(a){ return /^v=DKIM1\b/i.test(a) || /(^|;)\s*p=/.test(a); })[0];
+      if (dkRec) out.dkim = { state: "ok", badge: "정상", note: "selector zmail · Zoho Mail 공개키 확인" };
+      else out.dkim = { state: "fail", badge: "없음", note: "zmail 선택자 DKIM 레코드를 찾지 못했어요" };
+    }
+
+    if (dm.error) out.dmarc = { state: "fail", badge: "확인 불가", note: "DNS 조회에 실패했어요" };
+    else {
+      var dmRec = (dm.answers || []).filter(function(a){ return /^v=DMARC1\b/i.test(a); })[0];
+      if (dmRec) out.dmarc = { state: "ok", badge: "정상", note: dmRec };
+      else out.dmarc = { state: "pending", badge: "대기 중", note: "레코드 반영 대기 중" };
+    }
+
+    var okN = 0, pendN = 0, failN = 0;
+    ["mx", "spf", "dkim", "dmarc"].forEach(function(k){
+      var o = out[k];
+      setMailRow(k, o.state, o.badge, o.note);
+      if (o.state === "ok") okN++; else if (o.state === "pending") pendN++; else failN++;
+    });
+    if (mailSummaryEl){
+      if (failN) { mailSummaryEl.textContent = "확인 필요 " + failN; mailSummaryEl.className = "badge bad"; }
+      else if (pendN) { mailSummaryEl.textContent = "대기 " + pendN; mailSummaryEl.className = "badge warn"; }
+      else { mailSummaryEl.textContent = "모두 정상"; mailSummaryEl.className = "badge ok"; }
+    }
+  }
+
   /* ---- endpoint benchmark ---- */
   var benchListEl = document.getElementById("benchList");
   var benchRunBtn = document.getElementById("benchRun");
@@ -1004,7 +1174,7 @@
     await Promise.all(SERVICES.map(async function(def){
       var result = await def.check();
       applyResult(def, result);
-    }));
+    }).concat([checkMailAuth()]));
     running = false;
     lastRun = Date.now();
     nextAt = lastRun + AUTO_MS;
