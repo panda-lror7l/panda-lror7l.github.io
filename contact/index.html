@@ -79,6 +79,7 @@
   .brand-text{font-family:var(--mono);font-size:13px;color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .brand-text .slash{color:var(--mute);margin:0 2px}
   .brand-text .dim{color:var(--dim)}
+  .bar-right{display:flex;align-items:center;gap:6px;flex:none}
   .bar-link{
     flex:none;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px;
     border:1px solid var(--line);border-radius:8px;font-size:12px;color:var(--dim);
@@ -86,6 +87,14 @@
   }
   .bar-link:hover{color:var(--fg);border-color:var(--line-hi);background:rgba(255,255,255,.05)}
   .bar-link svg{width:13px;height:13px}
+
+  .lang{display:inline-flex;flex:none;padding:2px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.02)}
+  .lang button{
+    padding:3px 8px;border-radius:999px;font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.05em;
+    color:var(--mute);transition:color .15s,background .15s;
+  }
+  .lang button.on{color:var(--fg);background:rgba(255,255,255,.09)}
+  .lang button:hover{color:var(--fg)}
 
   /* suite nav */
   .suite{border-top:1px solid var(--line-2)}
@@ -102,7 +111,7 @@
   .page-head{margin-bottom:14px}
   h1{font-size:clamp(22px,4.6vw,28px);font-weight:600;letter-spacing:-.03em;line-height:1.25}
   .lead{margin-top:7px;font-size:13.5px;color:var(--dim);max-width:56ch;text-wrap:pretty}
-  .lead code,.txt code,.note code,.dlist code{font-family:var(--mono);font-size:11px;color:#c9c9d3;background:rgba(255,255,255,.05);padding:1px 4px;border-radius:4px;white-space:nowrap}
+  .lead code,.txt code,.note code,.dlist code,.memo-warn code{font-family:var(--mono);font-size:11px;color:#c9c9d3;background:rgba(255,255,255,.05);padding:1px 4px;border-radius:4px;white-space:nowrap}
 
   .priv{
     display:flex;align-items:flex-start;gap:10px;padding:11px 13px;margin-bottom:10px;
@@ -125,9 +134,9 @@
   .card + .card{margin-top:10px}
   .card-head{padding:13px 15px;border-bottom:1px solid var(--line-2);background:rgba(255,255,255,.012)}
   .card-title{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;font-size:15px;font-weight:600;letter-spacing:-.02em;line-height:1.35}
-  .card-sub{margin-top:3px;font-size:11.5px;line-height:1.55;color:var(--mute);overflow-wrap:anywhere}
-  .card-sub a,.note a{color:var(--dim);text-decoration:underline;text-underline-offset:2px;transition:color .15s}
-  .card-sub a:hover,.note a:hover{color:#fff}
+  .card-sub{margin-top:5px;font-size:11.5px;line-height:1.55;color:var(--mute);overflow-wrap:anywhere}
+  .card-sub a,.note a,.memo-body a{color:var(--dim);text-decoration:underline;text-underline-offset:2px;transition:color .15s}
+  .card-sub a:hover,.note a:hover,.memo-body a:hover{color:#fff}
   .card-body{padding:13px 15px 15px}
 
   .badge{
@@ -135,6 +144,8 @@
     border:1px solid var(--line);font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.03em;color:var(--dim);
   }
   .badge.ok{color:var(--ok);border-color:rgba(62,207,142,.3);background:rgba(62,207,142,.08)}
+  .badge.reply{font-family:var(--sans);font-size:10.5px;font-weight:500;letter-spacing:-.01em;color:var(--dim);border-color:var(--line);background:rgba(255,255,255,.04);padding:0 8px}
+  .badge.reply::before{content:"";width:5px;height:5px;margin-right:5px;border-radius:50%;background:var(--ok);opacity:.85}
 
   .mailbox{
     display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;
@@ -162,6 +173,26 @@
   .txt b,.note b{color:#d4d4d8;font-weight:600}
   .note{margin-top:8px;font-size:11.5px;line-height:1.62;color:var(--mute)}
 
+  /* mailto templates */
+  .tpl-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:2px 10px;margin-top:15px;padding-top:13px;border-top:1px solid var(--line-2)}
+  .tpl-title{font-size:11px;font-weight:600;letter-spacing:.1em;color:var(--mute);text-transform:uppercase}
+  .tpl-sub{font-size:11px;color:var(--mute)}
+  .tpl-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+  .tpl{
+    display:flex;flex-direction:column;gap:5px;min-width:0;padding:11px 12px;
+    border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.022);
+    transition:border-color .16s,background .16s,transform .1s;
+  }
+  .tpl:hover{border-color:var(--line-hi);background:rgba(255,255,255,.055)}
+  .tpl:active{transform:scale(.985)}
+  .tpl-head-in{display:flex;align-items:center;gap:6px;min-width:0}
+  .tpl-ico{flex:none;width:14px;height:14px;color:var(--dim)}
+  .tpl b{font-size:12.5px;font-weight:600;letter-spacing:-.01em;color:#e3e3ea;line-height:1.35}
+  .tpl-d{font-size:11px;line-height:1.5;color:var(--mute);text-wrap:pretty}
+  .tpl-go{margin-top:auto;padding-top:4px;font-size:10.5px;color:var(--dim);display:flex;align-items:center;gap:4px}
+  .tpl-go .arr{font-size:10px;opacity:.75}
+  .tpl:hover .tpl-go{color:var(--fg)}
+
   .dlist{border:1px solid var(--line-2);border-radius:12px;overflow:hidden;background:rgba(255,255,255,.014)}
   .dlist li{padding:10px 12px;font-size:12.5px;line-height:1.62;color:var(--dim)}
   .dlist li + li{border-top:1px solid var(--line-2)}
@@ -176,6 +207,21 @@
   }
   .quicklinks a:hover{color:var(--fg);border-color:var(--line-hi);background:rgba(255,255,255,.055)}
   .quicklinks .arr{font-size:10px;opacity:.7}
+
+  /* dev memo */
+  .memo{margin-top:22px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#0b0b0f 0%,#09090c 100%);overflow:hidden}
+  .memo summary{display:flex;align-items:center;gap:8px;padding:12px 14px;cursor:pointer;list-style:none;font-size:12.5px;color:var(--dim);transition:color .15s,background .15s}
+  .memo summary::-webkit-details-marker{display:none}
+  .memo summary:hover{color:var(--fg);background:rgba(255,255,255,.025)}
+  .memo-k{flex:none;font-size:9.5px;font-weight:600;letter-spacing:.1em;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+  .memo-chev{margin-left:auto;flex:none;width:14px;height:14px;color:var(--mute);transition:transform .18s}
+  .memo[open] .memo-chev{transform:rotate(180deg)}
+  .memo-body{padding:2px 14px 14px;border-top:1px solid var(--line-2)}
+  .memo-warn{margin-top:10px;padding:9px 11px;border:1px solid rgba(240,180,41,.28);border-radius:10px;background:rgba(240,180,41,.06);font-size:11.5px;line-height:1.6;color:#d8c790}
+  .memo-warn b{color:var(--warn);font-weight:600}
+  .arch{margin-top:10px;padding:12px;border:1px solid var(--line-2);border-radius:10px;background:#070709;font-size:10.5px;line-height:1.75;color:#c9c9d3;overflow-x:auto;-webkit-overflow-scrolling:touch;white-space:pre}
+  .memo .dlist{margin-top:10px}
+  .memo-src{margin-top:9px;font-size:10.5px;line-height:1.55;color:var(--mute)}
 
   .foot{
     margin-top:26px;padding-top:16px;border-top:1px solid var(--line-2);
@@ -196,6 +242,13 @@
   }
   .toast.show{opacity:1;transform:translate(-50%,0)}
 
+  @media (max-width:600px){
+    .tpl-list{grid-template-columns:1fr}
+    .tpl{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"head head" "desc go";align-items:center;column-gap:10px;row-gap:3px;padding:10px 12px}
+    .tpl-head-in{grid-area:head}
+    .tpl-d{grid-area:desc}
+    .tpl-go{grid-area:go;margin-top:0;padding-top:0;white-space:nowrap}
+  }
   @media (max-width:430px){
     .wrap{width:calc(100% - 24px)}
     main{padding-top:22px}
@@ -222,10 +275,16 @@
       <span class="brand-mark" aria-hidden="true">Y</span>
       <span class="brand-text">yongji<span class="dim">.is-a.dev</span><span class="slash">/</span>contact</span>
     </a>
-    <a class="bar-link" href="/status/" aria-label="서비스 상태판">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-6 4 12 2.5-6h5"/></svg>
-      <span>상태판</span>
-    </a>
+    <div class="bar-right">
+      <div class="lang" role="group" aria-label="Language / 언어">
+        <button type="button" id="langKr" class="on" aria-pressed="true">KR</button>
+        <button type="button" id="langEn" aria-pressed="false">EN</button>
+      </div>
+      <a class="bar-link" href="/status/" aria-label="서비스 상태판" data-i18n-aria="statusAria">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-6 4 12 2.5-6h5"/></svg>
+        <span data-i18n="statusLink">상태판</span>
+      </a>
+    </div>
   </div>
   <nav class="suite" aria-label="개발 도구">
     <div class="wrap suite-in">
@@ -237,6 +296,7 @@
       <a href="/contact/" aria-current="page">문의</a>
       <a href="/privacy/">개인정보</a>
       <a href="/dns/">DNS</a>
+      <a href="/dmarc/">DMARC</a>
       <a href="/json/">JSON 도구</a>
       <a href="/time/">타임스탬프</a>
     </div>
@@ -245,82 +305,143 @@
 
 <main class="wrap">
   <div class="page-head">
-    <h1>문의 · 연락</h1>
-    <p class="lead">버그 제보, 기능 제안, 그냥 안부 — 이메일이나 디스코드 <code>/제보</code>로 편하게 보내 주세요.</p>
+    <h1 data-i18n="h1">문의 · 연락</h1>
+    <p class="lead" data-i18n-html="lead">버그 제보, 기능 제안, 그냥 안부 — 이메일이나 디스코드 <code>/제보</code>로 편하게 보내 주세요.</p>
   </div>
 
   <div class="priv" role="note">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v6c0 4.4 3 7.5 7 9 4-1.5 7-4.6 7-9V6l-7-3Z"/><path d="m9.5 12 1.8 1.8L15 10"/></svg>
-    <p><strong>스텔노트(StelNote)는 스텔라이브(STELLIVE)와 관계없는 비공식 팬 프로젝트예요.</strong> 공개 봇 2종과 팬 API, 웹에 대한 문의를 이곳에서 받아요.</p>
+    <p data-i18n-html="priv"><strong>스텔노트(StelNote)는 스텔라이브(STELLIVE)와 관계없는 비공식 팬 프로젝트예요.</strong> 공개 봇 2종과 팬 API, 웹에 대한 문의를 이곳에서 받아요.</p>
   </div>
 
   <!-- ============ 01 이메일 ============ -->
   <div class="sec-head">
-    <h2 class="sec-title">01 · 이메일</h2>
+    <h2 class="sec-title" data-i18n="sec1">01 · 이메일</h2>
     <span class="sec-meta mono">MAIL</span>
   </div>
   <article class="card" id="email">
     <div class="card-head">
-      <h3 class="card-title">메일로 문의하기 <span class="badge ok">EMAIL</span></h3>
-      <p class="card-sub">버그 제보 · 기능 제안 · 제보 기록 삭제 요청 · 협업 문의 모두 이 주소로 받아요.</p>
+      <h3 class="card-title"><span data-i18n="emailTitle">메일로 문의하기</span> <span class="badge ok">EMAIL</span> <span class="badge reply" data-i18n="replyBadge">보통 1~2일 내 답장</span></h3>
+      <p class="card-sub" data-i18n-html="emailSub">버그 제보 · 기능 제안 · 제보 기록 삭제 요청 · 협업 문의 모두 이 주소로 받아요. <b>봇 버그는 디스코드 <code>/제보</code>가 더 빨라요.</b></p>
     </div>
     <div class="card-body">
       <div class="mailbox">
         <span class="k mono">MAIL</span>
         <a class="mail-addr mono" id="mailAddr" href="#">contact [at] yongji.is-a.dev</a>
         <div class="mail-actions">
-          <button type="button" id="btnCopyMail" class="act primary" aria-label="이메일 주소 복사">
+          <button type="button" id="btnCopyMail" class="act primary" aria-label="이메일 주소 복사" data-i18n-aria="copyAria">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.2"/><path d="M5 15H4.2A1.2 1.2 0 0 1 3 13.8V4.2A1.2 1.2 0 0 1 4.2 3h9.6A1.2 1.2 0 0 1 15 4.2V5"/></svg>
-            <span id="copyLabel">복사</span>
+            <span id="copyLabel" data-i18n="copy">복사</span>
           </button>
-          <a class="act" id="mailSend" href="#" aria-label="메일 쓰기">
+          <a class="act" id="mailSend" href="#" aria-label="메일 쓰기" data-i18n-aria="mailSendAria">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.2"/><path d="m3.6 7 7.5 5.4a1.5 1.5 0 0 0 1.8 0L20.4 7"/></svg>
-            <span>메일 쓰기</span>
+            <span data-i18n="mailSend">메일 쓰기</span>
           </a>
         </div>
       </div>
-      <p class="txt">제보 기록이나 서버 설정 삭제를 요청할 때는 <b>제보 번호(<code>R-1001</code>…) 또는 보낸 디스코드 사용자 이름</b>을 함께 적어 주세요.</p>
-      <p class="note">받은 메일은 문의 확인과 답장 목적으로만 사용해요. 저장하는 항목은 <a href="/privacy/">개인정보 안내</a>에 정리해 뒀어요.</p>
+      <p class="txt" data-i18n-html="emailTxt">제보 기록이나 서버 설정 삭제를 요청할 때는 <b>제보 번호(<code>R-1001</code>…) 또는 보낸 디스코드 사용자 이름</b>을 함께 적어 주세요.</p>
+
+      <div class="tpl-head">
+        <span class="tpl-title" data-i18n="tplTitle">템플릿으로 바로 쓰기</span>
+        <span class="tpl-sub" data-i18n="tplSub">제목과 간단한 양식이 미리 채워진 메일이 열려요</span>
+      </div>
+      <div class="tpl-list">
+        <a class="tpl" id="tplBug" data-tpl="bug" href="#" aria-label="버그 제보 템플릿으로 메일 쓰기" data-i18n-aria="tplBugAria">
+          <span class="tpl-head-in">
+            <svg class="tpl-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 10a4 4 0 0 1 8 0v4a4 4 0 0 1-8 0v-4Z"/><path d="M9.5 6.5 8 5M14.5 6.5 16 5M4 11h4M16 11h4M4 16h4M16 16h4M12 14v4"/></svg>
+            <b data-i18n="tplBugT">버그 제보</b>
+          </span>
+          <span class="tpl-d" data-i18n="tplBugD">어떤 봇·사이트인지, 상황과 재현 방법</span>
+          <span class="tpl-go"><span data-i18n="tplGo">메일 쓰기</span> <span class="arr" aria-hidden="true">→</span></span>
+        </a>
+        <a class="tpl" id="tplCollab" data-tpl="collab" href="#" aria-label="협업·일반 문의 템플릿으로 메일 쓰기" data-i18n-aria="tplCollabAria">
+          <span class="tpl-head-in">
+            <svg class="tpl-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12.5a7.5 7.5 0 0 1-10.9 6.7L4 20l.9-4.7A7.5 7.5 0 1 1 20 12.5Z"/></svg>
+            <b data-i18n="tplCollabT">협업 · 일반 문의</b>
+          </span>
+          <span class="tpl-d" data-i18n="tplCollabD">협업 제안, 간단한 질문, 그냥 안부</span>
+          <span class="tpl-go"><span data-i18n="tplGo">메일 쓰기</span> <span class="arr" aria-hidden="true">→</span></span>
+        </a>
+        <a class="tpl" id="tplSec" data-tpl="sec" href="#" aria-label="도메인·보안 문의 템플릿으로 메일 쓰기" data-i18n-aria="tplSecAria">
+          <span class="tpl-head-in">
+            <svg class="tpl-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v6c0 4.4 3 7.5 7 9 4-1.5 7-4.6 7-9V6l-7-3Z"/><path d="m9.5 12 1.8 1.8L15 10"/></svg>
+            <b data-i18n="tplSecT">도메인 · 보안 문의</b>
+          </span>
+          <span class="tpl-d" data-i18n="tplSecD">취약점 제보, 도메인·메일 인증 관련 문의</span>
+          <span class="tpl-go"><span data-i18n="tplGo">메일 쓰기</span> <span class="arr" aria-hidden="true">→</span></span>
+        </a>
+      </div>
+      <p class="note" data-i18n-html="tplNote">메일 앱이 열리지 않으면 위 <b>복사</b> 버튼으로 주소를 복사해 보내 주세요. 보안 신고는 <a href="/.well-known/security.txt"><code>security.txt</code></a> 기준도 함께 봐 주세요.</p>
+      <p class="note" data-i18n-html="emailNote">받은 메일은 문의 확인과 답장 목적으로만 사용해요. 저장하는 항목은 <a href="/privacy/">개인정보 안내</a>에 정리해 뒀어요.</p>
     </div>
   </article>
 
   <!-- ============ 02 디스코드 봇 ============ -->
   <div class="sec-head">
-    <h2 class="sec-title">02 · 디스코드 봇 문의</h2>
+    <h2 class="sec-title" data-i18n="sec2">02 · 디스코드 봇 문의</h2>
     <span class="sec-meta mono">/제보</span>
   </div>
   <article class="card" id="discord">
     <div class="card-head">
-      <h3 class="card-title">봇 버그 · 건의 <span class="badge ok">/제보</span></h3>
-      <p class="card-sub">스텔노트 공개 봇 2종에 설치하면 슬래시 명령어로 바로 제보할 수 있어요 · <a href="/bots/">봇 설치 가이드 →</a></p>
+      <h3 class="card-title"><span data-i18n="discordTitle">봇 버그 · 건의</span> <span class="badge ok">/제보</span></h3>
+      <p class="card-sub" data-i18n-html="discordSub">스텔노트 공개 봇 2종에 설치하면 슬래시 명령어로 바로 제보할 수 있어요 · <a href="/bots/">봇 설치 가이드 →</a></p>
     </div>
     <div class="card-body">
       <ul class="dlist">
-        <li><b>스텔노트 알림 봇</b><code>/제보</code> 로 버그·건의·문의를 보내고, <code>/제보확인</code> 으로 처리 상태를 확인해요.</li>
-        <li><b>자동클립 수집 봇</b><code>/제보</code> 로 버그·건의·문의를 보내요.</li>
+        <li data-i18n-html="dlist1"><b>스텔노트 알림 봇</b><code>/제보</code> 로 버그·건의·문의를 보내고, <code>/제보확인</code> 으로 처리 상태를 확인해요.</li>
+        <li data-i18n-html="dlist2"><b>자동클립 수집 봇</b><code>/제보</code> 로 버그·건의·문의를 보내요.</li>
       </ul>
-      <p class="note">제보에는 번호(<code>R-1001</code>…)가 붙고, 내용은 비공개 제보 표와 운영자 채널에만 기록돼요. 자세한 저장 범위와 삭제 방법은 <a href="/privacy/#delete">개인정보 안내</a>에서 확인해요.</p>
+      <p class="note" data-i18n-html="discordNote">제보에는 번호(<code>R-1001</code>…)가 붙고, 내용은 비공개 제보 표와 운영자 채널에만 기록돼요. 자세한 저장 범위와 삭제 방법은 <a href="/privacy/#delete">개인정보 안내</a>에서 확인해요.</p>
     </div>
   </article>
 
   <!-- ============ 바로가기 ============ -->
   <div class="sec-head">
-    <h2 class="sec-title">바로가기</h2>
+    <h2 class="sec-title" data-i18n="quickTitle">바로가기</h2>
   </div>
   <div class="quicklinks" style="margin-top:0">
-    <a href="/bots/">봇 설치 가이드 <span class="arr" aria-hidden="true">→</span></a>
-    <a href="/privacy/">개인정보 · 라이선스 <span class="arr" aria-hidden="true">→</span></a>
-    <a href="/card/">명함 <span class="arr" aria-hidden="true">→</span></a>
-    <a href="/status/">서비스 상태 <span class="arr" aria-hidden="true">→</span></a>
+    <a href="/bots/"><span data-i18n="qBots">봇 설치 가이드</span> <span class="arr" aria-hidden="true">→</span></a>
+    <a href="/privacy/"><span data-i18n="qPrivacy">개인정보 · 라이선스</span> <span class="arr" aria-hidden="true">→</span></a>
+    <a href="/dmarc/"><span data-i18n="qDmarc">DMARC 리포트 뷰어</span> <span class="arr" aria-hidden="true">→</span></a>
+    <a href="/dns/"><span data-i18n="qDns">DNS 조회</span> <span class="arr" aria-hidden="true">→</span></a>
+    <a href="/card/"><span data-i18n="qCard">명함</span> <span class="arr" aria-hidden="true">→</span></a>
+    <a href="/status/"><span data-i18n="qStatus">서비스 상태</span> <span class="arr" aria-hidden="true">→</span></a>
     <a href="/">yongji.is-a.dev <span class="arr" aria-hidden="true">→</span></a>
   </div>
 
+  <!-- ============ 개발 메모 (접힘) ============ -->
+  <details class="memo" id="devnote">
+    <summary>
+      <span class="memo-k mono">MEMO</span>
+      <span data-i18n="memoTitle">개발 메모 · 메일 알림 봇 구성 예시</span>
+      <svg class="memo-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </summary>
+    <div class="memo-body">
+      <p class="memo-warn" data-i18n-html="memoWarn"><b>구성 예시예요.</b> 지금 이 사이트에 실제로 연결된 폼·봇이 아니고, 실제 작동 코드도 아니에요. 문의는 위 이메일이나 디스코드 <code>/제보</code>로 받아요.</p>
+      <pre class="arch mono" data-i18n="memoArch">[문의 폼]  브라우저에서 전송
+   │
+   ├─① Web3Forms (무료 월 250건)
+   │     └─▶ contact@ 메일함 · Zoho 무료 웹메일
+   │
+   └─② Cloudflare Worker (무료 하루 10만 요청)
+         └─▶ Discord 웹훅 → 비공개 채널 알림</pre>
+      <ul class="dlist">
+        <li data-i18n-html="memoL1"><b>① 메일 — Web3Forms</b>폼을 보내면 Web3Forms가 contact@ 메일함으로 메일을 보내요. 무료 플랜은 월 250건·30일 보관, honeypot·hCaptcha 스팸 차단을 포함해요.</li>
+        <li data-i18n-html="memoL2"><b>② Discord — Cloudflare Worker + 웹훅</b>같은 제출을 Worker가 받아 Discord 웹훅으로 비공개 채널에 게시해요. Workers 무료 플랜은 하루 10만 요청 한도예요.</li>
+        <li data-i18n-html="memoL3"><b>왜 두 갈래로 보내나</b>Zoho 무료 플랜은 IMAP/POP·자동 전달이 없어 웹메일에서만 확인할 수 있고, Web3Forms 무료에는 Discord·웹훅 연동이 없어요(유료 PRO 기능). 그래서 무료로 묶으려면 작은 Worker 중계가 필요해요.</li>
+        <li data-i18n-html="memoL4"><b>주의할 점</b>Discord 웹훅은 채널에만 게시하고 DM은 보낼 수 없어요 — 나만 있는 비공개 채널을 쓰면 돼요. Web3Forms access key는 공개돼도 되는 폼 키(비밀키 아님)이고, Worker에는 웹훅 URL을 환경변수로 숨겨요.</li>
+      </ul>
+      <p class="memo-src" data-i18n="memoSrc">2026-12 기준 각 서비스 공개 문서·요금표 확인 · 실제 연결된 기능 아님(구성 예시)</p>
+    </div>
+  </details>
+
   <footer class="foot">
-    <span>스텔노트는 스텔라이브와 관계없는 비공식 팬 프로젝트예요 · 개인 제작</span>
+    <span data-i18n="footNote">스텔노트는 스텔라이브와 관계없는 비공식 팬 프로젝트예요 · 개인 제작</span>
     <span class="links">
       <a href="/status/">상태판</a>
       <a href="/bots/">봇 설치 가이드</a>
       <a href="/api-docs/">API 문서</a>
+      <a href="/dmarc/">DMARC</a>
       <a href="/json/">JSON 도구</a>
       <a href="/time/">타임스탬프</a>
       <a href="/privacy/">개인정보</a>
@@ -335,15 +456,192 @@
 (function(){
   "use strict";
   var MAIL = ["contact", "yongji.is-a.dev"].join("@");
+
+  var LANG = {
+    kr: {
+      h1: "문의 · 연락",
+      lead: "버그 제보, 기능 제안, 그냥 안부 — 이메일이나 디스코드 <code>/제보</code>로 편하게 보내 주세요.",
+      priv: "<strong>스텔노트(StelNote)는 스텔라이브(STELLIVE)와 관계없는 비공식 팬 프로젝트예요.</strong> 공개 봇 2종과 팬 API, 웹에 대한 문의를 이곳에서 받아요.",
+      statusLink: "상태판",
+      statusAria: "서비스 상태판",
+      sec1: "01 · 이메일",
+      emailTitle: "메일로 문의하기",
+      replyBadge: "보통 1~2일 내 답장",
+      emailSub: "버그 제보 · 기능 제안 · 제보 기록 삭제 요청 · 협업 문의 모두 이 주소로 받아요. <b>봇 버그는 디스코드 <code>/제보</code>가 더 빨라요.</b>",
+      copy: "복사",
+      copied: "복사됨",
+      copyAria: "이메일 주소 복사",
+      mailSend: "메일 쓰기",
+      mailSendAria: "메일 쓰기",
+      emailTxt: "제보 기록이나 서버 설정 삭제를 요청할 때는 <b>제보 번호(<code>R-1001</code>…) 또는 보낸 디스코드 사용자 이름</b>을 함께 적어 주세요.",
+      tplTitle: "템플릿으로 바로 쓰기",
+      tplSub: "제목과 간단한 양식이 미리 채워진 메일이 열려요",
+      tplBugT: "버그 제보",
+      tplBugD: "어떤 봇·사이트인지, 상황과 재현 방법",
+      tplBugAria: "버그 제보 템플릿으로 메일 쓰기",
+      tplCollabT: "협업 · 일반 문의",
+      tplCollabD: "협업 제안, 간단한 질문, 그냥 안부",
+      tplCollabAria: "협업·일반 문의 템플릿으로 메일 쓰기",
+      tplSecT: "도메인 · 보안 문의",
+      tplSecD: "취약점 제보, 도메인·메일 인증 관련 문의",
+      tplSecAria: "도메인·보안 문의 템플릿으로 메일 쓰기",
+      tplGo: "메일 쓰기",
+      tplNote: "메일 앱이 열리지 않으면 위 <b>복사</b> 버튼으로 주소를 복사해 보내 주세요. 보안 신고는 <a href=\"/.well-known/security.txt\"><code>security.txt</code></a> 기준도 함께 봐 주세요.",
+      emailNote: "받은 메일은 문의 확인과 답장 목적으로만 사용해요. 저장하는 항목은 <a href=\"/privacy/\">개인정보 안내</a>에 정리해 뒀어요.",
+      sec2: "02 · 디스코드 봇 문의",
+      discordTitle: "봇 버그 · 건의",
+      discordSub: "스텔노트 공개 봇 2종에 설치하면 슬래시 명령어로 바로 제보할 수 있어요 · <a href=\"/bots/\">봇 설치 가이드 →</a>",
+      dlist1: "<b>스텔노트 알림 봇</b><code>/제보</code> 로 버그·건의·문의를 보내고, <code>/제보확인</code> 으로 처리 상태를 확인해요.",
+      dlist2: "<b>자동클립 수집 봇</b><code>/제보</code> 로 버그·건의·문의를 보내요.",
+      discordNote: "제보에는 번호(<code>R-1001</code>…)가 붙고, 내용은 비공개 제보 표와 운영자 채널에만 기록돼요. 자세한 저장 범위와 삭제 방법은 <a href=\"/privacy/#delete\">개인정보 안내</a>에서 확인해요.",
+      quickTitle: "바로가기",
+      qBots: "봇 설치 가이드",
+      qPrivacy: "개인정보 · 라이선스",
+      qDmarc: "DMARC 리포트 뷰어",
+      qDns: "DNS 조회",
+      qCard: "명함",
+      qStatus: "서비스 상태",
+      memoTitle: "개발 메모 · 메일 알림 봇 구성 예시",
+      memoWarn: "<b>구성 예시예요.</b> 지금 이 사이트에 실제로 연결된 폼·봇이 아니고, 실제 작동 코드도 아니에요. 문의는 위 이메일이나 디스코드 <code>/제보</code>로 받아요.",
+      memoArch: "[문의 폼]  브라우저에서 전송\n   │\n   ├─① Web3Forms (무료 월 250건)\n   │     └─▶ contact@ 메일함 · Zoho 무료 웹메일\n   │\n   └─② Cloudflare Worker (무료 하루 10만 요청)\n         └─▶ Discord 웹훅 → 비공개 채널 알림",
+      memoL1: "<b>① 메일 — Web3Forms</b>폼을 보내면 Web3Forms가 contact@ 메일함으로 메일을 보내요. 무료 플랜은 월 250건·30일 보관, honeypot·hCaptcha 스팸 차단을 포함해요.",
+      memoL2: "<b>② Discord — Cloudflare Worker + 웹훅</b>같은 제출을 Worker가 받아 Discord 웹훅으로 비공개 채널에 게시해요. Workers 무료 플랜은 하루 10만 요청 한도예요.",
+      memoL3: "<b>왜 두 갈래로 보내나</b>Zoho 무료 플랜은 IMAP/POP·자동 전달이 없어 웹메일에서만 확인할 수 있고, Web3Forms 무료에는 Discord·웹훅 연동이 없어요(유료 PRO 기능). 그래서 무료로 묶으려면 작은 Worker 중계가 필요해요.",
+      memoL4: "<b>주의할 점</b>Discord 웹훅은 채널에만 게시하고 DM은 보낼 수 없어요 — 나만 있는 비공개 채널을 쓰면 돼요. Web3Forms access key는 공개돼도 되는 폼 키(비밀키 아님)이고, Worker에는 웹훅 URL을 환경변수로 숨겨요.",
+      memoSrc: "2026-12 기준 각 서비스 공개 문서·요금표 확인 · 실제 연결된 기능 아님(구성 예시)",
+      footNote: "스텔노트는 스텔라이브와 관계없는 비공식 팬 프로젝트예요 · 개인 제작",
+      toastCopied: "이메일 주소를 복사했어요"
+    },
+    en: {
+      h1: "Contact",
+      lead: "Bug reports, feature ideas, or just a hello — reach me by email or with the Discord <code>/제보</code> command.",
+      priv: "<strong>StelNote is an unofficial fan project, not affiliated with STELLIVE.</strong> Questions about the two public bots, the fan API and the site all come here.",
+      statusLink: "Status",
+      statusAria: "Service status",
+      sec1: "01 · Email",
+      emailTitle: "Email me",
+      replyBadge: "Usually replies within 1–2 days",
+      emailSub: "Bug reports, feature ideas, report deletion requests and collaboration inquiries all go to this address. <b>For bot bugs, Discord <code>/제보</code> is faster.</b>",
+      copy: "Copy",
+      copied: "Copied",
+      copyAria: "Copy email address",
+      mailSend: "Compose",
+      mailSendAria: "Compose email",
+      emailTxt: "When asking to delete a report record or server settings, include the <b>report number (<code>R-1001</code>…) or the Discord username you sent it with</b>.",
+      tplTitle: "Start from a template",
+      tplSub: "Opens a mail with the subject and a short form prefilled",
+      tplBugT: "Bug report",
+      tplBugD: "Which bot or page, what happened, how to reproduce",
+      tplBugAria: "Compose a bug report email from template",
+      tplCollabT: "Collaboration · General",
+      tplCollabD: "Ideas, quick questions, or just a hello",
+      tplCollabAria: "Compose a collaboration or general inquiry email from template",
+      tplSecT: "Domain · Security",
+      tplSecD: "Vulnerability reports, domain or mail auth questions",
+      tplSecAria: "Compose a domain or security inquiry email from template",
+      tplGo: "Compose",
+      tplNote: "If your mail app doesn't open, use the <b>Copy</b> button above and send it from there. For security reports, see also <a href=\"/.well-known/security.txt\"><code>security.txt</code></a>.",
+      emailNote: "Mail I receive is used only to check your inquiry and reply. What gets stored is listed in the <a href=\"/privacy/\">privacy notice</a>.",
+      sec2: "02 · Discord bots",
+      discordTitle: "Bot bugs · ideas",
+      discordSub: "Install either StelNote public bot and report right from a slash command · <a href=\"/bots/\">Bot setup guide →</a>",
+      dlist1: "<b>StelNote notification bot</b>Send bugs, ideas and questions with <code>/제보</code>, and check the status with <code>/제보확인</code>.",
+      dlist2: "<b>Auto-clip bot</b>Send bugs, ideas and questions with <code>/제보</code>.",
+      discordNote: "Each report gets a number (<code>R-1001</code>…) and is recorded only in a private report table and the operator channel. See the <a href=\"/privacy/#delete\">privacy notice</a> for what is stored and how to delete it.",
+      quickTitle: "Links",
+      qBots: "Bot setup guide",
+      qPrivacy: "Privacy · License",
+      qDmarc: "DMARC report viewer",
+      qDns: "DNS lookup",
+      qCard: "Card",
+      qStatus: "Service status",
+      memoTitle: "Dev memo · mail alert bot sketch",
+      memoWarn: "<b>This is a design sketch.</b> Nothing here is wired up on this site, and it isn't working code. Inquiries come in through the email above or Discord <code>/제보</code>.",
+      memoArch: "[contact form]  sent from the browser\n   │\n   ├─① Web3Forms (free 250/month)\n   │     └─▶ contact@ inbox · Zoho free webmail\n   │\n   └─② Cloudflare Worker (free 100k req/day)\n         └─▶ Discord webhook → private channel alert",
+      memoL1: "<b>① Mail — Web3Forms</b>When the form is sent, Web3Forms emails the contact@ inbox. The free plan includes 250 submissions/month, 30-day history, and honeypot + hCaptcha spam protection.",
+      memoL2: "<b>② Discord — Cloudflare Worker + webhook</b>The same submission is received by a Worker and posted to a private channel through a Discord webhook. The Workers free plan allows 100,000 requests/day.",
+      memoL3: "<b>Why two paths</b>Zoho's free plan has no IMAP/POP or auto-forwarding, so the inbox is webmail only; Web3Forms' free plan has no Discord or webhook integration (that's a paid PRO feature). A small Worker relay is what ties it together for free.",
+      memoL4: "<b>Caveats</b>A Discord webhook can only post to its channel and cannot send DMs — use a private channel only you can see. A Web3Forms access key is a public form key by design (not a secret); keep the webhook URL in a Worker environment variable.",
+      memoSrc: "Checked against public docs & pricing as of Dec 2026 · not connected, design sketch only",
+      footNote: "StelNote is an unofficial fan project, not affiliated with STELLIVE · made solo",
+      toastCopied: "Email address copied"
+    }
+  };
+
+  var TPL = {
+    bug: {
+      kr: { subject: "[버그]", body: "안녕하세요, 버그 제보드려요.\n\n· 어떤 봇·사이트:\n· 어떤 상황에서:\n· 기대한 동작:\n· 실제 동작:\n· 재현 방법·링크:\n" },
+      en: { subject: "[Bug]", body: "Hi,\n\nI found a bug.\n\n- Bot / page:\n- What happened:\n- Expected:\n- Actual:\n- Steps to reproduce / link:\n" }
+    },
+    collab: {
+      kr: { subject: "[문의]", body: "안녕하세요,\n\n문의드릴 내용을 적어 주세요.\n\n· 이름·닉네임:\n· 관련 링크:\n" },
+      en: { subject: "[Inquiry]", body: "Hi,\n\nI'd like to ask about:\n\n- Name / handle:\n- Relevant link:\n" }
+    },
+    sec: {
+      kr: { subject: "[보안]", body: "안녕하세요, 도메인·보안 관련 문의드려요.\n\n· 관련 도메인·기능:\n· 내용:\n· 재현·영향 (있다면):\n" },
+      en: { subject: "[Security]", body: "Hi,\n\nI have a domain or security question.\n\n- Domain / feature:\n- Details:\n- Impact or reproduction (if any):\n" }
+    }
+  };
+
+  var lang = "kr";
+  try { if (localStorage.getItem("pl7_lang") === "en") lang = "en"; } catch (e) {}
+
+  var i18nEls = document.querySelectorAll("[data-i18n]");
+  var i18nHtmlEls = document.querySelectorAll("[data-i18n-html]");
+  var i18nAriaEls = document.querySelectorAll("[data-i18n-aria]");
+  var btnKr = document.getElementById("langKr");
+  var btnEn = document.getElementById("langEn");
   var addr = document.getElementById("mailAddr");
   var copyBtn = document.getElementById("btnCopyMail");
   var copyLabel = document.getElementById("copyLabel");
   var sendBtn = document.getElementById("mailSend");
   var toastEl = document.getElementById("toast");
+  var tplEls = Array.prototype.slice.call(document.querySelectorAll(".tpl[data-tpl]"));
+  var copyState = "idle", timer = null, toastTimer = null;
+
   if (addr) { addr.textContent = MAIL; addr.href = "mailto:" + MAIL; }
   if (sendBtn) sendBtn.href = "mailto:" + MAIL;
-  if (!copyBtn || !addr) return;
-  var timer = null, toastTimer = null;
+
+  function t(key){ return (LANG[lang] && LANG[lang][key]) || LANG.kr[key] || ""; }
+
+  function buildTplHref(kind){
+    var d = TPL[kind] && (TPL[kind][lang] || TPL[kind].kr);
+    if (!d) return "#";
+    return "mailto:" + MAIL + "?subject=" + encodeURIComponent(d.subject) + "&body=" + encodeURIComponent(d.body);
+  }
+
+  function applyLang(){
+    document.documentElement.lang = lang === "kr" ? "ko" : "en";
+    for (var i = 0; i < i18nEls.length; i++) {
+      var el = i18nEls[i];
+      var v = t(el.getAttribute("data-i18n"));
+      if (v) el.textContent = v;
+    }
+    for (var j = 0; j < i18nHtmlEls.length; j++) {
+      var eh = i18nHtmlEls[j];
+      var vh = t(eh.getAttribute("data-i18n-html"));
+      if (vh) eh.innerHTML = vh;
+    }
+    for (var k = 0; k < i18nAriaEls.length; k++) {
+      var ea = i18nAriaEls[k];
+      var va = t(ea.getAttribute("data-i18n-aria"));
+      if (va) ea.setAttribute("aria-label", va);
+    }
+    if (btnKr) { btnKr.classList.toggle("on", lang === "kr"); btnKr.setAttribute("aria-pressed", lang === "kr" ? "true" : "false"); }
+    if (btnEn) { btnEn.classList.toggle("on", lang === "en"); btnEn.setAttribute("aria-pressed", lang === "en" ? "true" : "false"); }
+    if (copyLabel) copyLabel.textContent = copyState === "copied" ? t("copied") : t("copy");
+    for (var m = 0; m < tplEls.length; m++) {
+      tplEls[m].href = buildTplHref(tplEls[m].getAttribute("data-tpl"));
+    }
+  }
+
+  function setLang(next){
+    lang = next === "en" ? "en" : "kr";
+    try { localStorage.setItem("pl7_lang", lang); } catch (e) {}
+    applyLang();
+  }
+  if (btnKr) btnKr.addEventListener("click", function(){ setLang("kr"); });
+  if (btnEn) btnEn.addEventListener("click", function(){ setLang("en"); });
 
   function toast(msg){
     if (!toastEl) return;
@@ -353,38 +651,44 @@
     toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 1800);
   }
   function reset(){
+    copyState = "idle";
     copyBtn.classList.remove("ok");
-    if (copyLabel) copyLabel.textContent = "복사";
+    if (copyLabel) copyLabel.textContent = t("copy");
   }
   function done(){
+    copyState = "copied";
     copyBtn.classList.add("ok");
-    if (copyLabel) copyLabel.textContent = "복사됨";
-    toast("이메일 주소를 복사했어요");
+    if (copyLabel) copyLabel.textContent = t("copied");
+    toast(t("toastCopied"));
     clearTimeout(timer);
     timer = setTimeout(reset, 1600);
   }
-  copyBtn.addEventListener("click", function(){
-    var text = MAIL;
-    function fallback(){
-      try {
-        var ta = document.createElement("textarea");
-        ta.value = text;
-        ta.setAttribute("readonly", "");
-        ta.style.position = "fixed";
-        ta.style.opacity = "0";
-        document.body.appendChild(ta);
-        ta.select();
-        var ok = document.execCommand("copy");
-        document.body.removeChild(ta);
-        if (ok) done();
-      } catch (e) {}
-    }
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(text).then(done, fallback);
-    } else {
-      fallback();
-    }
-  });
+  if (copyBtn && addr) {
+    copyBtn.addEventListener("click", function(){
+      var text = MAIL;
+      function fallback(){
+        try {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+          if (ok) done();
+        } catch (e) {}
+      }
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else {
+        fallback();
+      }
+    });
+  }
+
+  applyLang();
 })();
 </script>
 </body>

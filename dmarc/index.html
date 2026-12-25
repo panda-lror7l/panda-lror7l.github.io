@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DMARC 리포트 뷰어 — XML 집계 리포트 요약</title>
+<meta name="description" content="DMARC 집계 리포트(XML)를 브라우저 안에서만 파싱해 발신 IP · 건수 · SPF/DKIM 통과 · disposition을 요약 카드와 표로 보여 주는 초경량 개발자 도구예요. 서버 전송 없음.">
+<meta name="author" content="panda-lror7l">
+<meta name="theme-color" content="#09090b">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DMARC 리포트 뷰어 — XML 집계 리포트 요약">
+<meta property="og:description" content="DMARC 집계 리포트(XML)를 브라우저에서만 파싱해 발신 IP별 SPF·DKIM 통과와 처리 결과를 요약">
+<meta property="og:url" content="https://yongji.is-a.dev/dmarc/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://yongji.is-a.dev/dmarc/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309090b'/%3E%3Crect x='.75' y='.75' width='62.5' height='62.5' rx='13.4' fill='none' stroke='%23ffffff' stroke-opacity='.16' stroke-width='1.5'/%3E%3Cpath d='M23 45V19h9.9c5.5 0 8.9 2.7 8.9 7.4s-3.4 7.6-8.9 7.6H28.6V45Zm5.6-15.3h3.6c2.5 0 3.9-1.1 3.9-3.2s-1.4-3.2-3.9-3.2h-3.6Z' fill='%23ededf0'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#09090b;--panel:#0c0c10;--panel-2:#101016;
+    --line:rgba(255,255,255,.08);--line-2:rgba(255,255,255,.05);--line-hi:rgba(255,255,255,.18);
+    --fg:#ededf0;--dim:#a1a1aa;--mute:#71717a;
+    --ok:#3ecf8e;--warn:#f0b429;--bad:#f87171;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Helvetica,Arial,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR","Liberation Sans",system-ui,sans-serif;
+    color-scheme:dark;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  html,body{margin:0;padding:0}
+  body{
+    min-height:100vh;min-height:100dvh;background:var(--bg);color:var(--fg);
+    font-family:var(--sans);font-size:15px;line-height:1.65;letter-spacing:-.011em;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+    word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;
+  }
+  ::selection{background:rgba(255,255,255,.16);color:#fff}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+  h1,h2,h3,p,ul{margin:0}
+  ul{padding:0;list-style:none}
+  .mono{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:0}
+  :focus-visible{outline:1px solid rgba(255,255,255,.55);outline-offset:2px;border-radius:8px}
+
+  .backdrop{position:fixed;inset:0;z-index:0;pointer-events:none}
+  .backdrop .ambient{position:absolute;inset:0;background:radial-gradient(900px 460px at 50% -6%,rgba(255,255,255,.055),transparent 72%)}
+  .backdrop .grid{
+    position:absolute;inset:0;
+    background-image:linear-gradient(to right,rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.028) 1px,transparent 1px);
+    background-size:56px 56px;
+    -webkit-mask-image:radial-gradient(120% 78% at 50% 0%,#000 20%,transparent 82%);
+    mask-image:radial-gradient(120% 78% at 50% 0%,#000 20%,transparent 82%);
+  }
+
+  .topbar{
+    position:sticky;top:0;z-index:40;background:rgba(9,9,11,.86);
+    -webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .wrap{width:min(760px,calc(100% - 32px));margin:0 auto}
+  .bar{height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{display:flex;align-items:center;gap:9px;min-width:0}
+  .brand-mark{
+    width:22px;height:22px;flex:none;display:grid;place-items:center;border-radius:6px;
+    background:linear-gradient(160deg,#fafafa,#cfcfd6);color:#09090b;
+    font-size:12px;font-weight:700;letter-spacing:-.02em;
+    box-shadow:inset 0 0 0 1px rgba(0,0,0,.26),0 1px 2px rgba(0,0,0,.5);
+  }
+  .brand-text{font-family:var(--mono);font-size:13px;color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brand-text .slash{color:var(--mute);margin:0 2px}
+  .brand-text .dim{color:var(--dim)}
+  .bar-link{
+    flex:none;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px;
+    border:1px solid var(--line);border-radius:8px;font-size:12px;color:var(--dim);
+    transition:border-color .16s,color .16s,background .16s;
+  }
+  .bar-link:hover{color:var(--fg);border-color:var(--line-hi);background:rgba(255,255,255,.05)}
+  .bar-link svg{width:13px;height:13px}
+
+  .suite{border-top:1px solid var(--line-2)}
+  .suite-in{display:flex;align-items:center;gap:4px;height:34px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+  .suite-in::-webkit-scrollbar{display:none}
+  .suite-in a{
+    flex:none;display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:7px;
+    font-size:11.5px;color:var(--mute);letter-spacing:.01em;transition:color .15s,background .15s;
+  }
+  .suite-in a:hover{color:var(--dim)}
+  .suite-in a[aria-current="page"]{color:var(--fg);background:rgba(255,255,255,.06)}
+
+  main{position:relative;z-index:1;padding:30px 0 46px}
+  .page-head{margin-bottom:14px}
+  h1{font-size:clamp(22px,4.6vw,28px);font-weight:600;letter-spacing:-.03em;line-height:1.25}
+  .lead{margin-top:7px;font-size:13.5px;color:var(--dim);max-width:58ch;text-wrap:pretty}
+  .lead b{color:#d4d4d8;font-weight:600}
+  code{font-family:var(--mono);font-size:11px;color:#c9c9d3;background:rgba(255,255,255,.05);padding:1px 4px;border-radius:4px}
+
+  .input-card{
+    padding:13px;border:1px solid var(--line);border-radius:16px;
+    background:linear-gradient(180deg,#0e0e13 0%,#0a0a0d 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 20px 50px -34px rgba(0,0,0,.9);
+    transition:border-color .15s,background .15s;
+  }
+  .input-card.drag{border-color:var(--line-hi);background:#101017}
+  .input-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 8px;margin-bottom:8px}
+  .input-head .k{font-size:10px;font-weight:600;letter-spacing:.1em;color:var(--mute)}
+  .input-head .hint{font-size:10.5px;color:var(--mute)}
+  #xmlInput{
+    display:block;width:100%;min-height:140px;resize:vertical;padding:10px 11px;
+    border:1px solid var(--line-2);border-radius:11px;background:#070709;color:#d4d4d8;
+    font-family:var(--mono);font-size:12px;line-height:1.55;letter-spacing:0;outline:none;
+    transition:border-color .15s;
+  }
+  #xmlInput::placeholder{color:#55555f}
+  #xmlInput:focus{border-color:var(--line-hi)}
+  .actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:5px;height:32px;padding:0 11px;
+    border:1px solid var(--line);border-radius:8px;background:rgba(255,255,255,.03);
+    font-size:12px;color:var(--dim);cursor:pointer;
+    transition:border-color .16s,color .16s,background .16s,transform .1s;
+  }
+  .btn:hover{border-color:var(--line-hi);color:var(--fg);background:rgba(255,255,255,.06)}
+  .btn:active{transform:scale(.97)}
+  .btn.primary{background:#fafafa;border-color:#fafafa;color:#09090b;font-weight:600}
+  .btn.primary:hover{background:#fff;border-color:#fff}
+  .btn svg{width:13px;height:13px;flex:none}
+  .drop-hint{margin-top:8px;font-size:10.5px;color:var(--mute)}
+
+  .status{margin-top:10px;min-height:18px;font-size:11.5px;line-height:1.55;color:var(--mute)}
+  .status[data-kind="ok"]{color:var(--ok)}
+  .status[data-kind="warn"]{color:var(--warn)}
+  .status[data-kind="err"]{color:#e0a3a3}
+
+  .sample-banner{
+    display:flex;align-items:flex-start;gap:8px;margin-top:14px;padding:10px 12px;
+    border:1px solid rgba(240,180,41,.28);border-radius:12px;background:rgba(240,180,41,.06);
+    font-size:11.5px;line-height:1.55;color:#d8c790;
+  }
+  .sample-banner svg{flex:none;width:14px;height:14px;margin-top:3px;color:var(--warn)}
+  .sample-banner b{color:var(--warn);font-weight:600}
+
+  .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+  .stat{
+    display:flex;flex-direction:column;gap:3px;min-width:0;padding:12px 13px;border:1px solid var(--line);border-radius:14px;
+    background:linear-gradient(180deg,#0e0e13,#0a0a0d);box-shadow:inset 0 1px 0 rgba(255,255,255,.04);
+  }
+  .stat-k{font-size:9.5px;font-weight:600;letter-spacing:.1em;color:var(--mute)}
+  .stat-v{font-size:22px;font-weight:600;letter-spacing:-.02em;line-height:1.2;color:var(--fg)}
+  .stat-s{font-size:10.5px;color:var(--mute);line-height:1.45}
+  .stat.ok .stat-v{color:var(--ok)}
+  .stat.bad .stat-v{color:var(--bad)}
+
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:22px 2px 9px}
+  .sec-title{font-size:11px;font-weight:600;letter-spacing:.12em;color:var(--mute);text-transform:uppercase}
+  .sec-meta{font-size:11px;color:var(--mute);letter-spacing:.02em}
+
+  .kv{
+    border:1px solid var(--line);border-radius:16px;overflow:hidden;
+    background:linear-gradient(180deg,#0c0c10 0%,#0a0a0d 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.04);
+  }
+  .kv li{display:flex;align-items:baseline;gap:10px;padding:9px 13px;font-size:12px;line-height:1.55}
+  .kv li + li{border-top:1px solid var(--line-2)}
+  .kv-k{flex:none;width:86px;font-size:11px;color:var(--mute)}
+  .kv-v{flex:1;min-width:0;color:#d4d4d8;overflow-wrap:anywhere}
+  .kv-v.mono{font-size:11.5px}
+  .kv-v a{color:var(--dim);text-decoration:underline;text-underline-offset:2px}
+  .kv-v a:hover{color:#fff}
+
+  .table-wrap{
+    overflow-x:auto;-webkit-overflow-scrolling:touch;
+    border:1px solid var(--line);border-radius:16px;
+    background:linear-gradient(180deg,#0c0c10 0%,#0a0a0d 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.04);
+  }
+  table.rec{width:100%;min-width:640px;border-collapse:collapse;font-size:12px}
+  table.rec th{
+    padding:10px 12px;text-align:left;font-size:9.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;
+    color:var(--mute);border-bottom:1px solid var(--line);background:rgba(255,255,255,.015);white-space:nowrap;
+  }
+  table.rec th.num,table.rec td.num{text-align:right}
+  table.rec td{padding:11px 12px;vertical-align:top;border-top:1px solid var(--line-2);color:var(--dim);line-height:1.45}
+  table.rec tbody tr:first-child td{border-top:0}
+  table.rec tbody tr.fail td:first-child{box-shadow:inset 2px 0 0 rgba(248,113,113,.55)}
+  table.rec tbody tr.pass td:first-child{box-shadow:inset 2px 0 0 rgba(62,207,142,.4)}
+  table.rec th:first-child,table.rec td:first-child{min-width:176px}
+  .ip-main{display:flex;align-items:center;gap:7px;font-size:12.5px;color:#e3e3ea;white-space:nowrap;line-height:1.45}
+  .dot{width:7px;height:7px;flex:none;border-radius:50%;background:var(--mute)}
+  .dot.ok{background:var(--ok);box-shadow:0 0 0 3px rgba(62,207,142,.14)}
+  .dot.bad{background:var(--bad);box-shadow:0 0 0 3px rgba(248,113,113,.14)}
+  .sub{display:block;margin-top:3px;font-size:10.5px;line-height:1.5;color:var(--mute);overflow-wrap:anywhere;word-break:break-word}
+  .pill{
+    display:inline-flex;align-items:center;height:20px;padding:0 7px;border:1px solid var(--line);border-radius:6px;
+    font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.02em;color:var(--dim);white-space:nowrap;
+  }
+  .pill.ok{color:var(--ok);border-color:rgba(62,207,142,.3);background:rgba(62,207,142,.08)}
+  .pill.warn{color:var(--warn);border-color:rgba(240,180,41,.3);background:rgba(240,180,41,.08)}
+  .pill.bad{color:var(--bad);border-color:rgba(248,113,113,.3);background:rgba(248,113,113,.08)}
+  .pill.dim{color:var(--dim)}
+  td.empty{text-align:center;padding:22px 12px;color:var(--mute);font-size:12px}
+  .tbl-note{margin-top:8px;font-size:10.5px;line-height:1.6;color:var(--mute)}
+  .scroll-hint{display:none;margin:0 2px 7px;font-size:10.5px;color:var(--mute)}
+  @media (max-width:640px){.scroll-hint{display:block}}
+
+  .note-box{
+    display:flex;align-items:flex-start;gap:9px;margin-top:20px;padding:11px 13px;
+    border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.02);
+    font-size:11.5px;line-height:1.65;color:var(--mute);
+  }
+  .note-box svg{flex:none;width:14px;height:14px;margin-top:3px;color:var(--dim)}
+  .note-box code{font-size:10.5px}
+  .note-box a{color:var(--dim);text-decoration:underline;text-underline-offset:2px}
+  .note-box a:hover{color:#fff}
+
+  .foot{
+    margin-top:26px;padding-top:16px;border-top:1px solid var(--line-2);
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;
+    font-size:11px;line-height:1.6;color:var(--mute);
+  }
+  .foot .links{display:flex;flex-wrap:wrap;gap:10px 14px}
+  .foot a{transition:color .15s}
+  .foot a:hover{color:var(--dim)}
+
+  @media (max-width:600px){
+    .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:430px){
+    .wrap{width:calc(100% - 24px)}
+    main{padding-top:22px}
+    .bar-link span{display:none}
+    .bar-link{padding:0 8px}
+    .input-card{padding:11px}
+    .kv li{padding:9px 12px;gap:8px}
+    .kv-k{width:72px}
+    .suite-in{gap:2px}
+    .suite-in a{padding:0 7px;font-size:11px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important}
+  }
+</style>
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"><div class="ambient"></div><div class="grid"></div></div>
+
+<header class="topbar">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="yongji.is-a.dev 홈">
+      <span class="brand-mark" aria-hidden="true">Y</span>
+      <span class="brand-text">yongji<span class="dim">.is-a.dev</span><span class="slash">/</span>dmarc</span>
+    </a>
+    <a class="bar-link" href="/dns/" aria-label="DNS 조회 도구">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+      <span>DNS 조회</span>
+    </a>
+  </div>
+  <nav class="suite" aria-label="개발 도구">
+    <div class="wrap suite-in">
+      <a href="/status/">상태</a>
+      <a href="/bots/">봇</a>
+      <a href="/api-docs/">API 문서</a>
+      <a href="/changelog/">변경 기록</a>
+      <a href="/faq/">FAQ</a>
+      <a href="/contact/">문의</a>
+      <a href="/privacy/">개인정보</a>
+      <a href="/dns/">DNS</a>
+      <a href="/dmarc/" aria-current="page">DMARC</a>
+      <a href="/json/">JSON 도구</a>
+      <a href="/time/">타임스탬프</a>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <h1>DMARC 리포트 뷰어</h1>
+    <p class="lead">DMARC 집계 리포트(XML)를 붙여 넣거나 파일로 올리면 <b>이 브라우저 안에서만</b> 파싱해서 발신 IP별 SPF·DKIM 통과와 처리 결과를 요약해요. 어디로도 전송하지 않아요.</p>
+  </div>
+
+  <div class="input-card" id="inputCard">
+    <div class="input-head">
+      <span class="k mono">XML</span>
+      <span class="hint">파일 최대 5MB · 브라우저에서만 파싱 · 서버 전송 없음</span>
+    </div>
+    <textarea id="xmlInput" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="DMARC 리포트 XML" placeholder="&lt;?xml version='1.0'?&gt; … &lt;feedback&gt; DMARC 리포트 XML을 붙여 넣으세요"></textarea>
+    <input type="file" id="fileInput" accept=".xml,.txt,.gz,text/xml,application/xml,application/gzip" hidden>
+    <div class="actions">
+      <label class="btn primary" for="fileInput" id="filePick" tabindex="0" role="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4 15v2.5A2.5 2.5 0 0 0 6.5 20h11a2.5 2.5 0 0 0 2.5-2.5V15"/></svg>
+        <span>XML 파일 선택</span>
+      </label>
+      <button type="button" class="btn" id="btnParse">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="18" cy="18" r="2.6"/></svg>
+        <span>요약하기</span>
+      </button>
+      <button type="button" class="btn" id="btnSample">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg>
+        <span>샘플로 체험</span>
+      </button>
+      <button type="button" class="btn" id="btnClear">
+        <span>비우기</span>
+      </button>
+    </div>
+    <p class="drop-hint">파일을 이 상자에 끌어다 놓아도 돼요 · <code>.xml.gz</code>는 지원 브라우저에서 바로 풀어요</p>
+  </div>
+  <p class="status" id="status" role="status" aria-live="polite">XML을 붙여 넣고 <b>요약하기</b>를 누르거나 <b>샘플로 체험</b>을 눌러 보세요.</p>
+
+  <div id="results" hidden>
+    <div class="sample-banner" id="sampleBanner" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+      <p><b>샘플 데이터예요.</b> 실제로 받은 리포트가 아니라 화면을 보여 주려고 만든 예시 XML이에요.</p>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <span class="stat-k mono">MESSAGES</span>
+        <span class="stat-v mono" id="statTotal">0</span>
+        <span class="stat-s" id="statTotalSub">레코드 0개</span>
+      </div>
+      <div class="stat" id="statPassCard">
+        <span class="stat-k mono">DMARC PASS</span>
+        <span class="stat-v mono" id="statPass">0</span>
+        <span class="stat-s" id="statPassSub">0%</span>
+      </div>
+      <div class="stat" id="statFailCard">
+        <span class="stat-k mono">DMARC FAIL</span>
+        <span class="stat-v mono" id="statFail">0</span>
+        <span class="stat-s" id="statFailSub">0%</span>
+      </div>
+      <div class="stat">
+        <span class="stat-k mono">SOURCE IP</span>
+        <span class="stat-v mono" id="statIps">0</span>
+        <span class="stat-s">고유 발신 IP</span>
+      </div>
+    </div>
+
+    <div class="sec-head">
+      <h2 class="sec-title">리포트 정보</h2>
+      <span class="sec-meta mono">METADATA · POLICY</span>
+    </div>
+    <ul class="kv" id="metaList"></ul>
+
+    <div class="sec-head">
+      <h2 class="sec-title">레코드</h2>
+      <span class="sec-meta mono" id="recMeta">0개 · 건수순</span>
+    </div>
+    <p class="scroll-hint">← 표를 좌우로 밀어서 DKIM·처리 열까지 볼 수 있어요</p>
+    <div class="table-wrap" id="recWrap" tabindex="0" role="region" aria-label="레코드 표 (가로 스크롤)">
+      <table class="rec">
+        <thead>
+          <tr>
+            <th scope="col">발신 IP · 헤더 From</th>
+            <th scope="col" class="num">건수</th>
+            <th scope="col">SPF</th>
+            <th scope="col">DKIM</th>
+            <th scope="col">처리</th>
+          </tr>
+        </thead>
+        <tbody id="recBody"></tbody>
+      </table>
+    </div>
+    <p class="tbl-note" id="tblNote">SPF·DKIM 배지는 DMARC 정책 평가 결과(<code>policy_evaluated</code>), 아래 작은 글씨는 원본 인증 결과(<code>auth_results</code>)예요. 원본 인증이 통과여도 도메인이 정렬(alignment)되지 않으면 정책 평가는 <code>fail</code>일 수 있어요. DMARC 통과는 SPF·DKIM 중 하나라도 정렬된 <code>pass</code>면 돼요.</p>
+  </div>
+
+  <div class="note-box">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+    <p>모든 파싱은 이 브라우저의 <code>DOMParser</code>로만 해요. 붙여 넣은 XML과 파일은 어디로도 전송되지 않고, 새로 고침하면 사라져요. DMARC 집계 리포트는 도메인의 <code>rua</code> 주소로 보내지는 XML 첨부 메일이에요 — 도메인 인증 상태는 <a href="/dns/">DNS 조회</a>와 <a href="/status/">상태판</a>에서 볼 수 있어요.</p>
+  </div>
+
+  <footer class="foot">
+    <span>비공식 팬 프로젝트예요 · 리포트는 이 브라우저를 벗어나지 않아요 · 개인 제작</span>
+    <span class="links">
+      <a href="/dns/">DNS 조회</a>
+      <a href="/status/">상태판</a>
+      <a href="/faq/">FAQ</a>
+      <a href="/privacy/">개인정보</a>
+      <a href="/contact/">문의</a>
+      <a href="/">yongji.is-a.dev</a>
+    </span>
+  </footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var MAX_BYTES = 5 * 1024 * 1024;
+  var MAX_RECORDS = 3000;
+  var MAX_ROWS_SHOWN = 500;
+
+  var SAMPLE_XML = `<?xml version="1.0" encoding="UTF-8"?>
+<feedback>
+  <report_metadata>
+    <org_name>Google Inc.</org_name>
+    <email>noreply-dmarc-support@google.com</email>
+    <extra_contact_info>https://support.google.com/a/answer/2466580</extra_contact_info>
+    <report_id>sample-20261201-0001</report_id>
+    <date_range>
+      <begin>1796083200</begin>
+      <end>1796169600</end>
+    </date_range>
+  </report_metadata>
+  <policy_published>
+    <domain>yongji.is-a.dev</domain>
+    <adkim>r</adkim>
+    <aspf>r</aspf>
+    <p>reject</p>
+    <sp>reject</sp>
+    <pct>100</pct>
+    <fo>1</fo>
+  </policy_published>
+  <record>
+    <row>
+      <source_ip>209.85.220.41</source_ip>
+      <count>312</count>
+      <policy_evaluated>
+        <disposition>none</disposition>
+        <dkim>pass</dkim>
+        <spf>pass</spf>
+      </policy_evaluated>
+    </row>
+    <identifiers>
+      <header_from>yongji.is-a.dev</header_from>
+    </identifiers>
+    <auth_results>
+      <dkim>
+        <domain>yongji.is-a.dev</domain>
+        <selector>zmail</selector>
+        <result>pass</result>
+        <human_result>pass</human_result>
+      </dkim>
+      <spf>
+        <domain>yongji.is-a.dev</domain>
+        <scope>mfrom</scope>
+        <result>pass</result>
+      </spf>
+    </auth_results>
+  </record>
+  <record>
+    <row>
+      <source_ip>209.85.220.69</source_ip>
+      <count>96</count>
+      <policy_evaluated>
+        <disposition>none</disposition>
+        <dkim>pass</dkim>
+        <spf>pass</spf>
+      </policy_evaluated>
+    </row>
+    <identifiers>
+      <header_from>yongji.is-a.dev</header_from>
+    </identifiers>
+    <auth_results>
+      <dkim>
+        <domain>yongji.is-a.dev</domain>
+        <selector>zmail</selector>
+        <result>pass</result>
+      </dkim>
+      <spf>
+        <domain>yongji.is-a.dev</domain>
+        <scope>mfrom</scope>
+        <result>pass</result>
+      </spf>
+    </auth_results>
+  </record>
+  <record>
+    <row>
+      <source_ip>192.0.2.10</source_ip>
+      <count>7</count>
+      <policy_evaluated>
+        <disposition>none</disposition>
+        <dkim>pass</dkim>
+        <spf>fail</spf>
+      </policy_evaluated>
+    </row>
+    <identifiers>
+      <header_from>yongji.is-a.dev</header_from>
+    </identifiers>
+    <auth_results>
+      <dkim>
+        <domain>yongji.is-a.dev</domain>
+        <selector>zmail</selector>
+        <result>pass</result>
+      </dkim>
+      <spf>
+        <domain>forwarder.example</domain>
+        <scope>mfrom</scope>
+        <result>fail</result>
+      </spf>
+    </auth_results>
+  </record>
+  <record>
+    <row>
+      <source_ip>198.51.100.24</source_ip>
+      <count>3</count>
+      <policy_evaluated>
+        <disposition>quarantine</disposition>
+        <dkim>fail</dkim>
+        <spf>fail</spf>
+      </policy_evaluated>
+    </row>
+    <identifiers>
+      <header_from>yongji.is-a.dev</header_from>
+    </identifiers>
+    <auth_results>
+      <dkim>
+        <domain>spam.example</domain>
+        <selector>s1</selector>
+        <result>fail</result>
+      </dkim>
+      <spf>
+        <domain>mail.spam.example</domain>
+        <scope>mfrom</scope>
+        <result>softfail</result>
+      </spf>
+    </auth_results>
+  </record>
+  <record>
+    <row>
+      <source_ip>203.0.113.77</source_ip>
+      <count>1</count>
+      <policy_evaluated>
+        <disposition>reject</disposition>
+        <dkim>fail</dkim>
+        <spf>fail</spf>
+      </policy_evaluated>
+    </row>
+    <identifiers>
+      <header_from>yongji.is-a.dev</header_from>
+    </identifiers>
+    <auth_results>
+      <spf>
+        <domain>bounce.example</domain>
+        <scope>mfrom</scope>
+        <result>fail</result>
+      </spf>
+    </auth_results>
+  </record>
+</feedback>`;
+
+  var inputEl = document.getElementById("xmlInput");
+  var fileEl = document.getElementById("fileInput");
+  var filePick = document.getElementById("filePick");
+  var cardEl = document.getElementById("inputCard");
+  var statusEl = document.getElementById("status");
+  var resultsEl = document.getElementById("results");
+  var sampleBanner = document.getElementById("sampleBanner");
+  var statTotal = document.getElementById("statTotal");
+  var statTotalSub = document.getElementById("statTotalSub");
+  var statPassCard = document.getElementById("statPassCard");
+  var statFailCard = document.getElementById("statFailCard");
+  var statPass = document.getElementById("statPass");
+  var statPassSub = document.getElementById("statPassSub");
+  var statFail = document.getElementById("statFail");
+  var statFailSub = document.getElementById("statFailSub");
+  var statIps = document.getElementById("statIps");
+  var metaList = document.getElementById("metaList");
+  var recMeta = document.getElementById("recMeta");
+  var recBody = document.getElementById("recBody");
+  var tblNote = document.getElementById("tblNote");
+  var DEFAULT_STATUS = statusEl ? statusEl.innerHTML : "";
+
+  function setStatus(html, kind){
+    if (!statusEl) return;
+    statusEl.innerHTML = html;
+    if (kind) statusEl.setAttribute("data-kind", kind);
+    else statusEl.removeAttribute("data-kind");
+  }
+
+  function fmt(n){
+    var x = Number(n);
+    if (!isFinite(x)) return "0";
+    return x.toLocaleString("ko-KR");
+  }
+  function pctStr(part, whole){
+    if (!whole) return "0%";
+    return (Math.round((part / whole) * 1000) / 10).toFixed(1) + "%";
+  }
+  function pad2(n){ return n < 10 ? "0" + n : "" + n; }
+  function fmtKst(sec){
+    var x = Number(sec);
+    if (!isFinite(x) || x <= 0) return "";
+    var d = new Date((x + 9 * 3600) * 1000);
+    return d.getUTCFullYear() + "-" + pad2(d.getUTCMonth() + 1) + "-" + pad2(d.getUTCDate()) + " " + pad2(d.getUTCHours()) + ":" + pad2(d.getUTCMinutes()) + " KST";
+  }
+
+  /* --- XML helpers (직접 자식만 찾아서 스코프를 지킨다) --- */
+  function kids(node, tag){
+    var out = [];
+    if (!node || !node.children) return out;
+    for (var i = 0; i < node.children.length; i++) {
+      var c = node.children[i];
+      if (c.localName === tag || c.nodeName === tag) out.push(c);
+    }
+    return out;
+  }
+  function kid(node, tag){ var k = kids(node, tag); return k.length ? k[0] : null; }
+  function val(node, tag){ var k = kid(node, tag); return k ? String(k.textContent || "").trim() : ""; }
+
+  function parseDmarc(xmlText){
+    var text = String(xmlText || "").replace(/^\uFEFF/, "").trim();
+    if (!text) { var e0 = new Error("EMPTY"); e0.code = "empty"; throw e0; }
+    var doc = new DOMParser().parseFromString(text, "text/xml");
+    var perr = doc.getElementsByTagName("parsererror");
+    if (perr && perr.length) { var e1 = new Error("XML"); e1.code = "xml"; throw e1; }
+    var root = doc.documentElement;
+    var rn = root ? String(root.localName || root.nodeName || "").toLowerCase() : "";
+    if (rn !== "feedback") { var e2 = new Error("NOT_DMARC"); e2.code = "notdmarc"; throw e2; }
+
+    var metaEl = kid(root, "report_metadata");
+    var polEl = kid(root, "policy_published");
+    var dr = metaEl ? kid(metaEl, "date_range") : null;
+    var meta = {
+      org: metaEl ? val(metaEl, "org_name") : "",
+      email: metaEl ? val(metaEl, "email") : "",
+      contact: metaEl ? val(metaEl, "extra_contact_info") : "",
+      reportId: metaEl ? val(metaEl, "report_id") : "",
+      begin: dr ? val(dr, "begin") : "",
+      end: dr ? val(dr, "end") : ""
+    };
+    var policy = {
+      domain: polEl ? val(polEl, "domain") : "",
+      adkim: polEl ? val(polEl, "adkim") : "",
+      aspf: polEl ? val(polEl, "aspf") : "",
+      p: polEl ? val(polEl, "p") : "",
+      sp: polEl ? val(polEl, "sp") : "",
+      pct: polEl ? val(polEl, "pct") : "",
+      fo: polEl ? val(polEl, "fo") : ""
+    };
+
+    var recEls = kids(root, "record");
+    var truncated = false;
+    if (recEls.length > MAX_RECORDS) { recEls = recEls.slice(0, MAX_RECORDS); truncated = true; }
+    var records = recEls.map(function(rec){
+      var row = kid(rec, "row");
+      var pe = row ? kid(row, "policy_evaluated") : null;
+      var ids = kid(rec, "identifiers");
+      var ar = kid(rec, "auth_results");
+      var dkimNodes = ar ? kids(ar, "dkim") : kids(rec, "dkim");
+      var spfNodes = ar ? kids(ar, "spf") : kids(rec, "spf");
+      var dkimAuth = dkimNodes.map(function(d){
+        return { domain: val(d, "domain"), selector: val(d, "selector"), result: (val(d, "result") || "").toLowerCase() };
+      });
+      var spfAuth = spfNodes.map(function(s){
+        return { domain: val(s, "domain"), scope: val(s, "scope"), result: (val(s, "result") || "").toLowerCase() };
+      });
+      var dkimEval = (pe ? val(pe, "dkim") : "").toLowerCase();
+      var spfEval = (pe ? val(pe, "spf") : "").toLowerCase();
+      var dkimRawPass = dkimAuth.some(function(d){ return d.result === "pass"; });
+      var spfRawPass = spfAuth.some(function(s){ return s.result === "pass"; });
+      var dkimPass = dkimEval ? dkimEval === "pass" : dkimRawPass;
+      var spfPass = spfEval ? spfEval === "pass" : spfRawPass;
+      var cnt = parseInt(row ? val(row, "count") : "", 10);
+      if (!isFinite(cnt) || cnt < 0) cnt = 0;
+      return {
+        ip: row ? val(row, "source_ip") : "",
+        count: cnt,
+        disposition: (pe ? val(pe, "disposition") : "").toLowerCase() || "none",
+        dkimEval: dkimEval || (dkimPass ? "pass" : (dkimAuth.length ? "fail" : "")),
+        spfEval: spfEval || (spfPass ? "pass" : (spfAuth.length ? "fail" : "")),
+        dkimAuth: dkimAuth,
+        spfAuth: spfAuth,
+        headerFrom: ids ? val(ids, "header_from") : "",
+        passed: dkimPass || spfPass
+      };
+    });
+    records.sort(function(a, b){ return b.count - a.count; });
+    return { meta: meta, policy: policy, records: records, truncated: truncated };
+  }
+
+  function resultCls(r){
+    r = String(r || "").toLowerCase();
+    if (r === "pass") return "ok";
+    if (r === "fail") return "bad";
+    if (!r) return "dim";
+    return "warn";
+  }
+  function dispLabel(d){
+    if (d === "none") return "none · 전달";
+    if (d === "quarantine") return "quarantine · 격리";
+    if (d === "reject") return "reject · 거부";
+    return d || "—";
+  }
+  function dispCls(d){
+    if (d === "none") return "dim";
+    if (d === "quarantine") return "warn";
+    if (d === "reject") return "bad";
+    return "dim";
+  }
+
+  function el(tag, cls, text){
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  function kv(ul, k, v, opt){
+    opt = opt || {};
+    if (v === "" || v == null) return;
+    var li = el("li");
+    li.appendChild(el("span", "kv-k", k));
+    var vs = el("span", "kv-v" + (opt.mono ? " mono" : ""));
+    if (opt.mailto && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) {
+      var a = el("a", "", v);
+      a.href = "mailto:" + v;
+      vs.appendChild(a);
+    } else {
+      vs.textContent = v;
+    }
+    li.appendChild(vs);
+    ul.appendChild(li);
+  }
+
+  function clearNode(n){ while (n && n.firstChild) n.removeChild(n.firstChild); }
+
+  function render(report, isSample){
+    var meta = report.meta, policy = report.policy, records = report.records;
+    var total = 0, passMsgs = 0, failMsgs = 0;
+    var ipSet = {};
+    for (var i = 0; i < records.length; i++) {
+      total += records[i].count;
+      if (records[i].passed) passMsgs += records[i].count; else failMsgs += records[i].count;
+      if (records[i].ip) ipSet[records[i].ip] = 1;
+    }
+    var ips = Object.keys(ipSet).length;
+
+    if (statTotal) statTotal.textContent = fmt(total);
+    if (statTotalSub) statTotalSub.textContent = "레코드 " + fmt(records.length) + "개";
+    if (statPass) statPass.textContent = fmt(passMsgs);
+    if (statPassSub) statPassSub.textContent = pctStr(passMsgs, total);
+    if (statFail) statFail.textContent = fmt(failMsgs);
+    if (statFailSub) statFailSub.textContent = pctStr(failMsgs, total);
+    if (statIps) statIps.textContent = fmt(ips);
+    if (statPassCard) statPassCard.classList.toggle("ok", total > 0);
+    if (statFailCard) statFailCard.classList.toggle("bad", failMsgs > 0);
+
+    /* meta */
+    clearNode(metaList);
+    kv(metaList, "정책 도메인", policy.domain, { mono: true });
+    kv(metaList, "발신 기관", meta.org);
+    kv(metaList, "리포트 ID", meta.reportId, { mono: true });
+    var range = "";
+    if (meta.begin && meta.end) range = fmtKst(meta.begin) + " ~ " + fmtKst(meta.end);
+    else if (meta.begin) range = fmtKst(meta.begin) + " ~";
+    kv(metaList, "기간", range, { mono: true });
+    var polParts = [];
+    if (policy.p) polParts.push("p=" + policy.p);
+    if (policy.sp) polParts.push("sp=" + policy.sp);
+    if (policy.pct) polParts.push("pct=" + policy.pct + "%");
+    if (policy.fo) polParts.push("fo=" + policy.fo);
+    kv(metaList, "정책", polParts.join(" · "), { mono: true });
+    var alignParts = [];
+    if (policy.adkim) alignParts.push("adkim=" + policy.adkim);
+    if (policy.aspf) alignParts.push("aspf=" + policy.aspf);
+    kv(metaList, "정렬", alignParts.join(" · "), { mono: true });
+    kv(metaList, "리포트 메일", meta.email, { mailto: true, mono: true });
+    kv(metaList, "추가 연락처", meta.contact, { mono: true });
+    if (!metaList.children.length) kv(metaList, "정보", "메타데이터가 없어요");
+    if (sampleBanner) sampleBanner.hidden = !isSample;
+
+    /* records table */
+    clearNode(recBody);
+    var shown = records.slice(0, MAX_ROWS_SHOWN);
+    if (!records.length) {
+      var tr0 = document.createElement("tr");
+      var td0 = el("td", "empty", "레코드가 없어요");
+      td0.colSpan = 5;
+      tr0.appendChild(td0);
+      recBody.appendChild(tr0);
+    }
+    for (var r = 0; r < shown.length; r++) {
+      var rec = shown[r];
+      var tr = document.createElement("tr");
+      tr.className = rec.passed ? "pass" : "fail";
+
+      var tdIp = document.createElement("td");
+      var ipMain = el("span", "ip-main");
+      var dot = el("span", "dot " + (rec.passed ? "ok" : "bad"));
+      dot.setAttribute("aria-hidden", "true");
+      ipMain.appendChild(dot);
+      ipMain.appendChild(el("span", "mono", rec.ip || "(IP 없음)"));
+      tdIp.appendChild(ipMain);
+      if (rec.headerFrom) tdIp.appendChild(el("span", "sub", "From " + rec.headerFrom));
+      tr.appendChild(tdIp);
+
+      tr.appendChild(el("td", "num mono", fmt(rec.count)));
+
+      /* SPF */
+      var tdSpf = document.createElement("td");
+      var spfPill = el("span", "pill " + resultCls(rec.spfEval), rec.spfEval || "—");
+      tdSpf.appendChild(spfPill);
+      for (var s = 0; s < Math.min(rec.spfAuth.length, 3); s++) {
+        var a = rec.spfAuth[s];
+        var bits = [];
+        if (a.domain) bits.push(a.domain);
+        if (a.scope) bits.push(a.scope);
+        if (a.result) bits.push(a.result);
+        tdSpf.appendChild(el("span", "sub mono", bits.join(" · ") || "—"));
+      }
+      if (rec.spfAuth.length > 3) tdSpf.appendChild(el("span", "sub mono", "+" + (rec.spfAuth.length - 3) + "개 더"));
+      tr.appendChild(tdSpf);
+
+      /* DKIM */
+      var tdDkim = document.createElement("td");
+      var dkimPill = el("span", "pill " + resultCls(rec.dkimEval), rec.dkimEval || "—");
+      tdDkim.appendChild(dkimPill);
+      for (var d = 0; d < Math.min(rec.dkimAuth.length, 3); d++) {
+        var ad = rec.dkimAuth[d];
+        var dbits = [];
+        if (ad.domain) dbits.push(ad.domain);
+        if (ad.selector) dbits.push("s=" + ad.selector);
+        if (ad.result) dbits.push(ad.result);
+        tdDkim.appendChild(el("span", "sub mono", dbits.join(" · ") || "—"));
+      }
+      if (rec.dkimAuth.length > 3) tdDkim.appendChild(el("span", "sub mono", "+" + (rec.dkimAuth.length - 3) + "개 더"));
+      tr.appendChild(tdDkim);
+
+      /* disposition */
+      var tdDisp = document.createElement("td");
+      tdDisp.appendChild(el("span", "pill " + dispCls(rec.disposition), dispLabel(rec.disposition)));
+      tr.appendChild(tdDisp);
+
+      recBody.appendChild(tr);
+    }
+
+    var metaBits = fmt(records.length) + "개 · 건수순";
+    if (records.length > shown.length) metaBits = fmt(records.length) + "개 중 상위 " + fmt(shown.length) + "개 · 건수순";
+    if (recMeta) recMeta.textContent = metaBits;
+    if (tblNote) {
+      var extra = "";
+      if (report.truncated) extra += " 레코드가 많아 앞 " + fmt(MAX_RECORDS) + "개만 읽었어요.";
+      tblNote.innerHTML = "SPF·DKIM 배지는 DMARC 정책 평가 결과(<code>policy_evaluated</code>), 아래 작은 글씨는 원본 인증 결과(<code>auth_results</code>)예요. 원본 인증이 통과여도 도메인이 정렬(alignment)되지 않으면 정책 평가는 <code>fail</code>일 수 있어요. DMARC 통과는 SPF·DKIM 중 하나라도 정렬된 <code>pass</code>면 돼요." + extra;
+    }
+
+    resultsEl.hidden = false;
+  }
+
+  function hideResults(){
+    resultsEl.hidden = true;
+    if (sampleBanner) sampleBanner.hidden = true;
+  }
+
+  function parseCurrent(isSample){
+    var text = inputEl.value;
+    if (!text || !text.trim()) {
+      hideResults();
+      setStatus("XML을 붙여 넣거나 파일을 올려 주세요.", "warn");
+      return;
+    }
+    if (text.length > MAX_BYTES * 1.3) {
+      hideResults();
+      setStatus("입력이 너무 커요 (최대 5MB).", "err");
+      return;
+    }
+    try {
+      var report = parseDmarc(text);
+      render(report, !!isSample);
+      var total = 0, pass = 0;
+      for (var i = 0; i < report.records.length; i++) {
+        total += report.records[i].count;
+        if (report.records[i].passed) pass += report.records[i].count;
+      }
+      if (!report.records.length) {
+        setStatus("XML은 읽었는데 레코드가 없어요. DMARC 리포트인지 확인해 주세요.", "warn");
+      } else if (!total) {
+        setStatus("레코드는 " + fmt(report.records.length) + "개인데 건수(count)가 모두 0이에요.", "warn");
+      } else {
+        setStatus("파싱 완료 · 레코드 " + fmt(report.records.length) + "개 · 메시지 " + fmt(total) + "건 · DMARC 통과 " + pctStr(pass, total) + (isSample ? " (샘플)" : ""), "ok");
+      }
+    } catch (e) {
+      hideResults();
+      var code = e && e.code;
+      if (code === "empty") setStatus("XML을 붙여 넣거나 파일을 올려 주세요.", "warn");
+      else if (code === "notdmarc") setStatus("DMARC 집계 리포트가 아니에요. 루트가 <code>&lt;feedback&gt;</code>인 XML이 필요해요.", "err");
+      else if (code === "xml") setStatus("XML을 읽지 못했어요. 형식이 올바른지 확인해 주세요.", "err");
+      else setStatus("리포트를 파싱하지 못했어요.", "err");
+    }
+  }
+
+  function handleText(text, isSample){
+    if (text.length > MAX_BYTES * 1.3) { hideResults(); setStatus("파일 내용이 너무 커요 (최대 5MB).", "err"); return; }
+    inputEl.value = text;
+    parseCurrent(isSample);
+  }
+
+  function readFile(file){
+    if (!file) return;
+    if (file.size > MAX_BYTES) { hideResults(); setStatus("파일이 너무 커요 (최대 5MB).", "err"); return; }
+    var isGz = /\.gz$/i.test(file.name || "") || file.type === "application/gzip" || file.type === "application/x-gzip" || file.type === "application/octet-stream" && /gzip/i.test(file.name || "");
+    if (isGz) {
+      if (typeof DecompressionStream === "undefined") {
+        hideResults();
+        setStatus(".gz 압축은 이 브라우저에서 풀 수 없어요. 압축을 풀어 .xml 파일로 올려 주세요.", "err");
+        return;
+      }
+      setStatus("압축을 푸는 중…", "");
+      new Response(file.stream().pipeThrough(new DecompressionStream("gzip"))).text().then(function(text){
+        handleText(text, false);
+      }).catch(function(){
+        hideResults();
+        setStatus(".gz 파일을 풀지 못했어요. 손상됐거나 gz 형식이 아닐 수 있어요.", "err");
+      });
+      return;
+    }
+    var reader = new FileReader();
+    reader.onload = function(){ handleText(String(reader.result || ""), false); };
+    reader.onerror = function(){ hideResults(); setStatus("파일을 읽지 못했어요.", "err"); };
+    reader.readAsText(file);
+  }
+
+  document.getElementById("btnParse").addEventListener("click", function(){ parseCurrent(false); });
+  document.getElementById("btnSample").addEventListener("click", function(){
+    inputEl.value = SAMPLE_XML;
+    parseCurrent(true);
+  });
+  document.getElementById("btnClear").addEventListener("click", function(){
+    inputEl.value = "";
+    hideResults();
+    setStatus(DEFAULT_STATUS, "");
+    inputEl.focus();
+  });
+
+  fileEl.addEventListener("change", function(){
+    var f = fileEl.files && fileEl.files[0];
+    if (f) readFile(f);
+    fileEl.value = "";
+  });
+
+  /* label을 키보드로도 열 수 있게 */
+  if (filePick) {
+    filePick.addEventListener("keydown", function(e){
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fileEl.click(); }
+    });
+  }
+
+  /* drag & drop */
+  ["dragenter", "dragover"].forEach(function(ev){
+    cardEl.addEventListener(ev, function(e){ e.preventDefault(); cardEl.classList.add("drag"); });
+  });
+  ["dragleave", "dragend"].forEach(function(ev){
+    cardEl.addEventListener(ev, function(e){ if (ev === "dragleave" && cardEl.contains(e.relatedTarget)) return; cardEl.classList.remove("drag"); });
+  });
+  cardEl.addEventListener("drop", function(e){
+    e.preventDefault();
+    cardEl.classList.remove("drag");
+    var dt = e.dataTransfer;
+    if (dt && dt.files && dt.files[0]) readFile(dt.files[0]);
+  });
+})();
+</script>
+</body>
+</html>
