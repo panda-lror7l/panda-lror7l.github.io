@@ -744,7 +744,7 @@ em{font-style:normal}
       <p>버그 제보, 쓰고 싶은 기능, 그냥 안부 — 어느 쪽이든 편하게 보내 주세요.</p>
       <button class="mailbtn" id="copyMail" type="button" aria-label="이메일 주소 복사하기">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="3"/><path d="M4.5 8l7.5 5.5L19.5 8"/></svg>
-        <code>contact@yongji.is-a.dev</code>
+        <code>contact [at] yongji.is-a.dev</code>
         <span class="copy">복사</span>
       </button>
       <div class="contact-links">
@@ -804,6 +804,7 @@ em{font-style:normal}
 (function(){
   "use strict";
   var $ = function(s, r){ return (r || document).querySelector(s); };
+  var MAIL = ["contact", "yongji.is-a.dev"].join("@");
   var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var motion = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : {matches:false};
   function esc(s){
@@ -1132,8 +1133,10 @@ em{font-style:normal}
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 2200);
   }
+  var mailCode = $("#copyMail code");
+  if (mailCode) mailCode.textContent = MAIL;
   $("#copyMail").addEventListener("click", function(){
-    var mail = "contact@yongji.is-a.dev";
+    var mail = MAIL;
     function ok(){ showToast("이메일 주소를 복사했어요"); }
     function fallback(){
       var ta = document.createElement("textarea");

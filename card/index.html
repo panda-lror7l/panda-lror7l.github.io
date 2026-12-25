@@ -222,13 +222,13 @@
   <section class="mail-block" aria-label="Email">
     <span class="label mono" data-i18n="emailLabel">EMAIL</span>
     <div class="mail-row">
-      <a class="mail-addr mono" href="mailto:contact@yongji.is-a.dev">contact@yongji.is-a.dev</a>
+      <a class="mail-addr mono" id="mailAddr" href="#">contact [at] yongji.is-a.dev</a>
       <div class="mail-actions">
         <button type="button" id="copyEmail" class="icon-btn" aria-label="Copy email address">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.2"/><path d="M5 15H4.2A1.2 1.2 0 0 1 3 13.8V4.2A1.2 1.2 0 0 1 4.2 3h9.6A1.2 1.2 0 0 1 15 4.2V5"/></svg>
           <span id="copyEmailLabel">Copy</span>
         </button>
-        <a class="icon-btn" href="mailto:contact@yongji.is-a.dev" aria-label="Send mail">
+        <a class="icon-btn" id="mailSend" href="#" aria-label="Send mail">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.2"/><path d="m3.6 7 7.5 5.4a1.5 1.5 0 0 0 1.8 0L20.4 7"/></svg>
           <span data-i18n="mail">Mail</span>
         </a>
@@ -302,7 +302,7 @@
 
 <script>
 (function(){
-  var EMAIL = "contact@yongji.is-a.dev";
+  var EMAIL = ["contact", "yongji.is-a.dev"].join("@");
   var CARD_URL = "https://yongji.is-a.dev/card/";
   var LANG = {
     en: {
@@ -357,6 +357,10 @@
   var toastTimer = null;
   var emailState = "idle";
   var emailTimer = null;
+  var mailAddr = document.getElementById("mailAddr");
+  var mailSend = document.getElementById("mailSend");
+  if (mailAddr){ mailAddr.textContent = EMAIL; mailAddr.href = "mailto:" + EMAIL; }
+  if (mailSend) mailSend.href = "mailto:" + EMAIL;
 
   function t(key){ return (LANG[lang] && LANG[lang][key]) || LANG.en[key] || ""; }
 

@@ -892,7 +892,7 @@
         <div class="contact-r">
           <button class="mailbtn" id="copyMail" type="button">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
-            <span>contact@yongji.is-a.dev</span>
+            <span id="mailTxt">contact [at] yongji.is-a.dev</span>
             <span class="hint" data-i18n="contact.copy">copy</span>
           </button>
           <div class="contact-links">
@@ -986,7 +986,7 @@
         <a href="/api-docs/" data-i18n="footer.apidocs">API Docs</a>
         <a href="/time/" data-i18n="footer.time">Timestamp</a>
         <a href="/privacy/" data-i18n="footer.privacy">Privacy</a>
-        <a href="mailto:contact@yongji.is-a.dev" class="mono">contact@yongji.is-a.dev</a>
+        <a href="#" id="footMail" class="mono">contact [at] yongji.is-a.dev</a>
         <a href="https://github.com/panda-lror7l" target="_blank" rel="noopener">GitHub</a>
         <span class="mono">© <span id="year">2026</span> panda-lror7l</span>
       </span>
@@ -1069,6 +1069,7 @@
   }
   var reduce = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : {matches:false};
   var currentLang = "en";
+  var MAIL = ["contact", "yongji.is-a.dev"].join("@");
 
   /* ---------------- i18n ---------------- */
   var T = {
@@ -1205,7 +1206,7 @@
       "pal.navBots":"Public Discord bots",
       "pal.navChangelog":"Release notes",
       "pal.navArch":"System architecture",
-      "pal.navContact":"contact@yongji.is-a.dev",
+      "pal.navContact": MAIL,
       "pal.archT":"Architecture",
       "pal.projHint":"{tag} · open details",
       "pal.cmdAlertSet":"Alert bot · choose notice types",
@@ -1364,7 +1365,7 @@
       "pal.navBots":"공개 디스코드 봇",
       "pal.navChangelog":"릴리즈 노트",
       "pal.navArch":"시스템 아키텍처",
-      "pal.navContact":"contact@yongji.is-a.dev",
+      "pal.navContact": MAIL,
       "pal.archT":"아키텍처",
       "pal.projHint":"{tag} · 상세 보기",
       "pal.cmdAlertSet":"알림 봇 · 받을 종류 설정",
@@ -2280,7 +2281,7 @@
         { t:"GitHub", h:t("pal.linkGitHub"), k:t("pal.linkOpen"), i:"link", run:function(){ window.open("https://github.com/panda-lror7l", "_blank", "noopener"); } },
         { t:"stelnote-api", h:t("pal.linkApi"), k:t("pal.linkOpen"), i:"link", run:function(){ window.open("https://stelnote-api.stelnote.workers.dev/api", "_blank", "noopener"); } },
         { t:"/stats/", h:t("pal.linkStats"), k:t("pal.linkOpen"), i:"link", run:function(){ location.href = "./stats/"; } },
-        { t:"contact@yongji.is-a.dev", h:t("pal.linkMail"), k:t("pal.linkCopy"), i:"copy", run:function(){ copyText("contact@yongji.is-a.dev"); } }
+        { t: MAIL, h:t("pal.linkMail"), k:t("pal.linkCopy"), i:"copy", run:function(){ copyText(MAIL); } }
       ]}
     ];
   }
@@ -2394,7 +2395,14 @@
   /* ---------------- contact copy ---------------- */
   var copyMail = $("#copyMail");
   if (copyMail){
-    copyMail.addEventListener("click", function(){ copyText("contact@yongji.is-a.dev"); });
+    var mailTxt = $("#mailTxt");
+    if (mailTxt) mailTxt.textContent = MAIL;
+    copyMail.addEventListener("click", function(){ copyText(MAIL); });
+  }
+  var footMail = $("#footMail");
+  if (footMail){
+    footMail.textContent = MAIL;
+    footMail.href = "mailto:" + MAIL;
   }
 
   /* ---------------- visitor counter ---------------- */

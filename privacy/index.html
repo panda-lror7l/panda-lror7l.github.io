@@ -489,7 +489,7 @@
       <p class="txt"><code>/제보</code>로 보낸 내용과 처리 기록, 또는 남아 있는 서버 설정을 지우고 싶으면 아래 메일로 <b>제보 번호(<code>R-1001</code>…) 또는 보낸 디스코드 사용자 이름</b>을 알려 주세요. 제보 표와 제보함 기록을 지워 드려요.</p>
       <div class="basebox">
         <span class="k mono">MAIL</span>
-        <code id="mailAddr">contact@yongji.is-a.dev</code>
+        <code id="mailAddr">contact [at] yongji.is-a.dev</code>
         <button type="button" class="copy-btn" id="btnCopyMail" aria-label="문의 이메일 주소 복사">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
           <span>복사</span>
@@ -549,6 +549,7 @@
   var btn = document.getElementById("btnCopyMail");
   var addr = document.getElementById("mailAddr");
   if (!btn || !addr) return;
+  addr.textContent = ["contact", "yongji.is-a.dev"].join("@");
   var timer = null;
   function reset(){
     btn.classList.remove("done");

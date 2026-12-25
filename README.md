@@ -4,4 +4,4 @@
 
 - 사이트: https://yongji.is-a.dev/
 - 명함: https://yongji.is-a.dev/card/
-- 연락: contact@yongji.is-a.dev
+- 연락: contact [at] yongji.is-a.dev
