@@ -316,6 +316,60 @@
   .badge.warn{color:var(--warn);border-color:rgba(240,180,41,.32);background:rgba(240,180,41,.09)}
   .badge.bad{color:var(--bad);border-color:rgba(248,113,113,.32);background:rgba(248,113,113,.09)}
 
+  /* 30-day uptime heatmap */
+  .uptime{
+    position:relative;
+    border:1px solid var(--line);border-radius:16px;overflow:hidden;
+    background:linear-gradient(180deg,#0c0c10 0%,#0a0a0d 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.04);
+  }
+  .ut-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:13px 16px;border-bottom:1px solid var(--line-2)}
+  .ut-title{font-size:13.5px;font-weight:600;letter-spacing:-.012em;line-height:1.4}
+  .ut-sub{margin-top:2px;font-size:11.5px;line-height:1.5;color:var(--mute)}
+  .ut-head .badge{flex:none;margin-top:1px}
+  .ut-body{padding:4px 16px 12px}
+  .ut-msg{padding:18px 0 8px;font-size:12px;line-height:1.6;color:var(--mute);text-align:center}
+  .ut-row{padding:11px 0}
+  .ut-row + .ut-row{border-top:1px solid var(--line-2)}
+  .ut-labels{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:7px}
+  .ut-name{font-size:12.5px;font-weight:600;letter-spacing:-.01em;color:var(--fg);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ut-stat{flex:none;font-size:10.5px;color:var(--dim);white-space:nowrap}
+  .ut-cells{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:3px}
+  .ut-cell{
+    display:block;width:100%;aspect-ratio:1/1;min-height:8px;padding:0;border:0;border-radius:3px;
+    background:rgba(255,255,255,.055);cursor:default;
+    transition:transform .1s,box-shadow .12s;
+  }
+  .ut-cell[data-state="ok"]{background:rgba(62,207,142,.78)}
+  .ut-cell[data-state="warn"]{background:rgba(240,180,41,.82)}
+  .ut-cell[data-state="bad"]{background:rgba(248,113,113,.82)}
+  .ut-cell.is-today{box-shadow:0 0 0 1px rgba(255,255,255,.42)}
+  .ut-cell[aria-pressed="true"]{box-shadow:0 0 0 1.5px rgba(255,255,255,.75)}
+  .ut-cell:active{transform:scale(.92)}
+  .ut-cell:focus-visible{outline:1px solid rgba(255,255,255,.7);outline-offset:1px;border-radius:3px}
+  .ut-axis{display:flex;justify-content:space-between;margin-top:7px;font-size:9px;line-height:1;color:var(--mute)}
+  .ut-axis span{white-space:nowrap}
+  .ut-legend{display:flex;flex-wrap:wrap;align-items:center;gap:5px 12px;padding:10px 16px 12px;border-top:1px solid var(--line-2);font-size:10.5px;color:var(--mute)}
+  .ut-lg{display:inline-flex;align-items:center;gap:5px}
+  .ut-sw{width:9px;height:9px;border-radius:2px;background:rgba(255,255,255,.055);display:inline-block}
+  .ut-sw.ok{background:rgba(62,207,142,.78)}
+  .ut-sw.warn{background:rgba(240,180,41,.82)}
+  .ut-sw.bad{background:rgba(248,113,113,.82)}
+  .ut-updated{margin-left:auto;font-size:10px;color:var(--mute);white-space:nowrap}
+  .ut-info{margin:0;padding:9px 16px 11px;border-top:1px solid var(--line-2);font-size:11.5px;line-height:1.55;color:var(--dim);min-height:40px}
+  .ut-info b{color:var(--fg);font-weight:600}
+  .ut-tip{
+    position:fixed;z-index:60;pointer-events:none;max-width:240px;
+    padding:7px 10px;border:1px solid var(--line-hi);border-radius:9px;
+    background:#141419;box-shadow:0 12px 30px -10px rgba(0,0,0,.9);
+    font-size:11px;line-height:1.5;color:var(--fg);
+  }
+  .ut-tip[hidden]{display:none}
+  .ut-tip .t-top{color:var(--dim)}
+  .ut-tip .t-main{font-weight:600;margin-top:1px}
+  .ut-tip .t-sub{color:var(--dim);margin-top:1px}
+  .ut-note{margin-top:8px;font-size:11px;line-height:1.6;color:var(--mute)}
+
   /* method */
   .method{
     border:1px solid var(--line);border-radius:16px;padding:15px 17px;
@@ -384,6 +438,9 @@
   <nav class="suite" aria-label="개발 도구">
     <div class="wrap suite-in">
       <a href="/status/" aria-current="page">상태</a>
+      <a href="/clip-stats/">클립 통계</a>
+      <a href="/workflows/">워크플로</a>
+      <a href="/headers/">보안 헤더</a>
       <a href="/bots/">봇</a>
       <a href="/api-docs/">API 문서</a>
       <a href="/changelog/">변경 기록</a>
@@ -502,6 +559,31 @@
   </ul>
 
   <div class="sec-head">
+    <h2 class="sec-title">30일 가동률</h2>
+    <span class="sec-meta mono">LAST 30 DAYS · KST</span>
+  </div>
+  <section class="uptime" id="uptime" aria-label="서비스별 30일 가동률 히트맵">
+    <div class="ut-head">
+      <div>
+        <p class="ut-title">매시간 자동 점검 잔디</p>
+        <p class="ut-sub">GitHub Actions가 매시간 공개 주소 4곳을 확인해 쌓은 기록이에요. 오늘부터 최근 30일 · KST</p>
+      </div>
+      <span class="badge" id="utBadge">불러오는 중</span>
+    </div>
+    <div class="ut-body" id="utBody"></div>
+    <div class="ut-legend">
+      <span class="ut-lg"><i class="ut-sw"></i>수집 전</span>
+      <span class="ut-lg"><i class="ut-sw ok"></i>정상</span>
+      <span class="ut-lg"><i class="ut-sw warn"></i>저하</span>
+      <span class="ut-lg"><i class="ut-sw bad"></i>장애</span>
+      <span class="ut-updated mono" id="utUpdated"></span>
+    </div>
+    <p class="ut-info" id="utInfo" aria-live="polite">칸을 누르면 그날의 점검 기록을 볼 수 있어요.</p>
+  </section>
+  <div class="ut-tip" id="utTip" hidden></div>
+  <p class="ut-note">점검 기록은 공개 데이터 브랜치에만 쌓이고, 비밀키나 내부 주소는 담지 않아요. 아직 기록이 없는 날은 회색 ‘수집 전’ 칸으로 비워 둬요.</p>
+
+  <div class="sec-head">
     <h2 class="sec-title">메일 도메인 인증</h2>
     <span class="sec-meta mono">yongji.is-a.dev · DNS</span>
   </div>
@@ -584,6 +666,7 @@
       <li><strong>스텔노트 알림 봇</strong>의 <code>/health</code>는 응답에 CORS 헤더가 없어 브라우저가 본문을 읽지 못해요. 그래서 <strong>연결 여부와 응답 시간만</strong> 확인하고, 응답 코드가 오류인지까지는 이 페이지에서 구분하지 못해요.</li>
       <li><strong>자동클립 수집 봇</strong>은 스텔노트 API의 실시간 채팅 통계(<code>/api/live/chat-stats</code>)를 통해 응답 여부를 확인해요. 이 응답은 최대 20초 동안 캐시돼요.</li>
       <li>응답이 <strong>2,000ms</strong>를 넘으면 ‘지연’으로 표시하고, 응답이 없거나 상태 확인에 실패하면 ‘확인 불가’로 표시해요.</li>
+      <li><strong>30일 가동률</strong>은 이 브라우저가 아니라 GitHub Actions가 매시간 공개 주소 4곳을 점검해 공개 데이터 브랜치에 쌓은 기록이에요. 하루 기록 중 실패가 하나라도 있거나 지연 응답(2,000ms 이상)이 25% 이상이면 ‘저하’, 성공이 절반 미만이면 ‘장애’, 기록이 없는 날은 ‘수집 전’으로 표시해요.</li>
       <li><strong>응답 시간 기록</strong>은 이 브라우저의 <code>localStorage</code>에 서비스마다 최근 30회까지 쌓이고, 다른 기기와는 공유되지 않아요.</li>
       <li><strong>API 벤치마크</strong>는 버튼을 누를 때만 공개 엔드포인트를 차례로 호출해 응답 시간·HTTP 코드·응답 크기를 재요. 응답은 Cloudflare 캐시에서 나올 수 있어요.</li>
       <li>API가 점검 중 상태(<code>maintenance</code>)를 응답에 담아 보내면 페이지 맨 위에 안내 배너가 나타나요. 평소에는 숨겨져 있어요.</li>
@@ -597,6 +680,9 @@
       <a href="https://yongji.is-a.dev/stelnote/" target="_blank" rel="noopener">스텔노트</a>
       <a href="/bots/">봇 설치 가이드</a>
       <a href="/api-docs/">API 문서</a>
+      <a href="/clip-stats/">클립 통계</a>
+      <a href="/workflows/">워크플로</a>
+      <a href="/headers/">보안 헤더</a>
       <a href="/json/">JSON 도구</a>
       <a href="/time/">타임스탬프</a>
       <a href="/privacy/">개인정보</a>
@@ -1205,6 +1291,235 @@
   updateSummary();
   updateMeta();
   runAll();
+})();
+</script>
+<script>
+/* 30일 가동률 히트맵 (GitHub Actions가 uptime-data 브랜치에 쌓은 공개 기록) */
+(function(){
+  "use strict";
+  var UPTIME_URL = "https://raw.githubusercontent.com/panda-lror7l/panda-lror7l.github.io/uptime-data/data/uptime.json";
+  var DAYS = 30;
+  var KST = 9 * 3600 * 1000;
+  var ORDER = ["api", "notify", "clip", "web"];
+  var FALLBACK_NAME = { api: "스텔노트 API", notify: "스텔노트 알림 봇", clip: "자동클립 수집 봇", web: "스텔노트 웹" };
+  var STATE_LABEL = { none: "수집 전", ok: "정상", warn: "저하", bad: "장애" };
+  var WD = ["일", "월", "화", "수", "목", "금", "토"];
+
+  var bodyEl = document.getElementById("utBody");
+  var badgeEl = document.getElementById("utBadge");
+  var updatedEl = document.getElementById("utUpdated");
+  var infoEl = document.getElementById("utInfo");
+  var tipEl = document.getElementById("utTip");
+  if (!bodyEl) return;
+
+  function pad(n){ return n < 10 ? "0" + n : "" + n; }
+  function dayKeyOffset(daysAgo){
+    return new Date(Date.now() + KST - daysAgo * 86400000).toISOString().slice(0, 10);
+  }
+  function buildKeys(){
+    var keys = [];
+    for (var i = DAYS - 1; i >= 0; i--) keys.push(dayKeyOffset(i));
+    return keys;
+  }
+  function parseKey(k){
+    var p = k.split("-");
+    return { y: +p[0], m: +p[1], d: +p[2], wd: new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])).getUTCDay() };
+  }
+  function fmtDay(k){
+    var o = parseKey(k);
+    return o.y + "." + pad(o.m) + "." + pad(o.d) + " (" + WD[o.wd] + ")";
+  }
+  function fmtUpdated(iso){
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return "";
+    var t = new Date(d.getTime() + KST).toISOString();
+    return "업데이트 " + t.slice(5, 10).replace("-", ".") + " " + t.slice(11, 16) + " KST";
+  }
+  function dayState(st){
+    if (!st || !st.checks) return "none";
+    var rate = st.ok / st.checks;
+    var slowRate = st.slow / st.checks;
+    if (rate < 0.5) return "bad";
+    if (rate < 1 || slowRate >= 0.25 || (st.avgMs || 0) >= 2000) return "warn";
+    return "ok";
+  }
+
+  var state = { keys: buildKeys(), days: null, names: {}, todayKey: "" };
+  state.todayKey = state.keys[state.keys.length - 1];
+
+  function svcName(id){ return state.names[id] || FALLBACK_NAME[id] || id; }
+
+  function describe(dayKey, id){
+    var day = state.days && state.days[dayKey] ? state.days[dayKey] : null;
+    var st = day ? day[id] : null;
+    var stt = dayState(st);
+    var head = fmtDay(dayKey) + (dayKey === state.todayKey ? " · 오늘" : "");
+    var main = svcName(id) + " · " + STATE_LABEL[stt];
+    var sub;
+    if (stt === "none") sub = "데이터 수집 전";
+    else {
+      sub = "점검 " + st.checks + "회 · 성공 " + st.ok + "/" + st.checks;
+      if (st.avgMs != null) sub += " · 평균 " + Math.round(st.avgMs) + "ms";
+      if (st.slow) sub += " · 지연 " + st.slow + "회";
+    }
+    return { head: head, main: main, sub: sub };
+  }
+
+  function showTip(cell){
+    var d = describe(cell.getAttribute("data-day"), cell.getAttribute("data-svc"));
+    tipEl.textContent = "";
+    var a = document.createElement("div"); a.className = "t-top"; a.textContent = d.head;
+    var b = document.createElement("div"); b.className = "t-main"; b.textContent = d.main;
+    var c = document.createElement("div"); c.className = "t-sub"; c.textContent = d.sub;
+    tipEl.appendChild(a); tipEl.appendChild(b); tipEl.appendChild(c);
+    tipEl.hidden = false;
+    var r = cell.getBoundingClientRect();
+    var tw = tipEl.offsetWidth, th = tipEl.offsetHeight;
+    var vw = document.documentElement.clientWidth;
+    var left = Math.max(8, Math.min(vw - tw - 8, r.left + r.width / 2 - tw / 2));
+    var top = r.top - th - 8;
+    if (top < 8) top = r.bottom + 8;
+    tipEl.style.left = left + "px";
+    tipEl.style.top = top + "px";
+  }
+  function hideTip(){ tipEl.hidden = true; }
+  function setInfo(cell){
+    var d = describe(cell.getAttribute("data-day"), cell.getAttribute("data-svc"));
+    infoEl.textContent = "";
+    var b = document.createElement("b");
+    b.textContent = d.head + " · " + d.main;
+    infoEl.appendChild(b);
+    infoEl.appendChild(document.createTextNode(" — " + d.sub));
+  }
+
+  function renderMessage(msg){
+    bodyEl.textContent = "";
+    var p = document.createElement("p");
+    p.className = "ut-msg";
+    p.textContent = msg;
+    bodyEl.appendChild(p);
+  }
+
+  function render(data){
+    var days = data && data.days && typeof data.days === "object" ? data.days : {};
+    var keys = state.keys;
+    bodyEl.textContent = "";
+    var recordedDays = 0;
+
+    ORDER.forEach(function(id){
+      var row = document.createElement("div");
+      row.className = "ut-row";
+      row.setAttribute("data-id", id);
+
+      var labels = document.createElement("div");
+      labels.className = "ut-labels";
+      var nameEl = document.createElement("span");
+      nameEl.className = "ut-name";
+      nameEl.textContent = svcName(id);
+      var statEl = document.createElement("span");
+      statEl.className = "ut-stat mono";
+
+      var cells = document.createElement("div");
+      cells.className = "ut-cells";
+
+      var checks = 0, ok = 0, msWeighted = 0, msCount = 0, daysWithData = 0;
+      keys.forEach(function(key){
+        var day = days[key] && typeof days[key] === "object" ? days[key] : null;
+        var st = day ? day[id] : null;
+        var stt = dayState(st);
+        if (stt !== "none") {
+          daysWithData++;
+          checks += st.checks || 0;
+          ok += st.ok || 0;
+          if (st.avgMs != null && st.ok) { msWeighted += st.avgMs * st.ok; msCount += st.ok; }
+        }
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "ut-cell" + (key === state.todayKey ? " is-today" : "");
+        btn.setAttribute("data-state", stt);
+        btn.setAttribute("data-day", key);
+        btn.setAttribute("data-svc", id);
+        btn.setAttribute("aria-pressed", "false");
+        btn.setAttribute("aria-label", fmtDay(key) + " " + svcName(id) + " " + STATE_LABEL[stt] + (stt === "none" ? " · 데이터 수집 전" : " · 성공 " + st.ok + "/" + st.checks + (st.avgMs != null ? " · 평균 " + Math.round(st.avgMs) + "ms" : "")));
+        cells.appendChild(btn);
+      });
+
+      if (id === ORDER[0]) recordedDays = daysWithData;
+      if (!daysWithData) {
+        statEl.textContent = "기록 없음";
+      } else {
+        var pct = checks ? Math.round((ok / checks) * 1000) / 10 : 0;
+        var avg = msCount ? Math.round(msWeighted / msCount) : null;
+        statEl.textContent = (daysWithData < DAYS ? daysWithData + "일 · " : "") + "가동률 " + pct + "%" + (avg != null ? " · 평균 " + avg + "ms" : "");
+      }
+
+      labels.appendChild(nameEl);
+      labels.appendChild(statEl);
+      row.appendChild(labels);
+      row.appendChild(cells);
+      bodyEl.appendChild(row);
+    });
+
+    var axis = document.createElement("div");
+    axis.className = "ut-axis mono";
+    var a1 = document.createElement("span"); a1.textContent = "30일 전";
+    var a2 = document.createElement("span"); a2.textContent = "오늘";
+    axis.appendChild(a1); axis.appendChild(a2);
+    bodyEl.appendChild(axis);
+
+    if (badgeEl){
+      badgeEl.textContent = recordedDays + "일 기록";
+      badgeEl.className = "badge " + (recordedDays >= 7 ? "ok" : recordedDays > 0 ? "warn" : "bad");
+    }
+  }
+
+  bodyEl.addEventListener("click", function(e){
+    var cell = e.target.closest ? e.target.closest(".ut-cell") : null;
+    if (!cell) return;
+    var prev = bodyEl.querySelector('.ut-cell[aria-pressed="true"]');
+    if (prev && prev !== cell) prev.setAttribute("aria-pressed", "false");
+    var on = cell.getAttribute("aria-pressed") !== "true";
+    cell.setAttribute("aria-pressed", on ? "true" : "false");
+    if (on) { showTip(cell); setInfo(cell); } else hideTip();
+  });
+  document.addEventListener("click", function(e){
+    if (e.target.closest && e.target.closest("#uptime")) return;
+    var prev = bodyEl.querySelector('.ut-cell[aria-pressed="true"]');
+    if (prev) prev.setAttribute("aria-pressed", "false");
+    hideTip();
+  });
+  bodyEl.addEventListener("pointerover", function(e){
+    if (e.pointerType === "touch") return;
+    var cell = e.target.closest ? e.target.closest(".ut-cell") : null;
+    if (cell) { showTip(cell); setInfo(cell); }
+  });
+  bodyEl.addEventListener("pointerout", function(e){
+    if (e.pointerType === "touch") return;
+    var cell = e.target.closest ? e.target.closest(".ut-cell") : null;
+    if (cell) hideTip();
+  });
+  bodyEl.addEventListener("focusin", function(e){
+    var cell = e.target.closest ? e.target.closest(".ut-cell") : null;
+    if (cell) { showTip(cell); setInfo(cell); }
+  });
+  bodyEl.addEventListener("focusout", hideTip);
+  window.addEventListener("scroll", hideTip, { passive: true });
+  window.addEventListener("resize", hideTip);
+
+  renderMessage("가동률 기록을 불러오는 중이에요…");
+  fetch(UPTIME_URL + "?t=" + Date.now(), { cache: "no-store" })
+    .then(function(res){ if (!res.ok) throw new Error("HTTP " + res.status); return res.json(); })
+    .then(function(data){
+      state.days = data && data.days && typeof data.days === "object" ? data.days : {};
+      state.names = {};
+      (data && Array.isArray(data.services) ? data.services : []).forEach(function(s){ if (s && s.id) state.names[s.id] = s.name || FALLBACK_NAME[s.id] || s.id; });
+      render(data);
+      if (updatedEl) updatedEl.textContent = data && data.updatedAt ? fmtUpdated(data.updatedAt) : "";
+    })
+    .catch(function(){
+      renderMessage("가동률 기록을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.");
+      if (badgeEl){ badgeEl.textContent = "불러오기 실패"; badgeEl.className = "badge bad"; }
+    });
 })();
 </script>
 </body>

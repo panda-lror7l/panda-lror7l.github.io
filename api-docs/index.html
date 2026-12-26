@@ -216,6 +216,39 @@
   .cache-item code{font-family:var(--mono);font-size:11px;color:#d4d4d8;overflow-wrap:anywhere}
   .cache-item b{flex:none;font-family:var(--mono);font-weight:600;color:var(--fg);font-size:11px}
 
+  /* cache probe */
+  .cacheprobe{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#0c0c10 0%,#0a0a0d 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+  .cp-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:13px 16px;border-bottom:1px solid var(--line-2)}
+  .cp-title{font-size:13.5px;font-weight:600;letter-spacing:-.012em;line-height:1.4}
+  .cp-sub{margin-top:2px;font-size:11.5px;line-height:1.5;color:var(--mute)}
+  .cp-run{flex:none;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:1px solid var(--line);border-radius:9px;background:rgba(255,255,255,.035);font-size:12.5px;color:var(--fg);font-weight:500;transition:border-color .16s,background .16s,transform .1s,opacity .16s}
+  .cp-run:hover:not(:disabled){border-color:var(--line-hi);background:rgba(255,255,255,.07)}
+  .cp-run:active:not(:disabled){transform:scale(.97)}
+  .cp-run:disabled{opacity:.6;cursor:default}
+  .cp-run svg{width:12px;height:12px}
+  .cp-tablewrap{width:100%;overflow-x:auto}
+  .cp-table{width:100%;border-collapse:collapse;font-size:11.5px}
+  .cp-table th{padding:8px 12px;text-align:left;font-size:10px;font-weight:600;letter-spacing:.08em;color:var(--mute);text-transform:uppercase;white-space:nowrap;border-bottom:1px solid var(--line-2)}
+  .cp-table td{padding:10px 12px;vertical-align:top;border-bottom:1px solid var(--line-2);color:var(--dim);line-height:1.5}
+  .cp-table tr:last-child td{border-bottom:0}
+  .cp-path{font-family:var(--mono);font-size:11.5px;color:#d4d4d8;overflow-wrap:anywhere}
+  .cp-path a{transition:color .15s}
+  .cp-path a:hover{color:#fff}
+  .cp-num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--fg)}
+  .cp-num small{display:block;font-size:10px;color:var(--mute);font-weight:400}
+  .cp-status{display:inline-flex;height:20px;align-items:center;padding:0 6px;border-radius:6px;font-family:var(--mono);font-size:10.5px;font-weight:600;border:1px solid var(--line);color:var(--dim);white-space:nowrap}
+  .cp-status.ok{color:var(--ok);border-color:rgba(62,207,142,.32);background:rgba(62,207,142,.09)}
+  .cp-status.bad{color:var(--bad);border-color:rgba(248,113,113,.32);background:rgba(248,113,113,.09)}
+  .cp-hdrs{display:grid;gap:3px}
+  .cp-hdr{display:flex;flex-wrap:wrap;gap:1px 6px;font-family:var(--mono);font-size:10.5px;line-height:1.5}
+  .cp-hdr .k{color:var(--mute);flex:none}
+  .cp-hdr .v{color:#c9c9d3;overflow-wrap:anywhere;word-break:break-word;min-width:0}
+  .cp-hdr.is-hidden .v{color:var(--mute)}
+  .cp-hdr.is-absent .v{color:#b9b9c2}
+  .cp-note{padding:10px 16px 13px;font-size:11px;line-height:1.6;color:var(--mute);border-top:1px solid var(--line-2)}
+  .cp-note code{font-family:var(--mono);font-size:10.5px;color:#c9c9d3;background:rgba(255,255,255,.05);padding:1px 4px;border-radius:4px}
+  .cp-note b{color:var(--dim);font-weight:600}
+
   /* changelog */
   .log{
     border:1px solid var(--line);border-radius:16px;overflow:hidden;
@@ -263,6 +296,17 @@
     .log-day{padding:12px}
     .code{padding:12px 12px;font-size:11.5px}
   }
+  @media (max-width:640px){
+    .cp-table thead{display:none}
+    .cp-table,.cp-table tbody,.cp-table tr,.cp-table td{display:block;width:100%}
+    .cp-table tr{padding:10px 13px;border-bottom:1px solid var(--line-2)}
+    .cp-table tr:last-child{border-bottom:0}
+    .cp-table td{border:0;padding:2px 0}
+    .cp-table td[data-label]:not([data-label=""])::before{content:attr(data-label);display:block;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:1px}
+    .cp-table td[data-label="헤더"]{margin-top:6px}
+    .cp-head{padding:12px 13px}
+    .cp-note{padding:9px 13px 12px}
+  }
   @media (max-width:430px){
     .suite-in{gap:2px}
     .suite-in a{padding:0 7px;font-size:11px}
@@ -289,6 +333,9 @@
   <nav class="suite" aria-label="개발 도구">
     <div class="wrap suite-in">
       <a href="/status/">상태</a>
+      <a href="/clip-stats/">클립 통계</a>
+      <a href="/workflows/">워크플로</a>
+      <a href="/headers/">보안 헤더</a>
       <a href="/bots/">봇</a>
       <a href="/api-docs/" aria-current="page">API 문서</a>
       <a href="/changelog/">변경 기록</a>
@@ -404,6 +451,30 @@
   </ul>
 
   <div class="sec-head">
+    <h2 class="sec-title">실시간 캐시·용량 체크</h2>
+    <span class="sec-meta mono" id="cpMeta">LIVE · THIS BROWSER</span>
+  </div>
+  <section class="cacheprobe" id="cacheProbe" aria-label="실시간 캐시·용량 체크">
+    <div class="cp-head">
+      <div>
+        <p class="cp-title">엔드포인트 응답 크기 · 시간 · 노출 헤더</p>
+        <p class="cp-sub">‘측정’을 누르면 공개 엔드포인트 6개를 차례로 직접 호출해 실제 응답 크기(bytes)·소요 시간(ms)·브라우저가 읽을 수 있는 응답 헤더를 표로 보여 줘요.</p>
+      </div>
+      <button type="button" class="cp-run" id="cpRun">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        <span id="cpRunLabel">측정</span>
+      </button>
+    </div>
+    <div class="cp-tablewrap">
+      <table class="cp-table" id="cpTable">
+        <thead><tr><th>엔드포인트</th><th>상태</th><th>크기</th><th>시간</th><th>캐시 · 응답 헤더</th></tr></thead>
+        <tbody id="cpBody"><tr><td colspan="5" data-label="" style="color:var(--mute);text-align:center;padding:18px 12px">아직 측정하지 않았어요. ‘측정’을 누르면 6개 엔드포인트를 차례로 호출해요.</td></tr></tbody>
+      </table>
+    </div>
+    <p class="cp-note" id="cpNote">브라우저는 교차 출처 응답에서 CORS 안전 목록 헤더(<code>Cache-Control</code>·<code>Content-Type</code> 등)와 <code>Access-Control-Expose-Headers</code>에 적힌 헤더만 읽을 수 있어요. 그래서 <code>etag</code>·<code>cf-cache-status</code>처럼 값이 안 보이면 ‘브라우저 미노출’로 표시해요 — 서버에 없다는 뜻이 아니에요.</p>
+  </section>
+
+  <div class="sec-head">
     <h2 class="sec-title">변경 내역</h2>
     <span class="sec-meta mono">STELNOTE-API · 15 COMMITS</span>
   </div>
@@ -455,6 +526,9 @@
     <span class="links">
       <a href="https://yongji.is-a.dev/stelnote/" target="_blank" rel="noopener">스텔노트</a>
       <a href="/status/">상태판</a>
+      <a href="/clip-stats/">클립 통계</a>
+      <a href="/workflows/">워크플로</a>
+      <a href="/headers/">보안 헤더</a>
       <a href="/bots/">봇 설치 가이드</a>
       <a href="/json/">JSON 도구</a>
       <a href="/time/">타임스탬프</a>
@@ -722,6 +796,181 @@ for member in data["members"]:
 
   buildPills();
   renderCode();
+})();
+</script>
+<script>
+/* 실시간 캐시·용량 체크 패널 */
+(function(){
+  "use strict";
+  var API = "https://stelnote-api.stelnote.workers.dev";
+  var ENDPOINTS = ["/api", "/api/members", "/api/status", "/api/songs?limit=5", "/api/notices?limit=3", "/api/live/chat-stats"];
+  var CANDIDATES = ["content-type", "cache-control", "etag", "vary", "age", "cf-cache-status", "last-modified", "access-control-allow-origin", "access-control-expose-headers"];
+  var SAFELIST = ["cache-control", "content-language", "content-length", "content-type", "expires", "last-modified", "pragma"];
+  var TIMEOUT_MS = 12000;
+
+  var runBtn = document.getElementById("cpRun");
+  var runLabel = document.getElementById("cpRunLabel");
+  var bodyEl = document.getElementById("cpBody");
+  var metaEl = document.getElementById("cpMeta");
+  var noteEl = document.getElementById("cpNote");
+  if (!runBtn || !bodyEl) return;
+  var DEFAULT_NOTE = noteEl ? noteEl.innerHTML : "";
+  var busy = false;
+
+  function fmtBytes(b){
+    if (b == null) return "–";
+    if (b < 1024) return b + " B";
+    return (b / 1024).toFixed(2) + " KB";
+  }
+  function fmtCount(b){
+    return b == null ? "" : b.toLocaleString("ko-KR") + " B";
+  }
+  function fmtMs(ms){
+    return ms == null ? "–" : Math.round(ms).toLocaleString("ko-KR") + " ms";
+  }
+  function ttlHint(v){
+    if (!v) return null;
+    var m = /max-age=(\d+)/i.exec(v);
+    if (!m) return null;
+    var s = +m[1];
+    if (s < 60) return s + "초";
+    if (s < 3600) return Math.round(s / 60) + "분";
+    if (s < 86400) return Math.round(s / 3600) + "시간";
+    return Math.round(s / 86400) + "일";
+  }
+  function pad(n){ return n < 10 ? "0" + n : "" + n; }
+  function timeText(d){ return pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds()); }
+  function dateText(d){ return d.getMonth() + 1 + "." + pad(d.getDate()); }
+
+  function makeCell(label, text, cls){
+    var td = document.createElement("td");
+    td.setAttribute("data-label", label);
+    if (cls) td.className = cls;
+    if (text != null) td.textContent = text;
+    return td;
+  }
+
+  function buildRow(path){
+    var tr = document.createElement("tr");
+    tr.setAttribute("data-path", path);
+    var tdPath = makeCell("엔드포인트", null, "cp-path");
+    var a = document.createElement("a");
+    a.href = API + path;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.textContent = path;
+    tdPath.appendChild(a);
+    tr.appendChild(tdPath);
+    tr.appendChild(makeCell("상태", "대기", "cp-status"));
+    tr.appendChild(makeCell("크기", "–", "cp-num"));
+    tr.appendChild(makeCell("시간", "–", "cp-num"));
+    tr.appendChild(makeCell("헤더", "측정 전", "cp-hdrs"));
+    return tr;
+  }
+
+  function renderHeadersCell(td, res, exposed){
+    td.textContent = "";
+    var shown = {};
+    var names = CANDIDATES.slice();
+    Object.keys(exposed).forEach(function(k){ if (names.indexOf(k) === -1) names.push(k); });
+    names.forEach(function(name){
+      var row = document.createElement("div");
+      row.className = "cp-hdr";
+      var k = document.createElement("span"); k.className = "k"; k.textContent = name + ":";
+      var v = document.createElement("span"); v.className = "v";
+      if (Object.prototype.hasOwnProperty.call(exposed, name)) {
+        var val = exposed[name];
+        if (name === "cache-control") {
+          var hint = ttlHint(val);
+          v.textContent = val + (hint ? " (" + hint + ")" : "");
+        } else {
+          v.textContent = val;
+        }
+      } else if (SAFELIST.indexOf(name) !== -1) {
+        row.className = "cp-hdr is-absent";
+        v.textContent = "응답에 없음";
+      } else {
+        row.className = "cp-hdr is-hidden";
+        v.textContent = "브라우저 미노출";
+      }
+      row.appendChild(k); row.appendChild(v);
+      td.appendChild(row);
+      shown[name] = true;
+    });
+  }
+
+  async function measure(path, tr){
+    var cells = tr.querySelectorAll("td");
+    var statusCell = cells[1], sizeCell = cells[2], timeCell = cells[3], headerCell = cells[4];
+    statusCell.textContent = "측정 중";
+    statusCell.className = "cp-status";
+    sizeCell.textContent = "–";
+    timeCell.textContent = "–";
+    headerCell.textContent = "측정 중…";
+    var ctrl = new AbortController();
+    var timer = setTimeout(function(){ ctrl.abort(); }, TIMEOUT_MS);
+    var t0 = performance.now();
+    try {
+      var res = await fetch(API + path, { cache: "no-store", signal: ctrl.signal });
+      var buf = await res.arrayBuffer();
+      var ms = performance.now() - t0;
+      var exposed = {};
+      res.headers.forEach(function(v, k){ exposed[k.toLowerCase()] = v; });
+      statusCell.textContent = "HTTP " + res.status;
+      statusCell.className = "cp-status " + (res.ok ? "ok" : "bad");
+      sizeCell.textContent = "";
+      var kb = document.createElement("span"); kb.textContent = fmtBytes(buf.byteLength);
+      var b = document.createElement("small"); b.textContent = fmtCount(buf.byteLength);
+      sizeCell.appendChild(kb); sizeCell.appendChild(b);
+      timeCell.textContent = fmtMs(ms);
+      renderHeadersCell(headerCell, res, exposed);
+      return { ok: res.ok, status: res.status, bytes: buf.byteLength, ms: ms };
+    } catch (e) {
+      var aborted = e && (e.name === "AbortError" || e.code === 20);
+      statusCell.textContent = "실패";
+      statusCell.className = "cp-status bad";
+      sizeCell.textContent = "–";
+      timeCell.textContent = "–";
+      headerCell.textContent = aborted ? "응답 시간이 너무 길어요" : "요청을 보내지 못했어요";
+      return { ok: false, status: 0, bytes: null, ms: null };
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  async function runAll(){
+    if (busy) return;
+    busy = true;
+    runBtn.disabled = true;
+    runLabel.textContent = "측정 중";
+    bodyEl.textContent = "";
+    var rows = [];
+    ENDPOINTS.forEach(function(path){
+      var tr = buildRow(path);
+      bodyEl.appendChild(tr);
+      rows.push({ path: path, tr: tr });
+    });
+    var out = [];
+    for (var i = 0; i < rows.length; i++) {
+      var r = await measure(rows[i].path, rows[i].tr);
+      out.push(r);
+      var sTotal = out.reduce(function(a, x){ return a + (x.bytes || 0); }, 0);
+      var okN = out.filter(function(x){ return x.ok; }).length;
+      var now = new Date();
+      if (metaEl) metaEl.textContent = "측정 " + dateText(now) + " " + timeText(now) + " · " + okN + "/" + out.length + " 응답";
+      if (noteEl) {
+        noteEl.innerHTML = DEFAULT_NOTE;
+        var extra = document.createElement("span");
+        extra.innerHTML = "<br><b>이번 측정</b>: " + out.length + "개 중 " + okN + "개 정상 · 지금까지 받은 응답 크기 합 " + fmtBytes(sTotal) + " (" + fmtCount(sTotal) + "). 응답 크기는 압축이 풀린 본문 기준이고, 시간은 이 브라우저에서 요청부터 본문을 다 받을 때까지예요. Cloudflare 캐시에 맞으면 더 빨리 돌아올 수 있어요.";
+        noteEl.appendChild(extra);
+      }
+    }
+    busy = false;
+    runBtn.disabled = false;
+    runLabel.textContent = "다시 측정";
+  }
+
+  runBtn.addEventListener("click", runAll);
 })();
 </script>
 </body>

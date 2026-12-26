@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>보안 응답 헤더 점검 — 공개 사이트 HTTP 헤더 확인</title>
+<meta name="description" content="yongji.is-a.dev와 스텔노트 공개 서비스가 실제로 돌려주는 HTTP 보안 응답 헤더를 측정값 그대로 보여 주는 점검 페이지예요. 비공식 팬 프로젝트입니다.">
+<meta name="author" content="panda-lror7l">
+<meta name="theme-color" content="#09090b">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="보안 응답 헤더 점검">
+<meta property="og:description" content="공개 사이트가 실제로 돌려주는 HTTP 보안 응답 헤더를 측정값 그대로 확인">
+<meta property="og:url" content="https://yongji.is-a.dev/headers/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://yongji.is-a.dev/headers/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309090b'/%3E%3Crect x='.75' y='.75' width='62.5' height='62.5' rx='13.4' fill='none' stroke='%23ffffff' stroke-opacity='.16' stroke-width='1.5'/%3E%3Cpath d='M32 15l13 5v10c0 9-5.6 15-13 19-7.4-4-13-10-13-19V20z' fill='none' stroke='%233ecf8e' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#09090b;--panel:#0c0c10;--line:rgba(255,255,255,.08);--line-2:rgba(255,255,255,.05);--line-hi:rgba(255,255,255,.18);
+    --fg:#ededf0;--dim:#a1a1aa;--mute:#71717a;--ok:#3ecf8e;--warn:#f0b429;--bad:#f87171;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Helvetica,Arial,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR","Liberation Sans",system-ui,sans-serif;
+    color-scheme:dark;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  html,body{margin:0;padding:0}
+  body{
+    min-height:100vh;min-height:100dvh;background:var(--bg);color:var(--fg);
+    font-family:var(--sans);font-size:15px;line-height:1.65;letter-spacing:-.011em;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;
+  }
+  ::selection{background:rgba(255,255,255,.16);color:#fff}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+  h1,h2,h3,p,ul{margin:0}
+  ul{padding:0;list-style:none}
+  .mono{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:0}
+  .sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  :focus-visible{outline:1px solid rgba(255,255,255,.55);outline-offset:2px;border-radius:8px}
+
+  .backdrop{position:fixed;inset:0;z-index:0;pointer-events:none}
+  .backdrop .ambient{position:absolute;inset:0;background:radial-gradient(900px 460px at 50% -6%,rgba(255,255,255,.055),transparent 72%)}
+  .backdrop .grid{
+    position:absolute;inset:0;
+    background-image:linear-gradient(to right,rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.028) 1px,transparent 1px);
+    background-size:56px 56px;
+    -webkit-mask-image:radial-gradient(120% 78% at 50% 0%,#000 20%,transparent 82%);mask-image:radial-gradient(120% 78% at 50% 0%,#000 20%,transparent 82%);
+  }
+  .topbar{
+    position:sticky;top:0;z-index:40;background:rgba(9,9,11,.86);
+    -webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .wrap{width:min(820px,calc(100% - 32px));margin:0 auto}
+  .bar{height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{display:flex;align-items:center;gap:9px;min-width:0}
+  .brand-mark{
+    width:22px;height:22px;flex:none;display:grid;place-items:center;border-radius:6px;
+    background:linear-gradient(160deg,#fafafa,#cfcfd6);color:#09090b;font-size:12px;font-weight:700;letter-spacing:-.02em;
+    box-shadow:inset 0 0 0 1px rgba(0,0,0,.26),0 1px 2px rgba(0,0,0,.5);
+  }
+  .brand-text{font-family:var(--mono);font-size:13px;color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brand-text .slash{color:var(--mute);margin:0 2px}
+  .brand-text .dim{color:var(--dim)}
+  .refresh{
+    flex:none;display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px;border:1px solid var(--line);border-radius:9px;
+    background:rgba(255,255,255,.025);font-size:12.5px;color:var(--dim);transition:border-color .16s,color .16s,background .16s,transform .1s;
+  }
+  .refresh svg{width:14px;height:14px;flex:none}
+  .refresh:hover:not(:disabled){color:var(--fg);border-color:var(--line-hi);background:rgba(255,255,255,.055)}
+  .refresh:active:not(:disabled){transform:scale(.97)}
+  .refresh:disabled{opacity:.6;cursor:default}
+  .refresh.busy svg{animation:spin .9s linear infinite}
+
+  .suite{border-top:1px solid var(--line-2)}
+  .suite-in{display:flex;align-items:center;gap:4px;height:34px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+  .suite-in::-webkit-scrollbar{display:none}
+  .suite-in a{flex:none;display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:7px;font-size:11.5px;color:var(--mute);letter-spacing:.01em;transition:color .15s,background .15s}
+  .suite-in a:hover{color:var(--dim)}
+  .suite-in a[aria-current="page"]{color:var(--fg);background:rgba(255,255,255,.06)}
+
+  main{position:relative;z-index:1;padding:30px 0 46px}
+  .page-head{margin-bottom:20px}
+  h1{font-size:clamp(22px,4.6vw,28px);font-weight:600;letter-spacing:-.03em;line-height:1.25}
+  .lead{margin-top:7px;font-size:13.5px;color:var(--dim);max-width:58ch;text-wrap:pretty}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:26px 2px 9px}
+  .sec-title{font-size:11px;font-weight:600;letter-spacing:.12em;color:var(--mute);text-transform:uppercase}
+  .sec-meta{font-size:11px;color:var(--mute);letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  .card{
+    border:1px solid var(--line);border-radius:16px;overflow:hidden;
+    background:linear-gradient(180deg,#0c0c10 0%,#0a0a0d 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.04);
+  }
+  .card + .card{margin-top:10px}
+  .card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:13px 16px;border-bottom:1px solid var(--line-2)}
+  .card-title{font-size:13.5px;font-weight:600;letter-spacing:-.012em;line-height:1.4;display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+  .card-sub{margin-top:2px;font-size:11.5px;line-height:1.5;color:var(--mute);overflow-wrap:anywhere}
+  .card-body{padding:12px 16px 14px}
+  .card-info{margin:0;padding:9px 16px 11px;border-top:1px solid var(--line-2);font-size:11.5px;line-height:1.55;color:var(--dim);min-height:39px}
+  .card-info b{color:var(--fg);font-weight:600}
+  .msg{padding:18px 0 12px;font-size:12px;line-height:1.6;color:var(--mute);text-align:center}
+  .badge{
+    flex:none;display:inline-flex;align-items:center;height:22px;padding:0 8px;border:1px solid var(--line);border-radius:7px;
+    background:rgba(255,255,255,.03);font-size:11px;font-weight:600;color:var(--dim);white-space:nowrap;
+  }
+  .badge.ok{color:var(--ok);border-color:rgba(62,207,142,.32);background:rgba(62,207,142,.09)}
+  .badge.warn{color:var(--warn);border-color:rgba(240,180,41,.32);background:rgba(240,180,41,.09)}
+  .badge.bad{color:var(--bad);border-color:rgba(248,113,113,.32);background:rgba(248,113,113,.09)}
+  .grade{min-width:34px;justify-content:center;font-family:var(--mono);font-size:12px;height:26px;border-radius:8px}
+  .chip{
+    display:inline-flex;align-items:center;height:19px;padding:0 7px;border:1px solid var(--line);border-radius:6px;
+    background:rgba(255,255,255,.03);font-size:10.5px;color:var(--mute);letter-spacing:.01em;white-space:nowrap;font-weight:500;
+  }
+
+  /* raw header list (live) */
+  .hdr-list{padding:6px 0}
+  .hdr-row{display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr);gap:4px 12px;padding:6px 16px;font-size:11.5px;line-height:1.5}
+  .hdr-row + .hdr-row{border-top:1px solid var(--line-2)}
+  .hdr-k{color:var(--dim);overflow-wrap:anywhere}
+  .hdr-v{color:#c9c9d3;overflow-wrap:anywhere;word-break:break-word}
+
+  /* checklist rows */
+  .checks{padding:2px 0}
+  .chk{display:flex;align-items:flex-start;gap:11px;padding:10px 16px}
+  .chk + .chk{border-top:1px solid var(--line-2)}
+  .chk-mark{
+    flex:none;width:22px;height:22px;display:grid;place-items:center;border-radius:7px;margin-top:1px;
+    font-family:var(--mono);font-size:12px;font-weight:700;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--mute);
+  }
+  .chk[data-ok="1"] .chk-mark{color:var(--ok);border-color:rgba(62,207,142,.34);background:rgba(62,207,142,.1)}
+  .chk[data-ok="0"] .chk-mark{color:#f6a3a3;border-color:rgba(248,113,113,.3);background:rgba(248,113,113,.08)}
+  .chk-body{flex:1;min-width:0}
+  .chk-name{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:12.5px;font-weight:600;letter-spacing:-.01em;line-height:1.45}
+  .chk-val{margin-top:2px;font-size:11px;line-height:1.55;color:var(--dim);overflow-wrap:anywhere;word-break:break-word}
+  .chk[data-ok="0"] .chk-val{color:var(--mute)}
+
+  .method{border:1px solid var(--line);border-radius:16px;padding:15px 17px;background:rgba(255,255,255,.018)}
+  .method ul{display:grid;gap:8px}
+  .method li{position:relative;padding-left:13px;font-size:12px;line-height:1.65;color:var(--dim)}
+  .method li::before{content:"";position:absolute;left:0;top:.68em;width:4px;height:4px;border-radius:50%;background:var(--mute)}
+  .method code{font-family:var(--mono);font-size:11px;color:#c9c9d3;background:rgba(255,255,255,.05);padding:1px 4px;border-radius:4px}
+  .method strong{color:#d4d4d8;font-weight:600}
+  .method a{color:var(--dim);text-decoration:underline;text-underline-offset:2px}
+  .method a:hover{color:var(--fg)}
+
+  .rubric{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding:12px 16px 14px}
+  .rubric div{border:1px solid var(--line);border-radius:10px;padding:8px 9px;background:rgba(255,255,255,.02)}
+  .rubric b{display:block;font-family:var(--mono);font-size:15px;font-weight:700}
+  .rubric span{display:block;margin-top:2px;font-size:10.5px;color:var(--mute);line-height:1.4}
+
+  .foot{
+    margin-top:26px;padding-top:16px;border-top:1px solid var(--line-2);
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;font-size:11px;line-height:1.6;color:var(--mute);
+  }
+  .foot .links{display:flex;flex-wrap:wrap;gap:14px}
+  .foot a{transition:color .15s}
+  .foot a:hover{color:var(--dim)}
+
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @media (max-width:520px){
+    .rubric{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:430px){
+    .wrap{width:calc(100% - 24px)}
+    main{padding-top:22px}
+    .refresh span{display:none}
+    .refresh{padding:0 9px}
+    .suite-in{gap:2px}
+    .suite-in a{padding:0 7px;font-size:11px}
+    .card-head{padding:12px 13px}
+    .card-body{padding:10px 13px 12px}
+    .card-info{padding:9px 13px 11px}
+    .hdr-row{padding:6px 13px;grid-template-columns:1fr;gap:1px 0}
+    .chk{padding:9px 13px;gap:9px}
+    .rubric{padding:10px 13px 12px}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+</style>
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"><div class="ambient"></div><div class="grid"></div></div>
+
+<header class="topbar">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="yongji.is-a.dev 홈">
+      <span class="brand-mark" aria-hidden="true">Y</span>
+      <span class="brand-text">yongji<span class="dim">.is-a.dev</span><span class="slash">/</span>headers</span>
+    </a>
+    <button type="button" class="refresh" id="refresh" aria-label="다시 확인">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.6-4.5L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.6 4.5L20 16"/><path d="M20 20v-4h-4"/></svg>
+      <span>새로고침</span>
+    </button>
+  </div>
+  <nav class="suite" aria-label="개발 도구">
+    <div class="wrap suite-in">
+      <a href="/status/">상태</a>
+      <a href="/clip-stats/">클립 통계</a>
+      <a href="/workflows/">워크플로</a>
+      <a href="/headers/" aria-current="page">보안 헤더</a>
+      <a href="/bots/">봇</a>
+      <a href="/api-docs/">API 문서</a>
+      <a href="/changelog/">변경 기록</a>
+      <a href="/faq/">FAQ</a>
+      <a href="/contact/">문의</a>
+      <a href="/privacy/">개인정보</a>
+      <a href="/dns/">DNS</a>
+      <a href="/dmarc/">DMARC</a>
+      <a href="/json/">JSON 도구</a>
+      <a href="/time/">타임스탬프</a>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <h1>보안 응답 헤더 점검</h1>
+    <p class="lead">공개 사이트가 실제로 돌려주는 HTTP 응답 헤더를 측정값 그대로 보여 줘요. 가짜 점수나 추정값 없이, 직접 읽은 헤더만 표시해요.</p>
+  </div>
+
+  <div class="sec-head">
+    <h2 class="sec-title">지금 이 브라우저에서 읽은 헤더</h2>
+    <span class="sec-meta mono">LIVE · yongji.is-a.dev</span>
+  </div>
+  <section class="card" aria-label="현재 브라우저에서 읽은 yongji.is-a.dev 응답 헤더">
+    <div class="card-head">
+      <div>
+        <p class="card-title">yongji.is-a.dev 홈 응답 헤더 <span class="chip">같은 출처</span></p>
+        <p class="card-sub">이 페이지와 같은 출처라서 브라우저가 응답 헤더를 전부 그대로 읽을 수 있어요.</p>
+      </div>
+      <span class="badge" id="liveBadge">확인 중</span>
+    </div>
+    <ul class="hdr-list" id="liveHeaders"><li class="msg">불러오는 중…</li></ul>
+    <p class="card-info" id="liveInfo">브라우저에서 직접 확인한 응답을 기다리고 있어요.</p>
+  </section>
+
+  <div class="sec-head">
+    <h2 class="sec-title">정기 스냅샷</h2>
+    <span class="sec-meta mono" id="snapMeta">–</span>
+  </div>
+  <div id="targets"><section class="card"><p class="msg">스냅샷을 불러오는 중…</p></section></div>
+
+  <div class="sec-head">
+    <h2 class="sec-title">등급 기준</h2>
+    <span class="sec-meta mono">7 CHECKS · TRANSPARENT</span>
+  </div>
+  <section class="card" aria-label="등급 기준">
+    <div class="rubric">
+      <div><b style="color:var(--ok)">A</b><span>7개 모두 확인</span></div>
+      <div><b style="color:var(--ok)">B</b><span>5~6개 확인</span></div>
+      <div><b style="color:var(--warn)">C</b><span>3~4개 확인</span></div>
+      <div><b style="color:var(--bad)">D</b><span>1~2개 확인</span></div>
+      <div><b style="color:var(--bad)">F</b><span>0개 확인</span></div>
+    </div>
+    <div class="card-info">
+      등급은 아래 7개 항목이 실제 응답 헤더에 <b>있는지</b>만 세어 매겨요. ① HSTS ② CSP ③ 프레임 보호(X-Frame-Options 또는 CSP frame-ancestors) ④ X-Content-Type-Options: nosniff ⑤ Referrer-Policy ⑥ Permissions-Policy ⑦ CORS(Access-Control-Allow-Origin). 항목 값이 없는 것은 <b>O</b>가 아니에요.
+    </div>
+  </section>
+
+  <div class="sec-head">
+    <h2 class="sec-title">측정 방식</h2>
+  </div>
+  <section class="method" aria-label="측정 방식">
+    <ul>
+      <li><strong>지금 이 브라우저에서 읽은 헤더</strong>는 이 페이지가 <code>yongji.is-a.dev</code> 홈에 직접 요청을 보내 브라우저가 읽어 온 응답 헤더예요. 요청마다 CDN 캐시 노드가 달라져 <code>age</code>·<code>x-cache</code> 같은 값은 달라질 수 있어요.</li>
+      <li><strong>정기 스냅샷</strong>은 GitHub Actions가 6시간마다 공개 주소 4곳에 실제 요청을 보내 받은 응답 헤더를 공개 데이터 브랜치에 저장한 값이에요. 스냅샷은 측정 시각과 함께 표시해요.</li>
+      <li>다른 출처(<code>stelnote-api</code>, <code>stelnote-bot</code> 등)의 응답 헤더는 브라우저 CORS 제한 때문에 페이지에서 직접 읽지 못해요. 그래서 스냅샷(서버 측 수집)으로만 보여 줘요.</li>
+      <li><strong>yongji.is-a.dev</strong>는 정적 GitHub Pages로 서비스되고, GitHub Pages는 커스텀 응답 헤더 설정을 지원하지 않아요. 그래서 보안 헤더 항목이 대부분 X로 나오는 게 정상이에요.</li>
+      <li>비밀키·토큰·내부 주소는 수집하지 않아요. 저장하는 헤더는 공개 응답에 담긴 값뿐이고, 요청 ID나 쿠키 값은 빼요.</li>
+    </ul>
+  </section>
+
+  <footer class="foot">
+    <span>스텔노트는 스텔라이브와 관계없는 비공식 팬 프로젝트예요 · 개인 제작</span>
+    <span class="links">
+      <a href="/status/">상태판</a>
+      <a href="/clip-stats/">클립 통계</a>
+      <a href="/workflows/">워크플로</a>
+      <a href="/api-docs/">API 문서</a>
+      <a href="/privacy/">개인정보</a>
+      <a href="/contact/">문의</a>
+      <a href="/">yongji.is-a.dev</a>
+    </span>
+  </footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+
+  var SNAPSHOT_URL = "https://raw.githubusercontent.com/panda-lror7l/panda-lror7l.github.io/headers-data/data/headers.json";
+  var KST = 9 * 3600 * 1000;
+  var TIMEOUT_MS = 15000;
+
+  var refreshBtn = document.getElementById("refresh");
+  var liveHeadersEl = document.getElementById("liveHeaders");
+  var liveBadgeEl = document.getElementById("liveBadge");
+  var liveInfoEl = document.getElementById("liveInfo");
+  var targetsEl = document.getElementById("targets");
+  var snapMetaEl = document.getElementById("snapMeta");
+
+  function pad(n){ return n < 10 ? "0" + n : "" + n; }
+  function fmtStamp(iso){
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return "–";
+    var t = new Date(d.getTime() + KST).toISOString();
+    return t.slice(0, 10).replace(/-/g, ".") + " " + t.slice(11, 16) + " KST";
+  }
+  function fmtMs(ms){ return ms == null ? "–" : Math.round(ms).toLocaleString("ko-KR") + " ms"; }
+
+  function el(tag, cls, text){
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  /* ---- browser live read of same-origin root response ---- */
+  async function loadLive(){
+    liveBadgeEl.textContent = "확인 중";
+    liveBadgeEl.className = "badge";
+    var ctrl = new AbortController();
+    var timer = setTimeout(function(){ ctrl.abort(); }, TIMEOUT_MS);
+    var t0 = performance.now();
+    try {
+      var res = await fetch("/?v=" + Date.now(), { cache: "no-store", signal: ctrl.signal });
+      var ms = performance.now() - t0;
+      var list = [];
+      res.headers.forEach(function(v, k){ list.push({ k: k, v: v }); });
+      list.sort(function(a, b){ return a.k < b.k ? -1 : a.k > b.k ? 1 : 0; });
+      liveHeadersEl.textContent = "";
+      list.forEach(function(h){
+        var row = el("li", "hdr-row");
+        row.appendChild(el("span", "hdr-k mono", h.k));
+        row.appendChild(el("span", "hdr-v mono", h.v));
+        liveHeadersEl.appendChild(row);
+      });
+      liveBadgeEl.textContent = "HTTP " + res.status + " · 헤더 " + list.length + "개";
+      liveBadgeEl.className = "badge " + (res.ok ? "ok" : "bad");
+      liveInfoEl.textContent = "";
+      var b = el("b", null, fmtStamp(new Date().toISOString()));
+      liveInfoEl.appendChild(b);
+      liveInfoEl.appendChild(document.createTextNode(" · 브라우저가 직접 읽은 응답 시간 " + fmtMs(ms) + " · 응답 헤더 " + list.length + "개 (모두 실제 값이에요)"));
+    } catch (e) {
+      liveBadgeEl.textContent = "확인 불가";
+      liveBadgeEl.className = "badge bad";
+      liveHeadersEl.textContent = "";
+      liveHeadersEl.appendChild(el("li", "msg", "홈 응답 헤더를 읽지 못했어요. 네트워크 상태를 확인해 주세요."));
+      liveInfoEl.textContent = "브라우저에서 yongji.is-a.dev 홈에 요청을 보내지 못했어요.";
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  /* ---- checklist + grade from snapshot headers ---- */
+  function get(h, name){ return h && typeof h[name] === "string" ? h[name] : null; }
+
+  function evaluate(headers){
+    var h = headers || {};
+    var hsts = get(h, "strict-transport-security");
+    var csp = get(h, "content-security-policy");
+    var cspRo = get(h, "content-security-policy-report-only");
+    var xfo = get(h, "x-frame-options");
+    var xcto = get(h, "x-content-type-options");
+    var ref = get(h, "referrer-policy");
+    var perms = get(h, "permissions-policy");
+    var acao = get(h, "access-control-allow-origin");
+
+    var frameOk = !!(xfo || (csp && /frame-ancestors/i.test(csp)));
+    var frameVal = xfo ? xfo : (csp && /frame-ancestors/i.test(csp) ? "CSP frame-ancestors 포함" : "없음");
+
+    var checks = [
+      { id: "hsts", name: "HSTS", hdr: "Strict-Transport-Security", ok: !!(hsts && /max-age/i.test(hsts)), val: hsts || "없음" },
+      { id: "csp", name: "CSP", hdr: "Content-Security-Policy", ok: !!csp, val: csp || (cspRo ? "report-only만 있음: " + cspRo : "없음") },
+      { id: "frame", name: "프레임 보호", hdr: "X-Frame-Options / frame-ancestors", ok: frameOk, val: frameVal },
+      { id: "xcto", name: "MIME 스니핑 차단", hdr: "X-Content-Type-Options", ok: !!(xcto && /nosniff/i.test(xcto)), val: xcto || "없음" },
+      { id: "ref", name: "리퍼러 정책", hdr: "Referrer-Policy", ok: !!ref, val: ref || "없음" },
+      { id: "perms", name: "권한 정책", hdr: "Permissions-Policy", ok: !!perms, val: perms || "없음" },
+      { id: "cors", name: "CORS", hdr: "Access-Control-Allow-Origin", ok: !!acao, val: acao ? (acao === "*" ? "* (누구나 읽기 허용)" : acao) : "없음" }
+    ];
+    var passed = checks.filter(function(c){ return c.ok; }).length;
+    var grade = passed === 7 ? "A" : passed >= 5 ? "B" : passed >= 3 ? "C" : passed >= 1 ? "D" : "F";
+    return { checks: checks, passed: passed, grade: grade };
+  }
+
+  function gradeClass(grade){
+    if (grade === "A" || grade === "B") return "ok";
+    if (grade === "C") return "warn";
+    return "bad";
+  }
+
+  function renderTarget(t){
+    var card = el("section", "card");
+    card.setAttribute("aria-label", t.name + " 응답 헤더");
+    var head = el("div", "card-head");
+    var left = el("div");
+    var title = el("p", "card-title");
+    title.appendChild(document.createTextNode(t.name));
+    title.appendChild(el("span", "chip mono", t.id));
+    left.appendChild(title);
+    var sub = el("p", "card-sub mono", "GET " + t.url + " · HTTP " + (t.status || "실패") + " · " + fmtMs(t.ms));
+    left.appendChild(sub);
+    head.appendChild(left);
+
+    if (!t.status || t.status === 0) {
+      card.appendChild(head);
+      card.appendChild(el("p", "msg", "이번 스냅샷에서 응답을 받지 못했어요" + (t.error ? " (" + t.error + ")" : "") + "."));
+      return card;
+    }
+
+    var r = evaluate(t.headers);
+    var badge = el("span", "badge grade " + gradeClass(r.grade), r.grade);
+    badge.setAttribute("title", r.passed + "/7 항목 확인");
+    head.appendChild(badge);
+    card.appendChild(head);
+
+    var ul = el("ul", "checks");
+    r.checks.forEach(function(c){
+      var li = el("li", "chk");
+      li.setAttribute("data-ok", c.ok ? "1" : "0");
+      li.setAttribute("data-check", c.id);
+      li.appendChild(el("span", "chk-mark", c.ok ? "O" : "X"));
+      var body = el("div", "chk-body");
+      var name = el("p", "chk-name");
+      name.appendChild(document.createTextNode(c.name));
+      name.appendChild(el("span", "chip mono", c.hdr));
+      body.appendChild(name);
+      body.appendChild(el("p", "chk-val mono", c.val));
+      li.appendChild(body);
+      ul.appendChild(li);
+    });
+    card.appendChild(ul);
+
+    var info = el("p", "card-info");
+    var b = el("b", null, r.passed + "/7 항목 확인 · 등급 " + r.grade);
+    info.appendChild(b);
+    info.appendChild(document.createTextNode(" — 실제 응답 헤더 기준으로만 계산했어요."));
+    card.appendChild(info);
+    return card;
+  }
+
+  async function loadSnapshot(){
+    targetsEl.textContent = "";
+    var wait = el("section", "card");
+    wait.appendChild(el("p", "msg", "스냅샷을 불러오는 중…"));
+    targetsEl.appendChild(wait);
+    snapMetaEl.textContent = "불러오는 중…";
+    var ctrl = new AbortController();
+    var timer = setTimeout(function(){ ctrl.abort(); }, TIMEOUT_MS);
+    try {
+      var res = await fetch(SNAPSHOT_URL + "?t=" + Date.now(), { cache: "no-store", signal: ctrl.signal });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      var data = await res.json();
+      var list = Array.isArray(data.targets) ? data.targets : [];
+      targetsEl.textContent = "";
+      if (!list.length) {
+        var empty = el("section", "card");
+        empty.appendChild(el("p", "msg", "아직 스냅샷 데이터가 없어요."));
+        targetsEl.appendChild(empty);
+      } else {
+        list.forEach(function(t){ targetsEl.appendChild(renderTarget(t)); });
+      }
+      snapMetaEl.textContent = data.collectedAt ? "측정 " + fmtStamp(data.collectedAt) : "–";
+    } catch (e) {
+      targetsEl.textContent = "";
+      var fail = el("section", "card");
+      fail.appendChild(el("p", "msg", "스냅샷을 불러오지 못했어요. 잠시 뒤 새로고침해 주세요."));
+      targetsEl.appendChild(fail);
+      snapMetaEl.textContent = "불러오기 실패";
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  refreshBtn.addEventListener("click", function(){
+    refreshBtn.disabled = true;
+    refreshBtn.classList.add("busy");
+    Promise.all([loadLive(), loadSnapshot()]).then(function(){
+      refreshBtn.disabled = false;
+      refreshBtn.classList.remove("busy");
+    });
+  });
+
+  loadLive();
+  loadSnapshot();
+})();
+</script>
+</body>
+</html>

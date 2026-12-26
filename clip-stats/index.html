@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>X 클립 수집 통계 — 멤버·일자·시간대별 대시보드</title>
+<meta name="description" content="X(트위터) 멤버 클립 수집 데이터를 브라우저에서 바로 집계해 보여 주는 통계 대시보드예요. 총 클립 수, 멤버별 순위, 일자별 추이, 시간대 분포를 보여 줘요. 비공식 팬 프로젝트입니다.">
+<meta name="author" content="panda-lror7l">
+<meta name="theme-color" content="#09090b">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="X 클립 수집 통계">
+<meta property="og:description" content="멤버별·일자별·시간대별 X 클립 수집 통계 대시보드">
+<meta property="og:url" content="https://yongji.is-a.dev/clip-stats/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://yongji.is-a.dev/clip-stats/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309090b'/%3E%3Crect x='.75' y='.75' width='62.5' height='62.5' rx='13.4' fill='none' stroke='%23ffffff' stroke-opacity='.16' stroke-width='1.5'/%3E%3Cpath d='M24 20v24l20-12z' fill='%233ecf8e'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#09090b;
+    --panel:#0c0c10;
+    --line:rgba(255,255,255,.08);
+    --line-2:rgba(255,255,255,.05);
+    --line-hi:rgba(255,255,255,.18);
+    --fg:#ededf0;
+    --dim:#a1a1aa;
+    --mute:#71717a;
+    --ok:#3ecf8e;
+    --warn:#f0b429;
+    --bad:#f87171;
+    --violet:#a78bfa;
+    --radius:14px;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Helvetica,Arial,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR","Liberation Sans",system-ui,sans-serif;
+    color-scheme:dark;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  html,body{margin:0;padding:0}
+  body{
+    min-height:100vh;min-height:100dvh;
+    background:var(--bg);color:var(--fg);
+    font-family:var(--sans);font-size:15px;line-height:1.65;letter-spacing:-.011em;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+    word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;
+  }
+  ::selection{background:rgba(255,255,255,.16);color:#fff}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+  h1,h2,h3,p,ul{margin:0}
+  ul{padding:0;list-style:none}
+  .mono{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:0}
+  .sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  :focus-visible{outline:1px solid rgba(255,255,255,.55);outline-offset:2px;border-radius:8px}
+
+  .backdrop{position:fixed;inset:0;z-index:0;pointer-events:none}
+  .backdrop .ambient{position:absolute;inset:0;background:radial-gradient(900px 460px at 50% -6%,rgba(255,255,255,.055),transparent 72%)}
+  .backdrop .grid{
+    position:absolute;inset:0;
+    background-image:linear-gradient(to right,rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.028) 1px,transparent 1px);
+    background-size:56px 56px;
+    -webkit-mask-image:radial-gradient(120% 78% at 50% 0%,#000 20%,transparent 82%);
+    mask-image:radial-gradient(120% 78% at 50% 0%,#000 20%,transparent 82%);
+  }
+
+  .topbar{
+    position:sticky;top:0;z-index:40;
+    background:rgba(9,9,11,.86);
+    -webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .wrap{width:min(820px,calc(100% - 32px));margin:0 auto}
+  .bar{height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{display:flex;align-items:center;gap:9px;min-width:0}
+  .brand-mark{
+    width:22px;height:22px;flex:none;display:grid;place-items:center;border-radius:6px;
+    background:linear-gradient(160deg,#fafafa,#cfcfd6);color:#09090b;
+    font-size:12px;font-weight:700;letter-spacing:-.02em;
+    box-shadow:inset 0 0 0 1px rgba(0,0,0,.26),0 1px 2px rgba(0,0,0,.5);
+  }
+  .brand-text{font-family:var(--mono);font-size:13px;color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brand-text .slash{color:var(--mute);margin:0 2px}
+  .brand-text .dim{color:var(--dim)}
+  .refresh{
+    flex:none;display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px;
+    border:1px solid var(--line);border-radius:9px;background:rgba(255,255,255,.025);
+    font-size:12.5px;color:var(--dim);transition:border-color .16s,color .16s,background .16s,transform .1s;
+  }
+  .refresh svg{width:14px;height:14px;flex:none}
+  .refresh:hover:not(:disabled){color:var(--fg);border-color:var(--line-hi);background:rgba(255,255,255,.055)}
+  .refresh:active:not(:disabled){transform:scale(.97)}
+  .refresh:disabled{opacity:.6;cursor:default}
+  .refresh.busy svg{animation:spin .9s linear infinite}
+
+  .suite{border-top:1px solid var(--line-2)}
+  .suite-in{display:flex;align-items:center;gap:4px;height:34px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+  .suite-in::-webkit-scrollbar{display:none}
+  .suite-in a{
+    flex:none;display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:7px;
+    font-size:11.5px;color:var(--mute);letter-spacing:.01em;transition:color .15s,background .15s;
+  }
+  .suite-in a:hover{color:var(--dim)}
+  .suite-in a[aria-current="page"]{color:var(--fg);background:rgba(255,255,255,.06)}
+
+  main{position:relative;z-index:1;padding:30px 0 46px}
+  .page-head{margin-bottom:20px}
+  h1{font-size:clamp(22px,4.6vw,28px);font-weight:600;letter-spacing:-.03em;line-height:1.25}
+  .lead{margin-top:7px;font-size:13.5px;color:var(--dim);max-width:58ch;text-wrap:pretty}
+
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:26px 2px 9px}
+  .sec-title{font-size:11px;font-weight:600;letter-spacing:.12em;color:var(--mute);text-transform:uppercase}
+  .sec-meta{font-size:11px;color:var(--mute);letter-spacing:.02em;white-space:nowrap}
+
+  .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  .kpi{
+    position:relative;overflow:hidden;min-width:0;
+    border:1px solid var(--line);border-radius:14px;padding:13px 14px 12px;
+    background:linear-gradient(180deg,#101015 0%,#0b0b0e 100%);
+    box-shadow:0 24px 60px -36px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.05);
+  }
+  .kpi-label{font-size:10.5px;color:var(--mute);letter-spacing:.04em}
+  .kpi-val{margin-top:4px;font-size:22px;font-weight:600;letter-spacing:-.03em;line-height:1.15;color:var(--fg);font-family:var(--mono);white-space:nowrap}
+  .kpi-val.sm{font-size:17px}
+  .kpi-sub{margin-top:4px;font-size:10.5px;color:var(--dim);line-height:1.45;overflow-wrap:anywhere}
+
+  .card{
+    border:1px solid var(--line);border-radius:16px;overflow:hidden;
+    background:linear-gradient(180deg,#0c0c10 0%,#0a0a0d 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.04);
+  }
+  .card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:13px 16px;border-bottom:1px solid var(--line-2)}
+  .card-title{font-size:13.5px;font-weight:600;letter-spacing:-.012em;line-height:1.4}
+  .card-sub{margin-top:2px;font-size:11.5px;line-height:1.5;color:var(--mute)}
+  .card-body{padding:12px 16px 14px}
+  .card-info{margin:0;padding:9px 16px 11px;border-top:1px solid var(--line-2);font-size:11.5px;line-height:1.55;color:var(--dim);min-height:39px}
+  .card-info b{color:var(--fg);font-weight:600}
+  .badge{
+    flex:none;display:inline-flex;align-items:center;height:22px;padding:0 8px;
+    border:1px solid var(--line);border-radius:7px;background:rgba(255,255,255,.03);
+    font-size:11px;font-weight:600;color:var(--dim);white-space:nowrap;
+  }
+  .badge.ok{color:var(--ok);border-color:rgba(62,207,142,.32);background:rgba(62,207,142,.09)}
+  .badge.warn{color:var(--warn);border-color:rgba(240,180,41,.32);background:rgba(240,180,41,.09)}
+  .badge.bad{color:var(--bad);border-color:rgba(248,113,113,.32);background:rgba(248,113,113,.09)}
+  .msg{padding:26px 0 22px;font-size:12.5px;line-height:1.6;color:var(--mute);text-align:center}
+
+  /* member bars */
+  .mbar-row{display:grid;grid-template-columns:22px minmax(74px,118px) minmax(0,1fr) 46px;align-items:center;gap:9px;padding:6px 0}
+  .mbar-rank{font-size:10.5px;color:var(--mute);text-align:right}
+  .mbar-name{font-size:12.5px;color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mbar-track{height:9px;border-radius:999px;background:rgba(255,255,255,.055);overflow:hidden}
+  .mbar-fill{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,rgba(62,207,142,.4),rgba(62,207,142,.92));transition:width .5s cubic-bezier(.22,.61,.36,1)}
+  .mbar-row:nth-child(1) .mbar-fill{background:linear-gradient(90deg,rgba(62,207,142,.5),#3ecf8e)}
+  .mbar-count{font-size:11.5px;color:var(--dim);text-align:right;white-space:nowrap}
+
+  /* trend svg */
+  .trend-host{width:100%;min-height:190px}
+  .trend-host svg{display:block;width:100%;height:auto;overflow:visible}
+  .trend-bar{cursor:default}
+  .trend-bar rect{transition:opacity .12s}
+  .trend-bar:hover rect{opacity:.75}
+  .trend-bar[aria-pressed="true"] rect{opacity:1;stroke:rgba(255,255,255,.85);stroke-width:1.2}
+
+  /* hours */
+  .hours{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:3px;align-items:end}
+  .hr-col{min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:4px;cursor:default;padding:2px 0}
+  .hr-track{height:96px;display:flex;align-items:flex-end}
+  .hr-bar{display:block;width:100%;min-height:2px;border-radius:3px 3px 2px 2px;background:linear-gradient(180deg,rgba(167,139,250,.92),rgba(167,139,250,.38));transition:height .45s cubic-bezier(.22,.61,.36,1)}
+  .hr-col.peak .hr-bar{background:linear-gradient(180deg,rgba(62,207,142,.95),rgba(62,207,142,.4))}
+  .hr-col[aria-pressed="true"] .hr-bar{outline:1.5px solid rgba(255,255,255,.8);outline-offset:1px}
+  .hr-lab{height:12px;font-size:9px;line-height:12px;color:var(--mute);text-align:center;white-space:nowrap;overflow:visible}
+
+  .method{border:1px solid var(--line);border-radius:16px;padding:15px 17px;background:rgba(255,255,255,.018)}
+  .method ul{display:grid;gap:8px}
+  .method li{position:relative;padding-left:13px;font-size:12px;line-height:1.65;color:var(--dim)}
+  .method li::before{content:"";position:absolute;left:0;top:.68em;width:4px;height:4px;border-radius:50%;background:var(--mute)}
+  .method code{font-family:var(--mono);font-size:11px;color:#c9c9d3;background:rgba(255,255,255,.05);padding:1px 4px;border-radius:4px}
+  .method strong{color:#d4d4d8;font-weight:600}
+  .method a{color:var(--dim);text-decoration:underline;text-underline-offset:2px}
+  .method a:hover{color:var(--fg)}
+
+  .foot{
+    margin-top:26px;padding-top:16px;border-top:1px solid var(--line-2);
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;
+    font-size:11px;line-height:1.6;color:var(--mute);
+  }
+  .foot .links{display:flex;flex-wrap:wrap;gap:14px}
+  .foot a{transition:color .15s}
+  .foot a:hover{color:var(--dim)}
+
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @media (max-width:640px){
+    .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:430px){
+    .wrap{width:calc(100% - 24px)}
+    main{padding-top:22px}
+    .refresh span{display:none}
+    .refresh{padding:0 9px}
+    .suite-in{gap:2px}
+    .suite-in a{padding:0 7px;font-size:11px}
+    .kpi{padding:11px 12px}
+    .kpi-val{font-size:19px}
+    .kpi-val.sm{font-size:15px}
+    .card-head{padding:12px 13px}
+    .card-body{padding:10px 13px 12px}
+    .card-info{padding:9px 13px 11px}
+    .mbar-row{grid-template-columns:18px minmax(66px,92px) minmax(0,1fr) 40px;gap:7px}
+    .mbar-name{font-size:11.5px}
+    .mbar-count{font-size:10.5px}
+    .hours{gap:2px}
+    .hr-track{height:78px}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+</style>
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"><div class="ambient"></div><div class="grid"></div></div>
+
+<header class="topbar">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="yongji.is-a.dev 홈">
+      <span class="brand-mark" aria-hidden="true">Y</span>
+      <span class="brand-text">yongji<span class="dim">.is-a.dev</span><span class="slash">/</span>clip-stats</span>
+    </a>
+    <button type="button" class="refresh" id="refresh" aria-label="데이터 새로고침">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.6-4.5L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.6 4.5L20 16"/><path d="M20 20v-4h-4"/></svg>
+      <span>새로고침</span>
+    </button>
+  </div>
+  <nav class="suite" aria-label="개발 도구">
+    <div class="wrap suite-in">
+      <a href="/status/">상태</a>
+      <a href="/clip-stats/" aria-current="page">클립 통계</a>
+      <a href="/workflows/">워크플로</a>
+      <a href="/headers/">보안 헤더</a>
+      <a href="/bots/">봇</a>
+      <a href="/api-docs/">API 문서</a>
+      <a href="/changelog/">변경 기록</a>
+      <a href="/faq/">FAQ</a>
+      <a href="/contact/">문의</a>
+      <a href="/privacy/">개인정보</a>
+      <a href="/dns/">DNS</a>
+      <a href="/dmarc/">DMARC</a>
+      <a href="/json/">JSON 도구</a>
+      <a href="/time/">타임스탬프</a>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <h1>X 클립 수집 통계</h1>
+    <p class="lead">X(트위터) 멤버 클립 수집 데이터를 이 브라우저에서 바로 집계해 보여 줘요. 총 클립 수, 멤버별 순위, 일자별 추이, 시간대 분포를 한눈에 볼 수 있어요.</p>
+  </div>
+
+  <section class="kpis" id="kpis" aria-label="요약 지표">
+    <div class="kpi">
+      <p class="kpi-label">총 클립 수</p>
+      <p class="kpi-val" id="kTotal">–</p>
+      <p class="kpi-sub" id="kTotalSub">불러오는 중…</p>
+    </div>
+    <div class="kpi">
+      <p class="kpi-label">오늘 클립</p>
+      <p class="kpi-val" id="kToday">–</p>
+      <p class="kpi-sub" id="kTodaySub">불러오는 중…</p>
+    </div>
+    <div class="kpi">
+      <p class="kpi-label">수집 멤버</p>
+      <p class="kpi-val" id="kMembers">–</p>
+      <p class="kpi-sub" id="kMembersSub">불러오는 중…</p>
+    </div>
+    <div class="kpi">
+      <p class="kpi-label">최근 수집 시각</p>
+      <p class="kpi-val sm" id="kUpdated">–</p>
+      <p class="kpi-sub" id="kUpdatedSub">불러오는 중…</p>
+    </div>
+  </section>
+
+  <div class="sec-head">
+    <h2 class="sec-title">멤버별 클립 수</h2>
+    <span class="sec-meta mono" id="memberMeta">–</span>
+  </div>
+  <section class="card" aria-label="멤버별 클립 수 막대 차트">
+    <div class="card-body" id="memberChart"><p class="msg">불러오는 중…</p></div>
+  </section>
+
+  <div class="sec-head">
+    <h2 class="sec-title">일자별 클립 수 추이</h2>
+    <span class="sec-meta mono" id="trendMeta">–</span>
+  </div>
+  <section class="card" aria-label="일자별 클립 수 추이">
+    <div class="card-body">
+      <div class="trend-host" id="trendHost"><p class="msg">불러오는 중…</p></div>
+    </div>
+    <p class="card-info" id="trendInfo" aria-live="polite">막대를 누르면 그날의 클립 수를 볼 수 있어요.</p>
+  </section>
+
+  <div class="sec-head">
+    <h2 class="sec-title">시간대별 분포</h2>
+    <span class="sec-meta mono">0–23시 · KST</span>
+  </div>
+  <section class="card" aria-label="클립 시간대 분포">
+    <div class="card-body">
+      <div class="hours" id="hourChart" role="group" aria-label="0시부터 23시까지 시간대별 클립 수"><p class="msg" style="grid-column:1/-1">불러오는 중…</p></div>
+    </div>
+    <p class="card-info" id="hourInfo" aria-live="polite">막대를 누르면 그 시간대의 클립 수를 볼 수 있어요.</p>
+  </section>
+
+  <div class="sec-head">
+    <h2 class="sec-title">데이터 안내</h2>
+  </div>
+  <section class="method" aria-label="데이터 안내">
+    <ul>
+      <li>이 페이지는 X 클립 모아보기 페이지가 쓰는 <strong>공개 데이터 파일</strong>(<code>clips.json</code>)을 방문할 때마다 브라우저에서 직접 불러와 집계해요. 서버에 따로 저장하거나 가공하지 않아요.</li>
+      <li><strong>일자별 추이</strong>는 클립이 올라온 날짜(KST), <strong>시간대 분포</strong>는 클립 트윗이 작성된 시각(KST) 기준이에요.</li>
+      <li>수집 데이터는 최근 <strong>30일</strong>만 보관되고, <strong>최근 수집 시각</strong>은 데이터 파일이 마지막으로 갱신된 시각이에요.</li>
+      <li>클립의 모든 권리는 원작자와 멤버에게 있어요. 영상은 저장하지 않고 트윗 정보만 모아요 · <a href="https://panda-lror7l.github.io/x-clips/" target="_blank" rel="noopener">클립 모아보기 ↗</a> · <a href="https://github.com/panda-lror7l/chzzk-vod-worker/blob/x-clips-data/clips.json" target="_blank" rel="noopener">원본 데이터 ↗</a></li>
+    </ul>
+  </section>
+
+  <footer class="foot">
+    <span>스텔노트는 스텔라이브와 관계없는 비공식 팬 프로젝트예요 · 개인 제작</span>
+    <span class="links">
+      <a href="/status/">상태판</a>
+      <a href="/workflows/">워크플로</a>
+      <a href="/headers/">보안 헤더</a>
+      <a href="/api-docs/">API 문서</a>
+      <a href="https://panda-lror7l.github.io/x-clips/" target="_blank" rel="noopener">X 클립 모아보기</a>
+      <a href="/privacy/">개인정보</a>
+      <a href="/contact/">문의</a>
+      <a href="/">yongji.is-a.dev</a>
+    </span>
+  </footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+
+  var DATA_URL = "https://raw.githubusercontent.com/panda-lror7l/chzzk-vod-worker/x-clips-data/clips.json";
+  var KST = 9 * 3600 * 1000;
+  var TIMEOUT_MS = 15000;
+
+  var refreshBtn = document.getElementById("refresh");
+  var memberChartEl = document.getElementById("memberChart");
+  var trendHostEl = document.getElementById("trendHost");
+  var hourChartEl = document.getElementById("hourChart");
+
+  var data = null;
+  var trend = null; // {dates:[], counts:[], max}
+
+  function appendText(el, text){ el.appendChild(document.createTextNode(text)); }
+  function pad(n){ return n < 10 ? "0" + n : "" + n; }
+  function fmtNum(n){ return Number(n || 0).toLocaleString("ko-KR"); }
+  function kstParts(ms){
+    var d = new Date(ms + KST);
+    return { y: d.getUTCFullYear(), m: d.getUTCMonth() + 1, d: d.getUTCDate(), h: d.getUTCHours(), mi: d.getUTCMinutes() };
+  }
+  function fmtShort(ms){ var p = kstParts(ms); return pad(p.m) + "." + pad(p.d) + " " + pad(p.h) + ":" + pad(p.mi); }
+  function fmtDateShort(key){ var a = key.split("-"); return a[1] + "." + a[2]; }
+  function todayKstKey(){ return new Date(Date.now() + KST).toISOString().slice(0, 10); }
+  function parseDateKeyUTC(key){ var a = key.split("-"); return Date.UTC(+a[0], +a[1] - 1, +a[2]); }
+  function keyFromUTC(ms){ return new Date(ms).toISOString().slice(0, 10); }
+
+  function setKpis(total, todayCount, members, top, updatedAt, latestClipMs){
+    document.getElementById("kTotal").textContent = fmtNum(total);
+    document.getElementById("kTotalSub").textContent = "누적 집계 · 최근 30일 보관분";
+    document.getElementById("kToday").textContent = fmtNum(todayCount);
+    document.getElementById("kTodaySub").textContent = "오늘(" + fmtDateShort(todayKstKey()) + ") 올라온 클립";
+    document.getElementById("kMembers").textContent = fmtNum(members);
+    document.getElementById("kMembersSub").textContent = top ? "가장 많은 멤버 " + top.name + " · " + fmtNum(top.count) + "개" : "수집된 멤버 수";
+    var up = document.getElementById("kUpdated");
+    var upSub = document.getElementById("kUpdatedSub");
+    if (updatedAt) {
+      up.textContent = fmtShort(updatedAt);
+      upSub.textContent = "KST · 데이터 파일 갱신 시각" + (latestClipMs ? " · 최신 클립 " + fmtShort(latestClipMs) : "");
+    } else {
+      up.textContent = "–";
+      upSub.textContent = "갱신 시각 정보가 없어요";
+    }
+  }
+
+  function aggregate(d){
+    var clips = Array.isArray(d.clips) ? d.clips : [];
+    var names = {};
+    (Array.isArray(d.members) ? d.members : []).forEach(function(m){ if (m && m.id) names[m.id] = m.name || m.id; });
+
+    var byMember = {};
+    var byDate = {};
+    var byHour = new Array(24).fill(0);
+    var latestT = 0;
+    var todayKey = todayKstKey();
+
+    clips.forEach(function(c){
+      var id = c.member || "unknown";
+      byMember[id] = (byMember[id] || 0) + 1;
+      var t = typeof c.t === "number" ? c.t : Date.parse(c.date + "T00:00:00+09:00");
+      var p = kstParts(t);
+      var k = p.y + "-" + pad(p.m) + "-" + pad(p.d);
+      byDate[k] = (byDate[k] || 0) + 1;
+      byHour[p.h]++;
+      if (typeof c.t === "number" && c.t > latestT) latestT = c.t;
+    });
+
+    var memberList = Object.keys(byMember).map(function(id){
+      return { id: id, name: names[id] || id, count: byMember[id] };
+    }).sort(function(a, b){ return b.count - a.count || a.name.localeCompare(b.name, "ko"); });
+
+    var dates = Object.keys(byDate).sort();
+    var trendDates = [];
+    var trendCounts = [];
+    if (dates.length) {
+      var start = parseDateKeyUTC(dates[0]);
+      var end = parseDateKeyUTC(dates[dates.length - 1]);
+      for (var ms = start; ms <= end; ms += 86400000) {
+        var kk = keyFromUTC(ms);
+        trendDates.push(kk);
+        trendCounts.push(byDate[kk] || 0);
+      }
+    }
+
+    return {
+      total: clips.length,
+      todayCount: byDate[todayKey] || 0,
+      memberList: memberList,
+      byDate: byDate,
+      trendDates: trendDates,
+      trendCounts: trendCounts,
+      byHour: byHour,
+      latestT: latestT,
+      updatedAt: d.updatedAt ? Date.parse(d.updatedAt) : 0,
+      retentionDays: d.retentionDays || null
+    };
+  }
+
+  function renderMembers(agg){
+    memberChartEl.textContent = "";
+    if (!agg.memberList.length) { renderMsg(memberChartEl, "아직 집계할 클립이 없어요."); return; }
+    var max = agg.memberList[0].count || 1;
+    agg.memberList.forEach(function(m, i){
+      var row = document.createElement("div");
+      row.className = "mbar-row";
+      var rank = document.createElement("span"); rank.className = "mbar-rank mono"; rank.textContent = i + 1;
+      var name = document.createElement("span"); name.className = "mbar-name"; name.textContent = m.name;
+      var track = document.createElement("span"); track.className = "mbar-track";
+      var fill = document.createElement("span"); fill.className = "mbar-fill";
+      fill.style.width = Math.max(3, Math.round((m.count / max) * 100)) + "%";
+      track.appendChild(fill);
+      var count = document.createElement("span"); count.className = "mbar-count mono"; count.textContent = fmtNum(m.count) + "개";
+      row.setAttribute("aria-label", (i + 1) + "위 " + m.name + " " + m.count + "개");
+      row.appendChild(rank); row.appendChild(name); row.appendChild(track); row.appendChild(count);
+      memberChartEl.appendChild(row);
+    });
+    var meta = document.getElementById("memberMeta");
+    if (meta) meta.textContent = agg.memberList.length + " MEMBERS · " + fmtNum(agg.total) + " CLIPS";
+  }
+
+  function renderMsg(host, text){
+    host.textContent = "";
+    var p = document.createElement("p"); p.className = "msg"; p.textContent = text; host.appendChild(p);
+  }
+
+  /* ---- date trend (SVG, pixel-accurate width) ---- */
+  function renderTrend(){
+    if (!trend || !trend.dates.length) { renderMsg(trendHostEl, "아직 집계할 클립이 없어요."); return; }
+    var W = Math.max(280, Math.floor(trendHostEl.clientWidth || 560));
+    var H = 190;
+    var padL = 30, padR = 6, padT = 14, padB = 26;
+    var plotW = W - padL - padR, plotH = H - padT - padB;
+    var n = trend.dates.length;
+    var max = Math.max.apply(null, trend.counts) || 1;
+    var niceMax = Math.ceil(max / 50) * 50 || max;
+    var NS = "http://www.w3.org/2000/svg";
+    var svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    svg.setAttribute("width", W);
+    svg.setAttribute("height", H);
+    svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", "최근 " + n + "일 일자별 클립 수 추이 · 최대 " + max + "개");
+
+    function el(name, attrs){
+      var e = document.createElementNS(NS, name);
+      Object.keys(attrs).forEach(function(k){ e.setAttribute(k, attrs[k]); });
+      return e;
+    }
+    function yOf(v){ return padT + plotH - (v / niceMax) * plotH; }
+
+    // grid lines + y labels (0, half, max)
+    [0, niceMax / 2, niceMax].forEach(function(v){
+      var y = yOf(v);
+      svg.appendChild(el("line", { x1: padL, x2: W - padR, y1: y, y2: y, stroke: v === 0 ? "rgba(255,255,255,.14)" : "rgba(255,255,255,.06)", "stroke-width": 1 }));
+      var t = el("text", { x: padL - 5, y: y + 3, "text-anchor": "end", "font-size": 9, fill: "#71717a", "font-family": "ui-monospace,SFMono-Regular,Menlo,monospace" });
+      t.textContent = String(Math.round(v));
+      svg.appendChild(t);
+    });
+
+    var slot = plotW / n;
+    var barW = Math.max(3, Math.min(26, slot * 0.62));
+    trend.dates.forEach(function(key, i){
+      var v = trend.counts[i];
+      var cx = padL + slot * (i + 0.5);
+      var y = yOf(v);
+      var h = Math.max(v > 0 ? 2 : 0, yOf(0) - y);
+      var g = el("g", { "class": "trend-bar", "data-date": key, "data-count": v, "aria-pressed": "false", tabindex: 0, role: "button" });
+      g.setAttribute("aria-label", fmtDateShort(key) + " " + v + "개");
+      // invisible full-height hit area for easy tapping
+      g.appendChild(el("rect", { x: cx - slot / 2, y: padT, width: slot, height: plotH, fill: "transparent" }));
+      g.appendChild(el("rect", { x: cx - barW / 2, y: y, width: barW, height: h, rx: Math.min(3, barW / 2), fill: v > 0 ? "#3ecf8e" : "rgba(255,255,255,.12)", opacity: v > 0 ? 0.88 : 1, "data-role": "bar" }));
+      svg.appendChild(g);
+    });
+
+    // x labels: first / regularly spaced / last
+    var step = n > 12 ? Math.ceil(n / 6) : 1;
+    trend.dates.forEach(function(key, i){
+      var isLast = i === n - 1;
+      if (i !== 0 && !isLast && i % step !== 0) return;
+      if (isLast && i % step === 0) { /* already labelled if multiple */ }
+      var cx = padL + slot * (i + 0.5);
+      var anchor = i === 0 ? "start" : isLast ? "end" : "middle";
+      var x = i === 0 ? cx - slot / 2 : isLast ? cx + slot / 2 : cx;
+      var t = el("text", { x: x, y: H - 8, "text-anchor": anchor, "font-size": 9, fill: "#71717a", "font-family": "ui-monospace,SFMono-Regular,Menlo,monospace" });
+      t.textContent = fmtDateShort(key);
+      svg.appendChild(t);
+    });
+
+    trendHostEl.textContent = "";
+    trendHostEl.appendChild(svg);
+  }
+
+  function trendTip(g){
+    var key = g.getAttribute("data-date"), v = +g.getAttribute("data-count");
+    var info = document.getElementById("trendInfo");
+    info.textContent = "";
+    var b = document.createElement("b"); b.textContent = key + " · " + v + "개";
+    info.appendChild(b);
+    appendText(info, " — 이 날 올라온 클립 수예요. (KST · 최대 " + (trend ? Math.max.apply(null, trend.counts) : v) + "개)");
+  }
+
+  trendHostEl.addEventListener("click", function(e){
+    var g = e.target.closest ? e.target.closest(".trend-bar") : null;
+    if (!g) return;
+    var prev = trendHostEl.querySelector('.trend-bar[aria-pressed="true"]');
+    if (prev && prev !== g) prev.setAttribute("aria-pressed", "false");
+    var on = g.getAttribute("aria-pressed") !== "true";
+    g.setAttribute("aria-pressed", on ? "true" : "false");
+    if (on) trendTip(g);
+  });
+  trendHostEl.addEventListener("pointerover", function(e){
+    if (e.pointerType === "touch") return;
+    var g = e.target.closest ? e.target.closest(".trend-bar") : null;
+    if (g) trendTip(g);
+  });
+  trendHostEl.addEventListener("focusin", function(e){
+    var g = e.target.closest ? e.target.closest(".trend-bar") : null;
+    if (g) trendTip(g);
+  });
+
+  /* ---- hour distribution ---- */
+  function renderHours(agg){
+    hourChartEl.textContent = "";
+    var counts = agg.byHour;
+    var max = Math.max.apply(null, counts) || 0;
+    var total = agg.total || 1;
+    var peak = counts.indexOf(max);
+    for (var h = 0; h < 24; h++){
+      var col = document.createElement("div");
+      col.className = "hr-col" + (h === peak && max > 0 ? " peak" : "");
+      col.setAttribute("role", "button");
+      col.setAttribute("tabindex", "0");
+      col.setAttribute("aria-pressed", "false");
+      col.setAttribute("data-hour", h);
+      col.setAttribute("data-count", counts[h]);
+      col.setAttribute("aria-label", h + "시 " + counts[h] + "개");
+      var track = document.createElement("span"); track.className = "hr-track";
+      var bar = document.createElement("span"); bar.className = "hr-bar";
+      bar.style.height = max > 0 ? Math.max(2, Math.round((counts[h] / max) * 100)) + "%" : "2%";
+      track.appendChild(bar);
+      var lab = document.createElement("span"); lab.className = "hr-lab mono";
+      lab.textContent = (h === 0 || h % 6 === 0) ? String(h) : (h === 23 ? "23" : "");
+      col.appendChild(track); col.appendChild(lab);
+      hourChartEl.appendChild(col);
+    }
+    hourChartEl.setAttribute("data-total", String(total));
+    hourChartEl.setAttribute("data-peak", String(peak));
+  }
+
+  function showHour(col){
+    var h = +col.getAttribute("data-hour"), v = +col.getAttribute("data-count");
+    var total = +hourChartEl.getAttribute("data-total") || 1;
+    var info = document.getElementById("hourInfo");
+    info.textContent = "";
+    var b = document.createElement("b"); b.textContent = h + "시 · " + v + "개";
+    info.appendChild(b);
+    appendText(info, " — 전체의 " + (Math.round((v / total) * 1000) / 10) + "% · 클립이 올라온 시각(KST) 기준");
+  }
+  function hourColFromEvent(e){
+    var t = e.target;
+    while (t && t !== hourChartEl && !(t.classList && t.classList.contains("hr-col"))) t = t.parentNode;
+    return t && t !== hourChartEl ? t : null;
+  }
+  hourChartEl.addEventListener("click", function(e){
+    var col = hourColFromEvent(e);
+    if (!col) return;
+    var prev = hourChartEl.querySelector('.hr-col[aria-pressed="true"]');
+    if (prev && prev !== col) prev.setAttribute("aria-pressed", "false");
+    var on = col.getAttribute("aria-pressed") !== "true";
+    col.setAttribute("aria-pressed", on ? "true" : "false");
+    if (on) showHour(col);
+  });
+  hourChartEl.addEventListener("pointerover", function(e){
+    if (e.pointerType === "touch") return;
+    var col = hourColFromEvent(e); if (col) showHour(col);
+  });
+  hourChartEl.addEventListener("focusin", function(e){
+    var col = hourColFromEvent(e); if (col) showHour(col);
+  });
+  hourChartEl.addEventListener("keydown", function(e){
+    if (e.key !== "Enter" && e.key !== " ") return;
+    var col = hourColFromEvent(e); if (!col) return;
+    e.preventDefault(); col.click();
+  });
+
+  function render(d){
+    data = d;
+    var agg = aggregate(d);
+    trend = { dates: agg.trendDates, counts: agg.trendCounts };
+
+    var top = agg.memberList[0] || null;
+    setKpis(agg.total, agg.todayCount, agg.memberList.length, top, agg.updatedAt, agg.latestT);
+    renderMembers(agg);
+    renderTrend();
+    renderHours(agg);
+
+    var trendMeta = document.getElementById("trendMeta");
+    if (trendMeta) {
+      var max = Math.max.apply(null, agg.trendCounts);
+      trendMeta.textContent = agg.trendDates.length ? agg.trendDates[0].replace(/-/g, ".") + " – " + agg.trendDates[agg.trendDates.length - 1].replace(/-/g, ".") + " · MAX " + max : "–";
+    }
+    var peak = agg.byHour.indexOf(Math.max.apply(null, agg.byHour));
+    if (agg.total && peak >= 0) {
+      var hourInfo = document.getElementById("hourInfo");
+      hourInfo.textContent = "";
+      var b = document.createElement("b"); b.textContent = "가장 많은 시간대 " + peak + "시 · " + agg.byHour[peak] + "개";
+      hourInfo.appendChild(b);
+      appendText(hourInfo, " — 막대를 누르면 시간대별 수치를 볼 수 있어요.");
+    }
+  }
+
+  function load(){
+    refreshBtn.disabled = true;
+    refreshBtn.classList.add("busy");
+    var ctrl = new AbortController();
+    var timer = setTimeout(function(){ ctrl.abort(); }, TIMEOUT_MS);
+    fetch(DATA_URL + "?v=" + Date.now(), { cache: "no-store", signal: ctrl.signal })
+      .then(function(res){ if (!res.ok) throw new Error("HTTP " + res.status); return res.json(); })
+      .then(function(d){ render(d); })
+      .catch(function(){
+        if (data) {
+          // keep showing the already-loaded data; just surface the refresh failure in the info line
+          var info = document.getElementById("trendInfo");
+          info.textContent = "새로고침에 실패해 직전에 불러온 데이터를 보여 주고 있어요.";
+        } else {
+          renderMsg(memberChartEl, "데이터를 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.");
+          renderMsg(trendHostEl, "데이터를 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.");
+          renderMsg(hourChartEl, "데이터를 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.");
+        }
+      })
+      .then(function(){
+        clearTimeout(timer);
+        refreshBtn.disabled = false;
+        refreshBtn.classList.remove("busy");
+      });
+  }
+
+  var resizeTimer = null;
+  window.addEventListener("resize", function(){
+    if (!trend) return;
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(renderTrend, 150);
+  });
+
+  refreshBtn.addEventListener("click", load);
+  load();
+})();
+</script>
+</body>
+</html>

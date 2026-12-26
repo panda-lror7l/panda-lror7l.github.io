@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>워크플로 실행 보드 — chzzk-vod-worker GitHub Actions 성공률·소요 시간</title>
+<meta name="description" content="chzzk-vod-worker 저장소의 공개 GitHub Actions 실행 기록을 불러와 워크플로별 성공률·평균 소요 시간·최근 실행 상태를 보여 주는 보드예요. 비공식 팬 프로젝트입니다.">
+<meta name="author" content="panda-lror7l">
+<meta name="theme-color" content="#09090b">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="워크플로 실행 보드">
+<meta property="og:description" content="GitHub Actions 워크플로별 성공률·소요 시간·최근 실행 상태">
+<meta property="og:url" content="https://yongji.is-a.dev/workflows/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://yongji.is-a.dev/workflows/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309090b'/%3E%3Crect x='.75' y='.75' width='62.5' height='62.5' rx='13.4' fill='none' stroke='%23ffffff' stroke-opacity='.16' stroke-width='1.5'/%3E%3Cpath d='M20 32h10l4-9 4 18 4-9h6' fill='none' stroke='%23a78bfa' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#09090b;--panel:#0c0c10;--line:rgba(255,255,255,.08);--line-2:rgba(255,255,255,.05);--line-hi:rgba(255,255,255,.18);
+    --fg:#ededf0;--dim:#a1a1aa;--mute:#71717a;--ok:#3ecf8e;--warn:#f0b429;--bad:#f87171;--violet:#a78bfa;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Helvetica,Arial,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR","Liberation Sans",system-ui,sans-serif;
+    color-scheme:dark;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  html,body{margin:0;padding:0}
+  body{
+    min-height:100vh;min-height:100dvh;background:var(--bg);color:var(--fg);
+    font-family:var(--sans);font-size:15px;line-height:1.65;letter-spacing:-.011em;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;
+  }
+  ::selection{background:rgba(255,255,255,.16);color:#fff}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+  h1,h2,h3,p,ul{margin:0}
+  ul{padding:0;list-style:none}
+  .mono{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:0}
+  .sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  :focus-visible{outline:1px solid rgba(255,255,255,.55);outline-offset:2px;border-radius:8px}
+
+  .backdrop{position:fixed;inset:0;z-index:0;pointer-events:none}
+  .backdrop .ambient{position:absolute;inset:0;background:radial-gradient(900px 460px at 50% -6%,rgba(255,255,255,.055),transparent 72%)}
+  .backdrop .grid{
+    position:absolute;inset:0;
+    background-image:linear-gradient(to right,rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.028) 1px,transparent 1px);
+    background-size:56px 56px;
+    -webkit-mask-image:radial-gradient(120% 78% at 50% 0%,#000 20%,transparent 82%);mask-image:radial-gradient(120% 78% at 50% 0%,#000 20%,transparent 82%);
+  }
+  .topbar{
+    position:sticky;top:0;z-index:40;background:rgba(9,9,11,.86);
+    -webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .wrap{width:min(820px,calc(100% - 32px));margin:0 auto}
+  .bar{height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{display:flex;align-items:center;gap:9px;min-width:0}
+  .brand-mark{
+    width:22px;height:22px;flex:none;display:grid;place-items:center;border-radius:6px;
+    background:linear-gradient(160deg,#fafafa,#cfcfd6);color:#09090b;font-size:12px;font-weight:700;letter-spacing:-.02em;
+    box-shadow:inset 0 0 0 1px rgba(0,0,0,.26),0 1px 2px rgba(0,0,0,.5);
+  }
+  .brand-text{font-family:var(--mono);font-size:13px;color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brand-text .slash{color:var(--mute);margin:0 2px}
+  .brand-text .dim{color:var(--dim)}
+  .refresh{
+    flex:none;display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px;border:1px solid var(--line);border-radius:9px;
+    background:rgba(255,255,255,.025);font-size:12.5px;color:var(--dim);transition:border-color .16s,color .16s,background .16s,transform .1s;
+  }
+  .refresh svg{width:14px;height:14px;flex:none}
+  .refresh:hover:not(:disabled){color:var(--fg);border-color:var(--line-hi);background:rgba(255,255,255,.055)}
+  .refresh:active:not(:disabled){transform:scale(.97)}
+  .refresh:disabled{opacity:.6;cursor:default}
+  .refresh.busy svg{animation:spin .9s linear infinite}
+
+  .suite{border-top:1px solid var(--line-2)}
+  .suite-in{display:flex;align-items:center;gap:4px;height:34px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+  .suite-in::-webkit-scrollbar{display:none}
+  .suite-in a{flex:none;display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:7px;font-size:11.5px;color:var(--mute);letter-spacing:.01em;transition:color .15s,background .15s}
+  .suite-in a:hover{color:var(--dim)}
+  .suite-in a[aria-current="page"]{color:var(--fg);background:rgba(255,255,255,.06)}
+
+  main{position:relative;z-index:1;padding:30px 0 46px}
+  .page-head{margin-bottom:20px}
+  h1{font-size:clamp(22px,4.6vw,28px);font-weight:600;letter-spacing:-.03em;line-height:1.25}
+  .lead{margin-top:7px;font-size:13.5px;color:var(--dim);max-width:58ch;text-wrap:pretty}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:26px 2px 9px}
+  .sec-title{font-size:11px;font-weight:600;letter-spacing:.12em;color:var(--mute);text-transform:uppercase}
+  .sec-meta{font-size:11px;color:var(--mute);letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  .kpi{
+    position:relative;overflow:hidden;min-width:0;border:1px solid var(--line);border-radius:14px;padding:13px 14px 12px;
+    background:linear-gradient(180deg,#101015 0%,#0b0b0e 100%);box-shadow:0 24px 60px -36px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.05);
+  }
+  .kpi-label{font-size:10.5px;color:var(--mute);letter-spacing:.04em}
+  .kpi-val{margin-top:4px;font-size:22px;font-weight:600;letter-spacing:-.03em;line-height:1.15;color:var(--fg);font-family:var(--mono);white-space:nowrap}
+  .kpi-val.sm{font-size:16px}
+  .kpi-sub{margin-top:4px;font-size:10.5px;color:var(--dim);line-height:1.45;overflow-wrap:anywhere}
+
+  .card{
+    border:1px solid var(--line);border-radius:16px;overflow:hidden;
+    background:linear-gradient(180deg,#0c0c10 0%,#0a0a0d 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.04);
+  }
+  .card + .card{margin-top:10px}
+  .card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:13px 16px;border-bottom:1px solid var(--line-2)}
+  .card-title{font-size:13.5px;font-weight:600;letter-spacing:-.012em;line-height:1.4}
+  .card-sub{margin-top:2px;font-size:11.5px;line-height:1.5;color:var(--mute);overflow-wrap:anywhere}
+  .card-body{padding:12px 16px 14px}
+  .card-info{margin:0;padding:9px 16px 11px;border-top:1px solid var(--line-2);font-size:11.5px;line-height:1.55;color:var(--dim);min-height:39px}
+  .card-info b{color:var(--fg);font-weight:600}
+  .msg{padding:20px 0 16px;font-size:12.5px;line-height:1.6;color:var(--mute);text-align:center}
+  .badge{
+    flex:none;display:inline-flex;align-items:center;height:22px;padding:0 8px;border:1px solid var(--line);border-radius:7px;
+    background:rgba(255,255,255,.03);font-size:11px;font-weight:600;color:var(--dim);white-space:nowrap;
+  }
+  .badge.ok{color:var(--ok);border-color:rgba(62,207,142,.32);background:rgba(62,207,142,.09)}
+  .badge.warn{color:var(--warn);border-color:rgba(240,180,41,.32);background:rgba(240,180,41,.09)}
+  .badge.bad{color:var(--bad);border-color:rgba(248,113,113,.32);background:rgba(248,113,113,.09)}
+  .chip{
+    display:inline-flex;align-items:center;height:19px;padding:0 7px;border:1px solid var(--line);border-radius:6px;
+    background:rgba(255,255,255,.03);font-size:10.5px;color:var(--mute);letter-spacing:.01em;white-space:nowrap;
+  }
+
+  /* workflow cards */
+  .wf-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .wf-stat{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:rgba(255,255,255,.02);min-width:0}
+  .wf-stat .l{font-size:10px;color:var(--mute);letter-spacing:.03em}
+  .wf-stat .v{font-size:15px;font-weight:600;font-family:var(--mono);letter-spacing:-.02em;line-height:1.3;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .wf-stat .s{font-size:10px;color:var(--dim);line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rate-track{height:9px;border-radius:999px;background:rgba(255,255,255,.055);overflow:hidden;margin-top:11px}
+  .rate-fill{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,rgba(62,207,142,.4),rgba(62,207,142,.92));transition:width .5s cubic-bezier(.22,.61,.36,1)}
+  .rate-fill.warn{background:linear-gradient(90deg,rgba(240,180,41,.4),rgba(240,180,41,.92))}
+  .rate-fill.bad{background:linear-gradient(90deg,rgba(248,113,113,.4),rgba(248,113,113,.92))}
+  .wf-strip{display:block;width:100%;height:44px;margin-top:10px}
+  .wf-strip rect{cursor:default;transition:opacity .12s}
+  .wf-strip g:hover rect{opacity:.78}
+  .strip-cap{display:flex;justify-content:space-between;gap:8px;margin-top:4px;font-size:9.5px;color:var(--mute)}
+
+  /* recent runs list */
+  .runs{padding:2px 0}
+  .run{display:flex;align-items:flex-start;gap:10px;padding:10px 16px}
+  .run + .run{border-top:1px solid var(--line-2)}
+  .run-dot{width:8px;height:8px;border-radius:50%;flex:none;margin-top:7px;background:var(--mute)}
+  .run[data-state="ok"] .run-dot{background:var(--ok);box-shadow:0 0 0 3px rgba(62,207,142,.13)}
+  .run[data-state="bad"] .run-dot{background:var(--bad);box-shadow:0 0 0 3px rgba(248,113,113,.13)}
+  .run[data-state="warn"] .run-dot{background:var(--warn);box-shadow:0 0 0 3px rgba(240,180,41,.13)}
+  .run-body{flex:1;min-width:0}
+  .run-top{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+  .run-name{font-size:12.5px;font-weight:600;letter-spacing:-.01em;line-height:1.4;font-family:var(--mono)}
+  .run-sub{margin-top:1px;font-size:11px;color:var(--mute);line-height:1.5}
+  .run-right{flex:none;text-align:right;font-size:11px;color:var(--dim);line-height:1.5;white-space:nowrap}
+  .run-right a{color:var(--dim);text-decoration:underline;text-underline-offset:2px}
+  .run-right a:hover{color:var(--fg)}
+
+  .method{border:1px solid var(--line);border-radius:16px;padding:15px 17px;background:rgba(255,255,255,.018)}
+  .method ul{display:grid;gap:8px}
+  .method li{position:relative;padding-left:13px;font-size:12px;line-height:1.65;color:var(--dim)}
+  .method li::before{content:"";position:absolute;left:0;top:.68em;width:4px;height:4px;border-radius:50%;background:var(--mute)}
+  .method code{font-family:var(--mono);font-size:11px;color:#c9c9d3;background:rgba(255,255,255,.05);padding:1px 4px;border-radius:4px}
+  .method strong{color:#d4d4d8;font-weight:600}
+  .method a{color:var(--dim);text-decoration:underline;text-underline-offset:2px}
+  .method a:hover{color:var(--fg)}
+
+  .tip{
+    position:fixed;z-index:60;pointer-events:none;max-width:250px;
+    padding:7px 10px;border:1px solid var(--line-hi);border-radius:9px;background:#141419;
+    box-shadow:0 12px 30px -10px rgba(0,0,0,.9);font-size:11px;line-height:1.5;color:var(--fg);
+  }
+  .tip[hidden]{display:none}
+  .tip .t-top{color:var(--dim)}
+  .tip .t-main{font-weight:600;margin-top:1px}
+
+  .foot{
+    margin-top:26px;padding-top:16px;border-top:1px solid var(--line-2);
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;font-size:11px;line-height:1.6;color:var(--mute);
+  }
+  .foot .links{display:flex;flex-wrap:wrap;gap:14px}
+  .foot a{transition:color .15s}
+  .foot a:hover{color:var(--dim)}
+
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @media (max-width:640px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:430px){
+    .wrap{width:calc(100% - 24px)}
+    main{padding-top:22px}
+    .refresh span{display:none}
+    .refresh{padding:0 9px}
+    .suite-in{gap:2px}
+    .suite-in a{padding:0 7px;font-size:11px}
+    .kpi{padding:11px 12px}
+    .kpi-val{font-size:19px}
+    .kpi-val.sm{font-size:14px}
+    .card-head{padding:12px 13px}
+    .card-body{padding:10px 13px 12px}
+    .card-info{padding:9px 13px 11px}
+    .run{padding:9px 13px}
+    .wf-stat{padding:7px 8px}
+    .wf-stat .v{font-size:13.5px}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+</style>
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"><div class="ambient"></div><div class="grid"></div></div>
+
+<header class="topbar">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="yongji.is-a.dev 홈">
+      <span class="brand-mark" aria-hidden="true">Y</span>
+      <span class="brand-text">yongji<span class="dim">.is-a.dev</span><span class="slash">/</span>workflows</span>
+    </a>
+    <button type="button" class="refresh" id="refresh" aria-label="실행 기록 새로고침">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.6-4.5L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.6 4.5L20 16"/><path d="M20 20v-4h-4"/></svg>
+      <span>새로고침</span>
+    </button>
+  </div>
+  <nav class="suite" aria-label="개발 도구">
+    <div class="wrap suite-in">
+      <a href="/status/">상태</a>
+      <a href="/clip-stats/">클립 통계</a>
+      <a href="/workflows/" aria-current="page">워크플로</a>
+      <a href="/headers/">보안 헤더</a>
+      <a href="/bots/">봇</a>
+      <a href="/api-docs/">API 문서</a>
+      <a href="/changelog/">변경 기록</a>
+      <a href="/faq/">FAQ</a>
+      <a href="/contact/">문의</a>
+      <a href="/privacy/">개인정보</a>
+      <a href="/dns/">DNS</a>
+      <a href="/dmarc/">DMARC</a>
+      <a href="/json/">JSON 도구</a>
+      <a href="/time/">타임스탬프</a>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <h1>워크플로 실행 보드</h1>
+    <p class="lead">깃허브 공개 저장소 <span class="mono">chzzk-vod-worker</span>의 GitHub Actions 실행 기록을 불러와 워크플로별 성공률·평균 소요 시간·최근 실행 상태를 보여 줘요.</p>
+  </div>
+
+  <section class="kpis" id="kpis" aria-label="요약 지표">
+    <div class="kpi">
+      <p class="kpi-label">최근 실행</p>
+      <p class="kpi-val" id="kRuns">–</p>
+      <p class="kpi-sub" id="kRunsSub">불러오는 중…</p>
+    </div>
+    <div class="kpi">
+      <p class="kpi-label">전체 성공률</p>
+      <p class="kpi-val" id="kRate">–</p>
+      <p class="kpi-sub" id="kRateSub">불러오는 중…</p>
+    </div>
+    <div class="kpi">
+      <p class="kpi-label">워크플로</p>
+      <p class="kpi-val" id="kWf">–</p>
+      <p class="kpi-sub" id="kWfSub">불러오는 중…</p>
+    </div>
+    <div class="kpi">
+      <p class="kpi-label">데이터 기준</p>
+      <p class="kpi-val sm" id="kTime">–</p>
+      <p class="kpi-sub" id="kTimeSub">불러오는 중…</p>
+    </div>
+  </section>
+
+  <div class="sec-head">
+    <h2 class="sec-title">워크플로별 성공률</h2>
+    <span class="sec-meta mono" id="wfMeta">–</span>
+  </div>
+  <div id="wfCards"><section class="card"><p class="msg">실행 기록을 불러오는 중…</p></section></div>
+
+  <div class="sec-head">
+    <h2 class="sec-title">최근 실행</h2>
+    <span class="sec-meta mono" id="runsMeta">–</span>
+  </div>
+  <section class="card" aria-label="최근 실행 목록">
+    <ul class="runs" id="recentRuns"><li class="msg">불러오는 중…</li></ul>
+  </section>
+
+  <div class="sec-head">
+    <h2 class="sec-title">보는 방법</h2>
+  </div>
+  <section class="method" aria-label="보는 방법">
+    <ul>
+      <li>공개 GitHub REST API(<code>actions/runs?per_page=50</code>)로 <strong>최근 50회 실행</strong>을 불러와 집계해요. 저장소: <a href="https://github.com/panda-lror7l/chzzk-vod-worker/actions" target="_blank" rel="noopener">github.com/panda-lror7l/chzzk-vod-worker/actions ↗</a></li>
+      <li><strong>성공률</strong>은 완료된 실행 중 결론이 <code>success</code>인 비율이에요. 취소·건너뜀·실패는 성공이 아니에요.</li>
+      <li><strong>평균 소요 시간</strong>은 완료된 실행의 시작부터 끝까지 걸린 시간의 평균이에요. 대기(queue) 시간은 빼요.</li>
+      <li>막대 하나가 실행 하나예요. 높이는 그 워크플로 최근 실행 중 걸린 시간의 비율, 색은 결과(초록 성공 · 빨강 실패 · 회색 취소/건너뜀 · 노랑 진행 중)를 뜻해요. 막대를 누르면 자세히 보여 줘요.</li>
+      <li>로그인 없이 부르는 공개 API라 시간당 호출 한도(IP당 60회)가 있어요. 그래서 실행 기록을 <strong>5분 동안 브라우저에 캐시</strong>해 두고, 새로고침 버튼을 누를 때만 다시 불러와요.</li>
+    </ul>
+  </section>
+
+  <footer class="foot">
+    <span>스텔노트는 스텔라이브와 관계없는 비공식 팬 프로젝트예요 · 개인 제작</span>
+    <span class="links">
+      <a href="/status/">상태판</a>
+      <a href="/clip-stats/">클립 통계</a>
+      <a href="/headers/">보안 헤더</a>
+      <a href="/api-docs/">API 문서</a>
+      <a href="/changelog/">변경 기록</a>
+      <a href="/privacy/">개인정보</a>
+      <a href="/contact/">문의</a>
+      <a href="/">yongji.is-a.dev</a>
+    </span>
+  </footer>
+</main>
+<div class="tip" id="tip" hidden></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var API_URL = "https://api.github.com/repos/panda-lror7l/chzzk-vod-worker/actions/runs?per_page=50";
+  var CACHE_KEY = "yn.workflows.runs.v1";
+  var CACHE_TTL = 5 * 60 * 1000;
+  var KST = 9 * 3600 * 1000;
+  var TIMEOUT_MS = 15000;
+  var STRIP_MAX = 14;
+
+  var refreshBtn = document.getElementById("refresh");
+  var wfCardsEl = document.getElementById("wfCards");
+  var recentRunsEl = document.getElementById("recentRuns");
+  var tipEl = document.getElementById("tip");
+
+  var state = { runs: [], fetchedAt: 0, fromCache: false, rateRemaining: null };
+
+  function pad(n){ return n < 10 ? "0" + n : "" + n; }
+  function fmtNum(n){ return Number(n || 0).toLocaleString("ko-KR"); }
+  function kstParts(ms){
+    var d = new Date(ms + KST);
+    return { y: d.getUTCFullYear(), m: d.getUTCMonth() + 1, d: d.getUTCDate(), h: d.getUTCHours(), mi: d.getUTCMinutes() };
+  }
+  function fmtStamp(ms){
+    var p = kstParts(ms);
+    return pad(p.m) + "." + pad(p.d) + " " + pad(p.h) + ":" + pad(p.mi);
+  }
+  function fmtRel(ms){
+    var diff = Date.now() - ms;
+    if (diff < 0) diff = 0;
+    var m = Math.floor(diff / 60000);
+    if (m < 1) return "방금 전";
+    if (m < 60) return m + "분 전";
+    var h = Math.floor(m / 60);
+    if (h < 24) return h + "시간 전";
+    var d = Math.floor(h / 24);
+    return d + "일 전";
+  }
+  function fmtDur(ms){
+    if (ms == null || !isFinite(ms) || ms < 0) return "–";
+    var s = Math.round(ms / 1000);
+    if (s < 60) return s + "초";
+    var m = Math.floor(s / 60), ss = s % 60;
+    if (m < 60) return m + "분" + (ss ? " " + ss + "초" : "");
+    var h = Math.floor(m / 60), mm = m % 60;
+    return h + "시간" + (mm ? " " + mm + "분" : "");
+  }
+  function normName(name){
+    var n = String(name || "unknown");
+    if (n.indexOf("/") !== -1) n = n.split("/").pop();
+    return n.replace(/\.ya?ml$/i, "");
+  }
+  function durationOf(r){
+    var start = Date.parse(r.run_started_at || r.created_at || "");
+    var end = Date.parse(r.updated_at || "");
+    if (!isFinite(start) || !isFinite(end) || end < start) return null;
+    return end - start;
+  }
+  function outcomeOf(r){
+    if (r.status && r.status !== "completed") return "running";
+    var c = String(r.conclusion || "").toLowerCase();
+    if (c === "success") return "success";
+    if (c === "cancelled") return "cancelled";
+    if (c === "skipped" || c === "neutral") return "skipped";
+    return "failure";
+  }
+  var OUTCOME_META = {
+    success: { label: "성공", state: "ok", color: "#3ecf8e" },
+    failure: { label: "실패", state: "bad", color: "#f87171" },
+    cancelled: { label: "취소", state: "idle", color: "#71717a" },
+    skipped: { label: "건너뜀", state: "idle", color: "#71717a" },
+    running: { label: "진행 중", state: "warn", color: "#f0b429" }
+  };
+
+  function el(tag, cls, text){
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  /* ---- cache ---- */
+  function readCache(){
+    try {
+      var raw = localStorage.getItem(CACHE_KEY);
+      if (!raw) return null;
+      var obj = JSON.parse(raw);
+      if (!obj || !Array.isArray(obj.runs) || !Number.isFinite(obj.fetchedAt)) return null;
+      return obj;
+    } catch (e) { return null; }
+  }
+  function writeCache(runs, fetchedAt){
+    try { localStorage.setItem(CACHE_KEY, JSON.stringify({ fetchedAt: fetchedAt, runs: runs })); } catch (e) {}
+  }
+
+  /* ---- aggregate ---- */
+  function aggregate(runs){
+    var groups = {};
+    runs.forEach(function(r){
+      var name = normName(r.name || r.path);
+      if (!groups[name]) groups[name] = { name: name, runs: [], latest: 0 };
+      groups[name].runs.push(r);
+      var t = Date.parse(r.created_at || "");
+      if (isFinite(t) && t > groups[name].latest) groups[name].latest = t;
+    });
+    var list = Object.keys(groups).map(function(k){
+      var g = groups[k];
+      g.runs.sort(function(a, b){ return Date.parse(b.created_at || 0) - Date.parse(a.created_at || 0); });
+      var completed = 0, success = 0, failure = 0, cancelled = 0, skipped = 0, running = 0, durSum = 0, durN = 0;
+      g.runs.forEach(function(r){
+        var o = outcomeOf(r);
+        if (o === "running") { running++; return; }
+        completed++;
+        if (o === "success") success++;
+        else if (o === "failure") failure++;
+        else if (o === "cancelled") cancelled++;
+        else skipped++;
+        if (o === "success" || o === "failure") {
+          var d = durationOf(r);
+          if (d != null) { durSum += d; durN++; }
+        }
+      });
+      g.completed = completed; g.success = success; g.failure = failure; g.cancelled = cancelled;
+      g.skipped = skipped; g.running = running;
+      g.rate = completed ? success / completed : null;
+      g.avgDur = durN ? durSum / durN : null;
+      g.last = g.runs[0] || null;
+      return g;
+    });
+    list.sort(function(a, b){ return b.latest - a.latest; });
+    return list;
+  }
+
+  /* ---- render cards ---- */
+  function renderKpis(runs, groups){
+    var completed = 0, success = 0;
+    runs.forEach(function(r){
+      var o = outcomeOf(r);
+      if (o === "running") return;
+      completed++;
+      if (o === "success") success++;
+    });
+    var rate = completed ? Math.round((success / completed) * 1000) / 10 : null;
+    document.getElementById("kRuns").textContent = fmtNum(runs.length);
+    document.getElementById("kRunsSub").textContent = "최근 " + runs.length + "회 · 완료 " + fmtNum(completed) + (runs.length - completed ? " · 진행 중 " + (runs.length - completed) : "");
+    document.getElementById("kRate").textContent = rate == null ? "–" : rate + "%";
+    document.getElementById("kRateSub").textContent = "성공 " + fmtNum(success) + " / 완료 " + fmtNum(completed);
+    document.getElementById("kWf").textContent = fmtNum(groups.length);
+    document.getElementById("kWfSub").textContent = groups.length ? "최근 실행 많은 순 아님 · 최근 순" : "–";
+    document.getElementById("kTime").textContent = state.fetchedAt ? fmtStamp(state.fetchedAt) : "–";
+    document.getElementById("kTimeSub").textContent = (state.fromCache ? "브라우저 캐시 · " : "방금 불러옴 · ") + (state.fetchedAt ? fmtRel(state.fetchedAt) : "") + " KST" + (state.rateRemaining != null ? " · API 잔여 " + state.rateRemaining + "회" : "");
+  }
+
+  function renderStrip(host, runs){
+    var NS = "http://www.w3.org/2000/svg";
+    var list = runs.slice(0, STRIP_MAX).reverse(); // oldest → newest
+    var n = list.length;
+    var W = 240, H = 38, bottom = 36, maxBar = 30;
+    var svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("class", "wf-strip");
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    svg.setAttribute("preserveAspectRatio", "none");
+    svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", "최근 " + n + "회 실행 결과 막대");
+    var durs = list.map(function(r){ return durationOf(r) || 0; });
+    var maxDur = Math.max.apply(null, durs) || 1;
+    var slot = W / n;
+    var bw = Math.max(2, slot * 0.68);
+    list.forEach(function(r, i){
+      var o = outcomeOf(r);
+      var meta = OUTCOME_META[o];
+      var d = durationOf(r);
+      var h = 4 + ((d || 0) / maxDur) * (maxBar - 4);
+      var g = document.createElementNS(NS, "g");
+      g.setAttribute("data-run", r.html_url || "");
+      g.setAttribute("data-name", normName(r.name || r.path));
+      g.setAttribute("data-outcome", meta.label);
+      g.setAttribute("data-at", r.created_at || "");
+      g.setAttribute("data-dur", d == null ? "" : String(d));
+      var rect = document.createElementNS(NS, "rect");
+      rect.setAttribute("x", (i * slot + (slot - bw) / 2).toFixed(2));
+      rect.setAttribute("y", (bottom - h).toFixed(2));
+      rect.setAttribute("width", bw.toFixed(2));
+      rect.setAttribute("height", h.toFixed(2));
+      rect.setAttribute("rx", "1.2");
+      rect.setAttribute("fill", meta.color);
+      rect.setAttribute("opacity", o === "cancelled" || o === "skipped" ? "0.45" : "0.9");
+      g.appendChild(rect);
+      svg.appendChild(g);
+    });
+    host.textContent = "";
+    host.appendChild(svg);
+  }
+
+  function renderCards(groups){
+    wfCardsEl.textContent = "";
+    groups.forEach(function(g){
+      var card = el("section", "card");
+      card.setAttribute("aria-label", g.name + " 워크플로");
+      var head = el("div", "card-head");
+      var left = el("div");
+      left.appendChild(el("p", "card-title mono", g.name));
+      var last = g.last;
+      var lastOut = last ? outcomeOf(last) : null;
+      var lastMeta = lastOut ? OUTCOME_META[lastOut] : null;
+      var lastAt = last ? Date.parse(last.created_at || "") : NaN;
+      left.appendChild(el("p", "card-sub", lastMeta ? "최근 실행 " + fmtStamp(lastAt) + " (" + fmtRel(lastAt) + ") · " + lastMeta.label + (last.event ? " · " + last.event : "") : "실행 기록 없음"));
+      head.appendChild(left);
+      var badge = el("span", "badge " + (lastMeta ? lastMeta.state : ""), lastMeta ? lastMeta.label : "–");
+      head.appendChild(badge);
+      card.appendChild(head);
+
+      var body = el("div", "card-body");
+      var stats = el("div", "wf-stats");
+      function stat(label, val, sub){
+        var b = el("div", "wf-stat");
+        b.appendChild(el("div", "l", label));
+        b.appendChild(el("div", "v", val));
+        if (sub) b.appendChild(el("div", "s", sub));
+        return b;
+      }
+      stats.appendChild(stat("성공률", g.rate == null ? "–" : Math.round(g.rate * 1000) / 10 + "%", "성공 " + g.success + " · 실패 " + g.failure));
+      stats.appendChild(stat("평균 소요", fmtDur(g.avgDur), g.cancelled + g.skipped ? "취소 " + g.cancelled + " · 건너뜀 " + g.skipped : "완료 실행 기준"));
+      stats.appendChild(stat("실행 횟수", fmtNum(g.runs.length) + "회", "최근 50회 안에서"));
+      body.appendChild(stats);
+
+      var track = el("div", "rate-track");
+      var fill = el("span", "rate-fill" + (g.rate == null ? "" : g.rate >= 0.9 ? "" : g.rate >= 0.7 ? " warn" : " bad"));
+      fill.style.width = g.rate == null ? "0%" : Math.max(2, Math.round(g.rate * 100)) + "%";
+      track.appendChild(fill);
+      body.appendChild(track);
+
+      var stripHost = el("div");
+      renderStrip(stripHost, g.runs);
+      body.appendChild(stripHost);
+      var cap = el("div", "strip-cap mono");
+      var capL = el("span", null, "최근 " + Math.min(STRIP_MAX, g.runs.length) + "회 · 막대 높이=소요 시간");
+      var capR = el("span", null, "오래된 → 최신");
+      cap.appendChild(capL); cap.appendChild(capR);
+      body.appendChild(cap);
+
+      card.appendChild(body);
+      wfCardsEl.appendChild(card);
+    });
+    var meta = document.getElementById("wfMeta");
+    if (meta) meta.textContent = groups.length + " WORKFLOWS · LAST 50 RUNS";
+  }
+
+  function renderRecent(runs){
+    recentRunsEl.textContent = "";
+    var list = runs.slice(0, 10);
+    if (!list.length) { recentRunsEl.appendChild(el("li", "msg", "표시할 실행 기록이 없어요.")); return; }
+    list.forEach(function(r){
+      var o = outcomeOf(r);
+      var meta = OUTCOME_META[o];
+      var at = Date.parse(r.created_at || "");
+      var d = durationOf(r);
+      var li = el("li", "run");
+      li.setAttribute("data-state", meta.state);
+      li.appendChild(el("span", "run-dot"));
+      var body = el("div", "run-body");
+      var top = el("div", "run-top");
+      top.appendChild(el("span", "run-name", normName(r.name || r.path)));
+      top.appendChild(el("span", "chip", meta.label));
+      if (r.event) top.appendChild(el("span", "chip", r.event));
+      if (r.run_number != null) top.appendChild(el("span", "chip mono", "#" + r.run_number));
+      body.appendChild(top);
+      body.appendChild(el("p", "run-sub mono", fmtStamp(at) + " (" + fmtRel(at) + ")" + (d != null ? " · " + fmtDur(d) : "")));
+      li.appendChild(body);
+      var right = el("div", "run-right");
+      if (r.html_url) {
+        var a = el("a", null, "기록 ↗");
+        a.href = r.html_url; a.target = "_blank"; a.rel = "noopener";
+        right.appendChild(a);
+      }
+      li.appendChild(right);
+      recentRunsEl.appendChild(li);
+    });
+    var meta = document.getElementById("runsMeta");
+    if (meta) meta.textContent = "최신 " + list.length + "회 · KST";
+  }
+
+  function render(){
+    var runs = state.runs;
+    var groups = aggregate(runs);
+    renderKpis(runs, groups);
+    renderCards(groups);
+    renderRecent(runs);
+  }
+
+  function showError(msg){
+    wfCardsEl.textContent = "";
+    var card = el("section", "card");
+    card.appendChild(el("p", "msg", msg));
+    wfCardsEl.appendChild(card);
+    recentRunsEl.textContent = "";
+    recentRunsEl.appendChild(el("li", "msg", msg));
+  }
+
+  /* ---- tooltip for strips ---- */
+  function showTip(g){
+    var name = g.getAttribute("data-name");
+    var outcome = g.getAttribute("data-outcome");
+    var at = Date.parse(g.getAttribute("data-at") || "");
+    var dur = g.getAttribute("data-dur");
+    tipEl.textContent = "";
+    tipEl.appendChild(el("div", "t-top", isFinite(at) ? fmtStamp(at) + " (" + fmtRel(at) + ") · " + outcome : outcome));
+    tipEl.appendChild(el("div", "t-main mono", name + (dur ? " · " + fmtDur(+dur) : "")));
+    tipEl.hidden = false;
+    var r = g.getBoundingClientRect();
+    var tw = tipEl.offsetWidth, th = tipEl.offsetHeight;
+    var vw = document.documentElement.clientWidth;
+    var left = Math.max(8, Math.min(vw - tw - 8, r.left + r.width / 2 - tw / 2));
+    var top = r.top - th - 8;
+    if (top < 8) top = r.bottom + 8;
+    tipEl.style.left = left + "px";
+    tipEl.style.top = top + "px";
+  }
+  function hideTip(){ tipEl.hidden = true; }
+
+  wfCardsEl.addEventListener("pointerover", function(e){
+    if (e.pointerType === "touch") return;
+    var g = e.target.closest ? e.target.closest("g[data-name]") : null;
+    if (g) showTip(g);
+  });
+  wfCardsEl.addEventListener("pointerout", function(e){
+    if (e.pointerType === "touch") return;
+    if (e.target.closest && e.target.closest("g[data-name]")) hideTip();
+  });
+  wfCardsEl.addEventListener("click", function(e){
+    var g = e.target.closest ? e.target.closest("g[data-name]") : null;
+    if (g) showTip(g); else hideTip();
+  });
+  window.addEventListener("scroll", hideTip, { passive: true });
+  window.addEventListener("resize", hideTip);
+
+  /* ---- load ---- */
+  function fetchRuns(force){
+    var cache = readCache();
+    if (!force && cache && Date.now() - cache.fetchedAt < CACHE_TTL) {
+      state.runs = cache.runs; state.fetchedAt = cache.fetchedAt; state.fromCache = true;
+      render();
+      return Promise.resolve();
+    }
+    refreshBtn.disabled = true;
+    refreshBtn.classList.add("busy");
+    var ctrl = new AbortController();
+    var timer = setTimeout(function(){ ctrl.abort(); }, TIMEOUT_MS);
+    return fetch(API_URL, {
+      cache: "no-store",
+      headers: { "accept": "application/vnd.github+json" },
+      signal: ctrl.signal
+    }).then(function(res){
+      state.rateRemaining = res.headers.get("x-ratelimit-remaining");
+      if (!res.ok) {
+        var err = new Error("HTTP " + res.status);
+        err.status = res.status;
+        err.reset = res.headers.get("x-ratelimit-reset");
+        throw err;
+      }
+      return res.json();
+    }).then(function(data){
+      var runs = Array.isArray(data.workflow_runs) ? data.workflow_runs : [];
+      state.runs = runs;
+      state.fetchedAt = Date.now();
+      state.fromCache = false;
+      writeCache(runs, state.fetchedAt);
+      render();
+    }).catch(function(err){
+      if (cache && cache.runs.length) {
+        state.runs = cache.runs; state.fetchedAt = cache.fetchedAt; state.fromCache = true;
+        render();
+        var sub = document.getElementById("kTimeSub");
+        if (sub) sub.textContent = "새 다운로드 실패 · 직전 캐시 표시 중" + (err && err.status === 403 ? " · 호출 한도 초과" : "");
+      } else if (err && (err.status === 403 || err.status === 429)) {
+        var resetMs = err.reset ? +err.reset * 1000 : 0;
+        showError("GitHub 공개 API 호출 한도에 걸렸어요. " + (resetMs ? fmtStamp(resetMs) + "쯤" : "잠시 뒤") + " 다시 시도해 주세요.");
+      } else {
+        showError("실행 기록을 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.");
+      }
+    }).then(function(){
+      clearTimeout(timer);
+      refreshBtn.disabled = false;
+      refreshBtn.classList.remove("busy");
+    });
+  }
+
+  refreshBtn.addEventListener("click", function(){ fetchRuns(true); });
+
+  // re-render strips on resize so bar widths stay proportional (viewBox scales automatically)
+  fetchRuns(false);
+})();
+</script>
+</body>
+</html>
