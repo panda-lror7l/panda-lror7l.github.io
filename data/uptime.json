@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-26T13:33:52.433Z",
+  "timezone": "Asia/Seoul",
+  "retentionDays": 30,
+  "slowThresholdMs": 2000,
+  "services": [
+    {
+      "id": "api",
+      "name": "스텔노트 API"
+    },
+    {
+      "id": "notify",
+      "name": "스텔노트 알림 봇"
+    },
+    {
+      "id": "clip",
+      "name": "자동클립 수집 봇"
+    },
+    {
+      "id": "web",
+      "name": "스텔노트 웹"
+    }
+  ],
+  "latest": {
+    "api": {
+      "ok": true,
+      "ms": 395,
+      "status": 200
+    },
+    "notify": {
+      "ok": true,
+      "ms": 203,
+      "status": 200
+    },
+    "clip": {
+      "ok": true,
+      "ms": 707,
+      "status": 200
+    },
+    "web": {
+      "ok": true,
+      "ms": 193,
+      "status": 200
+    }
+  },
+  "days": {
+    "2026-12-26": {
+      "api": {
+        "checks": 1,
+        "ok": 1,
+        "slow": 0,
+        "sumMs": 395,
+        "avgMs": 395,
+        "minMs": 395,
+        "maxMs": 395
+      },
+      "notify": {
+        "checks": 1,
+        "ok": 1,
+        "slow": 0,
+        "sumMs": 203,
+        "avgMs": 203,
+        "minMs": 203,
+        "maxMs": 203
+      },
+      "clip": {
+        "checks": 1,
+        "ok": 1,
+        "slow": 0,
+        "sumMs": 707,
+        "avgMs": 707,
+        "minMs": 707,
+        "maxMs": 707
+      },
+      "web": {
+        "checks": 1,
+        "ok": 1,
+        "slow": 0,
+        "sumMs": 193,
+        "avgMs": 193,
+        "minMs": 193,
+        "maxMs": 193
+      }
+    }
+  }
+}
