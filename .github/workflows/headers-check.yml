@@ -1,0 +1,40 @@
+name: headers-check
+
+on:
+  schedule:
+    # 6시간마다 (UTC 00·06·12·18시)
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: headers-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Collect public response headers
+        run: node .github/scripts/headers-check.mjs /tmp/headers.json
+      - name: Push snapshot to headers-data branch
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan headers-data-snapshot
+          git rm -rfq --ignore-unmatch .
+          git clean -fdxq
+          mkdir -p data
+          cp /tmp/headers.json data/headers.json
+          git add -f data/headers.json
+          git commit -q -m "chore: headers snapshot $(date -u +%Y-%m-%dT%H:%MZ) [skip ci]"
+          git push -f origin HEAD:headers-data
