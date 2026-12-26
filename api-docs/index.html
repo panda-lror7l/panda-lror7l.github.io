@@ -861,7 +861,12 @@ for member in data["members"]:
     a.textContent = path;
     tdPath.appendChild(a);
     tr.appendChild(tdPath);
-    tr.appendChild(makeCell("상태", "대기", "cp-status"));
+    var tdStatus = makeCell("상태", null, "");
+    var stSpan = document.createElement("span");
+    stSpan.className = "cp-status";
+    stSpan.textContent = "대기";
+    tdStatus.appendChild(stSpan);
+    tr.appendChild(tdStatus);
     tr.appendChild(makeCell("크기", "–", "cp-num"));
     tr.appendChild(makeCell("시간", "–", "cp-num"));
     tr.appendChild(makeCell("헤더", "측정 전", "cp-hdrs"));
@@ -901,9 +906,10 @@ for member in data["members"]:
 
   async function measure(path, tr){
     var cells = tr.querySelectorAll("td");
-    var statusCell = cells[1], sizeCell = cells[2], timeCell = cells[3], headerCell = cells[4];
-    statusCell.textContent = "측정 중";
-    statusCell.className = "cp-status";
+    var statusSpan = cells[1].querySelector(".cp-status");
+    var sizeCell = cells[2], timeCell = cells[3], headerCell = cells[4];
+    statusSpan.textContent = "측정 중";
+    statusSpan.className = "cp-status";
     sizeCell.textContent = "–";
     timeCell.textContent = "–";
     headerCell.textContent = "측정 중…";
@@ -916,8 +922,8 @@ for member in data["members"]:
       var ms = performance.now() - t0;
       var exposed = {};
       res.headers.forEach(function(v, k){ exposed[k.toLowerCase()] = v; });
-      statusCell.textContent = "HTTP " + res.status;
-      statusCell.className = "cp-status " + (res.ok ? "ok" : "bad");
+      statusSpan.textContent = "HTTP " + res.status;
+      statusSpan.className = "cp-status " + (res.ok ? "ok" : "bad");
       sizeCell.textContent = "";
       var kb = document.createElement("span"); kb.textContent = fmtBytes(buf.byteLength);
       var b = document.createElement("small"); b.textContent = fmtCount(buf.byteLength);
@@ -927,8 +933,8 @@ for member in data["members"]:
       return { ok: res.ok, status: res.status, bytes: buf.byteLength, ms: ms };
     } catch (e) {
       var aborted = e && (e.name === "AbortError" || e.code === 20);
-      statusCell.textContent = "실패";
-      statusCell.className = "cp-status bad";
+      statusSpan.textContent = "실패";
+      statusSpan.className = "cp-status bad";
       sizeCell.textContent = "–";
       timeCell.textContent = "–";
       headerCell.textContent = aborted ? "응답 시간이 너무 길어요" : "요청을 보내지 못했어요";

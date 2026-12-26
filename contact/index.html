@@ -193,6 +193,43 @@
   .tpl-go .arr{font-size:10px;opacity:.75}
   .tpl:hover .tpl-go{color:var(--fg)}
 
+  /* contact form */
+  .form{display:grid;gap:11px}
+  .fld{display:grid;gap:5px;min-width:0}
+  .fld-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .fld label{display:flex;align-items:baseline;gap:5px;font-size:11.5px;font-weight:600;letter-spacing:.01em;color:var(--dim)}
+  .fld label .req{color:#f6a3a3;font-weight:600}
+  .fld label .opt{font-weight:400;font-size:10.5px;color:var(--mute)}
+  .inp{
+    display:block;width:100%;min-width:0;height:40px;padding:0 11px;
+    border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.025);
+    color:var(--fg);font:inherit;font-size:13px;line-height:1.45;-webkit-appearance:none;appearance:none;
+    transition:border-color .15s,background .15s;
+  }
+  textarea.inp{height:auto;min-height:118px;padding:10px 11px;resize:vertical}
+  .inp::placeholder{color:var(--mute);opacity:1}
+  .inp:hover{border-color:rgba(255,255,255,.14)}
+  .inp:focus{outline:none;border-color:rgba(255,255,255,.45);background:rgba(255,255,255,.045)}
+  .inp[aria-invalid="true"]{border-color:rgba(248,113,113,.62)}
+  .hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0;pointer-events:none}
+  .form-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:8px 12px}
+  .send{
+    flex:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;height:38px;padding:0 16px;
+    border:1px solid #fafafa;border-radius:10px;background:#fafafa;color:#09090b;
+    font-size:13px;font-weight:600;letter-spacing:-.01em;
+    transition:background .15s,border-color .15s,opacity .15s,transform .1s;
+  }
+  .send:hover:not(:disabled){background:#fff;border-color:#fff}
+  .send:active:not(:disabled){transform:scale(.98)}
+  .send:disabled{opacity:.62;cursor:default}
+  .send svg{width:14px;height:14px;flex:none}
+  .send.busy svg{animation:spin 1s linear infinite}
+  .form-status{flex:1;min-width:0;min-height:18px;font-size:11.5px;line-height:1.5;color:var(--mute)}
+  .form-status.ok{color:var(--ok)}
+  .form-status.err{color:#f6a3a3}
+  .form-note{margin-top:11px;padding-top:11px;border-top:1px solid var(--line-2)}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
   .dlist{border:1px solid var(--line-2);border-radius:12px;overflow:hidden;background:rgba(255,255,255,.014)}
   .dlist li{padding:10px 12px;font-size:12.5px;line-height:1.62;color:var(--dim)}
   .dlist li + li{border-top:1px solid var(--line-2)}
@@ -243,6 +280,7 @@
   .toast.show{opacity:1;transform:translate(-50%,0)}
 
   @media (max-width:600px){
+    .fld-row{grid-template-columns:1fr}
     .tpl-list{grid-template-columns:1fr}
     .tpl{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"head head" "desc go";align-items:center;column-gap:10px;row-gap:3px;padding:10px 12px}
     .tpl-head-in{grid-area:head}
@@ -309,7 +347,7 @@
 <main class="wrap">
   <div class="page-head">
     <h1 data-i18n="h1">문의 · 연락</h1>
-    <p class="lead" data-i18n-html="lead">버그 제보, 기능 제안, 그냥 안부 — 이메일이나 디스코드 <code>/제보</code>로 편하게 보내 주세요.</p>
+    <p class="lead" data-i18n-html="lead">버그 제보, 기능 제안, 그냥 안부 — 아래 문의 폼이나 이메일, 디스코드 <code>/제보</code>로 편하게 보내 주세요.</p>
   </div>
 
   <div class="priv" role="note">
@@ -379,9 +417,55 @@
     </div>
   </article>
 
-  <!-- ============ 02 디스코드 봇 ============ -->
+  <!-- ============ 02 문의 폼 ============ -->
   <div class="sec-head">
-    <h2 class="sec-title" data-i18n="sec2">02 · 디스코드 봇 문의</h2>
+    <h2 class="sec-title" data-i18n="secForm">02 · 문의 폼</h2>
+    <span class="sec-meta mono">WEB3FORMS</span>
+  </div>
+  <article class="card" id="form">
+    <div class="card-head">
+      <h3 class="card-title"><span data-i18n="formTitle">이 페이지에서 바로 보내기</span> <span class="badge ok">FORM</span> <span class="badge reply" data-i18n="replyBadge">보통 1~2일 내 답장</span></h3>
+      <p class="card-sub" data-i18n-html="formSub">제목·이름·회신 이메일·내용을 적어 보내면 <b>contact@yongji.is-a.dev</b> 메일함으로 가요. 메일 앱 없이 여기서 바로 보낼 수 있어요.</p>
+    </div>
+    <div class="card-body">
+      <form class="form" id="contactForm" novalidate>
+        <input type="hidden" name="access_key" value="ff1d6c6f-ec6b-4ea2-ac08-1b3f84e2d2e4">
+        <input type="hidden" name="from_name" value="yongji.is-a.dev 문의 폼">
+        <input type="hidden" name="replyto" id="fReplyTo" value="">
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="fld">
+          <label for="fSubject"><span data-i18n="formSubject">제목</span> <span class="opt" data-i18n="formOpt">선택</span></label>
+          <input class="inp" id="fSubject" name="subject" type="text" maxlength="120" autocomplete="off" placeholder="예: 알림 봇 버그 제보" data-i18n-ph="formSubjectPh">
+        </div>
+        <div class="fld-row">
+          <div class="fld">
+            <label for="fName"><span data-i18n="formName">이름 · 닉네임</span> <span class="req" aria-hidden="true">*</span></label>
+            <input class="inp" id="fName" name="name" type="text" maxlength="60" autocomplete="name" required placeholder="답장할 때 부를 이름" data-i18n-ph="formNamePh">
+          </div>
+          <div class="fld">
+            <label for="fEmail"><span data-i18n="formEmail">회신 이메일</span> <span class="req" aria-hidden="true">*</span></label>
+            <input class="inp" id="fEmail" name="email" type="email" maxlength="120" autocomplete="email" inputmode="email" required placeholder="name@example.com" data-i18n-ph="formEmailPh">
+          </div>
+        </div>
+        <div class="fld">
+          <label for="fMessage"><span data-i18n="formMessage">내용</span> <span class="req" aria-hidden="true">*</span></label>
+          <textarea class="inp" id="fMessage" name="message" rows="5" maxlength="4000" required placeholder="어떤 봇·사이트인지, 어떤 상황이었는지 적어 주세요." data-i18n-ph="formMessagePh"></textarea>
+        </div>
+        <div class="form-foot">
+          <button type="submit" class="send" id="formSend">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.4 20.4 21 12 3.4 3.6l2.7 6.6L15 12 6.1 13.8Z"/></svg>
+            <span id="formSendLabel" data-i18n="formSend">보내기</span>
+          </button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+      <p class="note form-note" data-i18n-html="formNote">적어 주신 이름·회신 이메일·내용은 답장을 보내는 데만 쓰고, <a href="/privacy/">개인정보 안내</a>에 적은 범위 밖으로는 쓰지 않아요. 스팸 방지를 위해 Web3Forms를 거쳐 전송돼요.</p>
+    </div>
+  </article>
+
+  <!-- ============ 03 디스코드 봇 ============ -->
+  <div class="sec-head">
+    <h2 class="sec-title" data-i18n="sec2">03 · 디스코드 봇 문의</h2>
     <span class="sec-meta mono">/제보</span>
   </div>
   <article class="card" id="discord">
@@ -420,7 +504,7 @@
       <svg class="memo-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
     </summary>
     <div class="memo-body">
-      <p class="memo-warn" data-i18n-html="memoWarn"><b>구성 예시예요.</b> 지금 이 사이트에 실제로 연결된 폼·봇이 아니고, 실제 작동 코드도 아니에요. 문의는 위 이메일이나 디스코드 <code>/제보</code>로 받아요.</p>
+      <p class="memo-warn" data-i18n-html="memoWarn"><b>일부는 실제로 연결돼 있어요.</b> 위 문의 폼은 Web3Forms로 실제 전송되고, ② Discord 알림 쪽은 아직 구성 예시예요. 문의는 위 폼이나 이메일, 디스코드 <code>/제보</code>로 받아요.</p>
       <pre class="arch mono" data-i18n="memoArch">[문의 폼]  브라우저에서 전송
    │
    ├─① Web3Forms (무료 월 250건)
@@ -434,7 +518,7 @@
         <li data-i18n-html="memoL3"><b>왜 두 갈래로 보내나</b>Zoho 무료 플랜은 IMAP/POP·자동 전달이 없어 웹메일에서만 확인할 수 있고, Web3Forms 무료에는 Discord·웹훅 연동이 없어요(유료 PRO 기능). 그래서 무료로 묶으려면 작은 Worker 중계가 필요해요.</li>
         <li data-i18n-html="memoL4"><b>주의할 점</b>Discord 웹훅은 채널에만 게시하고 DM은 보낼 수 없어요 — 나만 있는 비공개 채널을 쓰면 돼요. Web3Forms access key는 공개돼도 되는 폼 키(비밀키 아님)이고, Worker에는 웹훅 URL을 환경변수로 숨겨요.</li>
       </ul>
-      <p class="memo-src" data-i18n="memoSrc">2026-12 기준 각 서비스 공개 문서·요금표 확인 · 실제 연결된 기능 아님(구성 예시)</p>
+      <p class="memo-src" data-i18n="memoSrc">2026-12 기준 각 서비스 공개 문서·요금표 확인 · ① 문의 폼(Web3Forms)은 실제 연결, ② 알림 봇은 구성 예시</p>
     </div>
   </details>
 
@@ -466,7 +550,7 @@
   var LANG = {
     kr: {
       h1: "문의 · 연락",
-      lead: "버그 제보, 기능 제안, 그냥 안부 — 이메일이나 디스코드 <code>/제보</code>로 편하게 보내 주세요.",
+      lead: "버그 제보, 기능 제안, 그냥 안부 — 아래 문의 폼이나 이메일, 디스코드 <code>/제보</code>로 편하게 보내 주세요.",
       priv: "<strong>스텔노트(StelNote)는 스텔라이브(STELLIVE)와 관계없는 비공식 팬 프로젝트예요.</strong> 공개 봇 2종과 팬 API, 웹에 대한 문의를 이곳에서 받아요.",
       statusLink: "상태판",
       statusAria: "서비스 상태판",
@@ -494,7 +578,28 @@
       tplGo: "메일 쓰기",
       tplNote: "메일 앱이 열리지 않으면 위 <b>복사</b> 버튼으로 주소를 복사해 보내 주세요. 보안 신고는 <a href=\"/.well-known/security.txt\"><code>security.txt</code></a> 기준도 함께 봐 주세요.",
       emailNote: "받은 메일은 문의 확인과 답장 목적으로만 사용해요. 저장하는 항목은 <a href=\"/privacy/\">개인정보 안내</a>에 정리해 뒀어요.",
-      sec2: "02 · 디스코드 봇 문의",
+      secForm: "02 · 문의 폼",
+      formTitle: "이 페이지에서 바로 보내기",
+      formSub: "제목·이름·회신 이메일·내용을 적어 보내면 <b>contact@yongji.is-a.dev</b> 메일함으로 가요. 메일 앱 없이 여기서 바로 보낼 수 있어요.",
+      formSubject: "제목",
+      formOpt: "선택",
+      formSubjectPh: "예: 알림 봇 버그 제보",
+      formName: "이름 · 닉네임",
+      formNamePh: "답장할 때 부를 이름",
+      formEmail: "회신 이메일",
+      formEmailPh: "name@example.com",
+      formMessage: "내용",
+      formMessagePh: "어떤 봇·사이트인지, 어떤 상황이었는지 적어 주세요.",
+      formSend: "보내기",
+      formSending: "보내는 중…",
+      formRequired: "*표시 칸(이름·회신 이메일·내용)을 모두 채워 주세요.",
+      formBadEmail: "회신 이메일 주소를 다시 확인해 주세요.",
+      formSuccess: "문의를 보냈어요! 보통 1~2일 안에 답장할게요.",
+      formError: "보내지 못했어요. 잠시 뒤 다시 시도하거나 contact@yongji.is-a.dev로 메일 보내 주세요.",
+      formNote: "적어 주신 이름·회신 이메일·내용은 답장을 보내는 데만 쓰고, <a href=\"/privacy/\">개인정보 안내</a>에 적은 범위 밖으로는 쓰지 않아요. 스팸 방지를 위해 Web3Forms를 거쳐 전송돼요.",
+      formToastOk: "문의를 보냈어요",
+      formToastErr: "전송에 실패했어요",
+      sec2: "03 · 디스코드 봇 문의",
       discordTitle: "봇 버그 · 건의",
       discordSub: "스텔노트 공개 봇 2종에 설치하면 슬래시 명령어로 바로 제보할 수 있어요 · <a href=\"/bots/\">봇 설치 가이드 →</a>",
       dlist1: "<b>스텔노트 알림 봇</b><code>/제보</code> 로 버그·건의·문의를 보내고, <code>/제보확인</code> 으로 처리 상태를 확인해요.",
@@ -508,19 +613,19 @@
       qCard: "명함",
       qStatus: "서비스 상태",
       memoTitle: "개발 메모 · 메일 알림 봇 구성 예시",
-      memoWarn: "<b>구성 예시예요.</b> 지금 이 사이트에 실제로 연결된 폼·봇이 아니고, 실제 작동 코드도 아니에요. 문의는 위 이메일이나 디스코드 <code>/제보</code>로 받아요.",
+      memoWarn: "<b>일부는 실제로 연결돼 있어요.</b> 위 문의 폼은 Web3Forms로 실제 전송되고, ② Discord 알림 쪽은 아직 구성 예시예요. 문의는 위 폼이나 이메일, 디스코드 <code>/제보</code>로 받아요.",
       memoArch: "[문의 폼]  브라우저에서 전송\n   │\n   ├─① Web3Forms (무료 월 250건)\n   │     └─▶ contact@ 메일함 · Zoho 무료 웹메일\n   │\n   └─② Cloudflare Worker (무료 하루 10만 요청)\n         └─▶ Discord 웹훅 → 비공개 채널 알림",
       memoL1: "<b>① 메일 — Web3Forms</b>폼을 보내면 Web3Forms가 contact@ 메일함으로 메일을 보내요. 무료 플랜은 월 250건·30일 보관, honeypot·hCaptcha 스팸 차단을 포함해요.",
       memoL2: "<b>② Discord — Cloudflare Worker + 웹훅</b>같은 제출을 Worker가 받아 Discord 웹훅으로 비공개 채널에 게시해요. Workers 무료 플랜은 하루 10만 요청 한도예요.",
       memoL3: "<b>왜 두 갈래로 보내나</b>Zoho 무료 플랜은 IMAP/POP·자동 전달이 없어 웹메일에서만 확인할 수 있고, Web3Forms 무료에는 Discord·웹훅 연동이 없어요(유료 PRO 기능). 그래서 무료로 묶으려면 작은 Worker 중계가 필요해요.",
       memoL4: "<b>주의할 점</b>Discord 웹훅은 채널에만 게시하고 DM은 보낼 수 없어요 — 나만 있는 비공개 채널을 쓰면 돼요. Web3Forms access key는 공개돼도 되는 폼 키(비밀키 아님)이고, Worker에는 웹훅 URL을 환경변수로 숨겨요.",
-      memoSrc: "2026-12 기준 각 서비스 공개 문서·요금표 확인 · 실제 연결된 기능 아님(구성 예시)",
+      memoSrc: "2026-12 기준 각 서비스 공개 문서·요금표 확인 · ① 문의 폼(Web3Forms)은 실제 연결, ② 알림 봇은 구성 예시",
       footNote: "스텔노트는 스텔라이브와 관계없는 비공식 팬 프로젝트예요 · 개인 제작",
       toastCopied: "이메일 주소를 복사했어요"
     },
     en: {
       h1: "Contact",
-      lead: "Bug reports, feature ideas, or just a hello — reach me by email or with the Discord <code>/제보</code> command.",
+      lead: "Bug reports, feature ideas, or just a hello — use the form below, email, or the Discord <code>/제보</code> command.",
       priv: "<strong>StelNote is an unofficial fan project, not affiliated with STELLIVE.</strong> Questions about the two public bots, the fan API and the site all come here.",
       statusLink: "Status",
       statusAria: "Service status",
@@ -548,7 +653,28 @@
       tplGo: "Compose",
       tplNote: "If your mail app doesn't open, use the <b>Copy</b> button above and send it from there. For security reports, see also <a href=\"/.well-known/security.txt\"><code>security.txt</code></a>.",
       emailNote: "Mail I receive is used only to check your inquiry and reply. What gets stored is listed in the <a href=\"/privacy/\">privacy notice</a>.",
-      sec2: "02 · Discord bots",
+      secForm: "02 · Contact form",
+      formTitle: "Send it right from here",
+      formSub: "Fill in the subject, name, reply email and message and it lands in the <b>contact@yongji.is-a.dev</b> inbox — no mail app needed.",
+      formSubject: "Subject",
+      formOpt: "optional",
+      formSubjectPh: "e.g. Notification bot bug report",
+      formName: "Name · nickname",
+      formNamePh: "What should I call you in the reply?",
+      formEmail: "Reply email",
+      formEmailPh: "name@example.com",
+      formMessage: "Message",
+      formMessagePh: "Which bot or page, and what happened?",
+      formSend: "Send",
+      formSending: "Sending…",
+      formRequired: "Please fill in every field marked * (name, reply email, message).",
+      formBadEmail: "Please check the reply email address.",
+      formSuccess: "Sent! I usually reply within 1–2 days.",
+      formError: "Couldn't send it. Try again in a moment, or email contact@yongji.is-a.dev.",
+      formNote: "Your name, reply email and message are used only to reply, within what's listed in the <a href=\"/privacy/\">privacy notice</a>. Sent through Web3Forms for spam protection.",
+      formToastOk: "Message sent",
+      formToastErr: "Failed to send",
+      sec2: "03 · Discord bots",
       discordTitle: "Bot bugs · ideas",
       discordSub: "Install either StelNote public bot and report right from a slash command · <a href=\"/bots/\">Bot setup guide →</a>",
       dlist1: "<b>StelNote notification bot</b>Send bugs, ideas and questions with <code>/제보</code>, and check the status with <code>/제보확인</code>.",
@@ -562,13 +688,13 @@
       qCard: "Card",
       qStatus: "Service status",
       memoTitle: "Dev memo · mail alert bot sketch",
-      memoWarn: "<b>This is a design sketch.</b> Nothing here is wired up on this site, and it isn't working code. Inquiries come in through the email above or Discord <code>/제보</code>.",
+      memoWarn: "<b>Some of this is wired up now.</b> The contact form above really sends through Web3Forms; the ② Discord alert path is still a design sketch. Inquiries come in through the form above, email, or Discord <code>/제보</code>.",
       memoArch: "[contact form]  sent from the browser\n   │\n   ├─① Web3Forms (free 250/month)\n   │     └─▶ contact@ inbox · Zoho free webmail\n   │\n   └─② Cloudflare Worker (free 100k req/day)\n         └─▶ Discord webhook → private channel alert",
       memoL1: "<b>① Mail — Web3Forms</b>When the form is sent, Web3Forms emails the contact@ inbox. The free plan includes 250 submissions/month, 30-day history, and honeypot + hCaptcha spam protection.",
       memoL2: "<b>② Discord — Cloudflare Worker + webhook</b>The same submission is received by a Worker and posted to a private channel through a Discord webhook. The Workers free plan allows 100,000 requests/day.",
       memoL3: "<b>Why two paths</b>Zoho's free plan has no IMAP/POP or auto-forwarding, so the inbox is webmail only; Web3Forms' free plan has no Discord or webhook integration (that's a paid PRO feature). A small Worker relay is what ties it together for free.",
       memoL4: "<b>Caveats</b>A Discord webhook can only post to its channel and cannot send DMs — use a private channel only you can see. A Web3Forms access key is a public form key by design (not a secret); keep the webhook URL in a Worker environment variable.",
-      memoSrc: "Checked against public docs & pricing as of Dec 2026 · not connected, design sketch only",
+      memoSrc: "Checked against public docs & pricing as of Dec 2026 · ① contact form (Web3Forms) is live, ② alert bot is a design sketch",
       footNote: "StelNote is an unofficial fan project, not affiliated with STELLIVE · made solo",
       toastCopied: "Email address copied"
     }
@@ -595,6 +721,7 @@
   var i18nEls = document.querySelectorAll("[data-i18n]");
   var i18nHtmlEls = document.querySelectorAll("[data-i18n-html]");
   var i18nAriaEls = document.querySelectorAll("[data-i18n-aria]");
+  var i18nPhEls = document.querySelectorAll("[data-i18n-ph]");
   var btnKr = document.getElementById("langKr");
   var btnEn = document.getElementById("langEn");
   var addr = document.getElementById("mailAddr");
@@ -632,6 +759,11 @@
       var ea = i18nAriaEls[k];
       var va = t(ea.getAttribute("data-i18n-aria"));
       if (va) ea.setAttribute("aria-label", va);
+    }
+    for (var p = 0; p < i18nPhEls.length; p++) {
+      var ep = i18nPhEls[p];
+      var vp = t(ep.getAttribute("data-i18n-ph"));
+      if (vp) ep.setAttribute("placeholder", vp);
     }
     if (btnKr) { btnKr.classList.toggle("on", lang === "kr"); btnKr.setAttribute("aria-pressed", lang === "kr" ? "true" : "false"); }
     if (btnEn) { btnEn.classList.toggle("on", lang === "en"); btnEn.setAttribute("aria-pressed", lang === "en" ? "true" : "false"); }
@@ -691,6 +823,113 @@
       } else {
         fallback();
       }
+    });
+  }
+
+  /* ---- 문의 폼 (Web3Forms) ---- */
+  var FORM_ENDPOINT = "https://api.web3forms.com/submit";
+  var form = document.getElementById("contactForm");
+  var formSend = document.getElementById("formSend");
+  var formSendLabel = document.getElementById("formSendLabel");
+  var formStatus = document.getElementById("formStatus");
+  var fSubject = document.getElementById("fSubject");
+  var fName = document.getElementById("fName");
+  var fEmail = document.getElementById("fEmail");
+  var fMessage = document.getElementById("fMessage");
+  var fReplyTo = document.getElementById("fReplyTo");
+  var sending = false;
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  function setFormStatus(kind, msg){
+    if (!formStatus) return;
+    formStatus.className = "form-status" + (kind ? " " + kind : "");
+    formStatus.textContent = msg || "";
+  }
+  function markInvalid(el, bad){
+    if (!el) return;
+    if (bad) el.setAttribute("aria-invalid", "true"); else el.removeAttribute("aria-invalid");
+  }
+  if (fEmail && fReplyTo) {
+    fEmail.addEventListener("input", function(){ fReplyTo.value = (fEmail.value || "").trim(); });
+  }
+  [fName, fEmail, fMessage].forEach(function(el){
+    if (!el) return;
+    el.addEventListener("input", function(){ if (el.getAttribute("aria-invalid") === "true") markInvalid(el, false); });
+  });
+
+  if (form) {
+    form.addEventListener("submit", function(ev){
+      ev.preventDefault();
+      if (sending) return;
+      var subject = (fSubject.value || "").trim();
+      var name = (fName.value || "").trim();
+      var email = (fEmail.value || "").trim();
+      var message = (fMessage.value || "").trim();
+      var missing = !name || !email || !message;
+      var badEmail = !!email && !EMAIL_RE.test(email);
+      markInvalid(fName, !name);
+      markInvalid(fEmail, !email || badEmail);
+      markInvalid(fMessage, !message);
+      if (missing) { setFormStatus("err", t("formRequired")); return; }
+      if (badEmail) { setFormStatus("err", t("formBadEmail")); return; }
+
+      var payload = {
+        access_key: form.querySelector('input[name="access_key"]').value,
+        from_name: form.querySelector('input[name="from_name"]').value,
+        subject: subject || "[문의] yongji.is-a.dev",
+        name: name,
+        email: email,
+        replyto: email,
+        message: message
+      };
+      // honeypot: 봇이 체크했다면 실제 전송을 건너뛰고 성공한 척만 함
+      var hp = form.querySelector('input[name="botcheck"]');
+      if (hp && hp.checked) {
+        form.reset();
+        setFormStatus("ok", t("formSuccess"));
+        return;
+      }
+
+      sending = true;
+      formSend.disabled = true;
+      formSend.classList.add("busy");
+      if (formSendLabel) formSendLabel.textContent = t("formSending");
+      setFormStatus("", t("formSending"));
+
+      var ctrl = new AbortController();
+      var timer = setTimeout(function(){ ctrl.abort(); }, 15000);
+      fetch(FORM_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(payload),
+        signal: ctrl.signal
+      })
+      .then(function(res){
+        return res.json().catch(function(){ return {}; }).then(function(data){ return { ok: res.ok, data: data || {} }; });
+      })
+      .then(function(r){
+        if (r.ok && r.data && r.data.success === true) {
+          form.reset();
+          if (fReplyTo) fReplyTo.value = "";
+          [fName, fEmail, fMessage].forEach(function(el){ markInvalid(el, false); });
+          setFormStatus("ok", t("formSuccess"));
+          toast(t("formToastOk"));
+        } else {
+          setFormStatus("err", t("formError"));
+          toast(t("formToastErr"));
+        }
+      })
+      .catch(function(){
+        setFormStatus("err", t("formError"));
+        toast(t("formToastErr"));
+      })
+      .then(function(){
+        clearTimeout(timer);
+        sending = false;
+        formSend.disabled = false;
+        formSend.classList.remove("busy");
+        if (formSendLabel) formSendLabel.textContent = t("formSend");
+      });
     });
   }
 

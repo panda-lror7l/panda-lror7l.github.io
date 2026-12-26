@@ -459,7 +459,7 @@
     document.getElementById("kWf").textContent = fmtNum(groups.length);
     document.getElementById("kWfSub").textContent = groups.length ? "최근 실행 많은 순 아님 · 최근 순" : "–";
     document.getElementById("kTime").textContent = state.fetchedAt ? fmtStamp(state.fetchedAt) : "–";
-    document.getElementById("kTimeSub").textContent = (state.fromCache ? "브라우저 캐시 · " : "방금 불러옴 · ") + (state.fetchedAt ? fmtRel(state.fetchedAt) : "") + " KST" + (state.rateRemaining != null ? " · API 잔여 " + state.rateRemaining + "회" : "");
+    document.getElementById("kTimeSub").textContent = (state.fromCache ? "브라우저 캐시 · " : "방금 불러옴 · ") + (state.fetchedAt ? fmtRel(state.fetchedAt) : "") + " KST" + (state.rateRemaining != null ? " · GitHub API 잔여 " + state.rateRemaining + "회" : "");
   }
 
   function renderStrip(host, runs){
@@ -475,7 +475,7 @@
     svg.setAttribute("aria-label", "최근 " + n + "회 실행 결과 막대");
     var durs = list.map(function(r){ return durationOf(r) || 0; });
     var maxDur = Math.max.apply(null, durs) || 1;
-    var slot = W / n;
+    var slot = W / STRIP_MAX;
     var bw = Math.max(2, slot * 0.68);
     list.forEach(function(r, i){
       var o = outcomeOf(r);
