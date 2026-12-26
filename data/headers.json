@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "collectedAt": "2026-12-26T13:58:55.033Z",
+  "collector": "GitHub Actions runner · Node fetch (실제 응답 헤더)",
+  "targets": [
+    {
+      "id": "api",
+      "name": "스텔노트 API",
+      "url": "https://stelnote-api.stelnote.workers.dev/api",
+      "status": 200,
+      "ms": 336,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "cache-control": "public, max-age=300",
+        "server": "cloudflare",
+        "access-control-allow-origin": "*",
+        "access-control-allow-methods": "GET, HEAD, OPTIONS",
+        "access-control-allow-headers": "content-type",
+        "access-control-max-age": "86400",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "content-security-policy": "default-src 'none'; frame-ancestors 'none'",
+        "x-frame-options": "DENY",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()"
+      }
+    },
+    {
+      "id": "notify",
+      "name": "스텔노트 알림 봇",
+      "url": "https://stelnote-bot.stelnote.workers.dev/health",
+      "status": 200,
+      "ms": 85,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "server": "cloudflare",
+        "access-control-allow-origin": "*",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "content-security-policy": "default-src 'none'; frame-ancestors 'none'",
+        "x-frame-options": "DENY",
+        "x-content-type-options": "nosniff",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()"
+      }
+    }
+  ]
+}
