@@ -1,0 +1,49 @@
+name: uptime-check
+
+on:
+  schedule:
+    # 매시간 정각 (UTC 기준, KST와 9시간 차이지만 매시간이라 동일)
+    - cron: "0 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: uptime-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Load previous uptime data
+        run: |
+          mkdir -p /tmp/uptime
+          if git ls-remote --exit-code --heads origin uptime-data >/dev/null 2>&1; then
+            git fetch --depth 1 origin uptime-data
+            git show FETCH_HEAD:data/uptime.json > /tmp/uptime/prev.json || rm -f /tmp/uptime/prev.json
+          fi
+          if [ -s /tmp/uptime/prev.json ]; then echo "previous data loaded"; else echo "first run (no previous data)"; rm -f /tmp/uptime/prev.json; fi
+
+      - name: Run public uptime checks
+        run: node .github/scripts/uptime-check.mjs /tmp/uptime/prev.json /tmp/uptime/next.json
+      - name: Push snapshot to uptime-data branch
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan uptime-data-snapshot
+          git rm -rfq --ignore-unmatch .
+          git clean -fdxq
+          mkdir -p data
+          cp /tmp/uptime/next.json data/uptime.json
+          git add -f data/uptime.json
+          git commit -q -m "chore: uptime snapshot $(date -u +%Y-%m-%dT%H:%MZ) [skip ci]"
+          git push -f origin HEAD:uptime-data
