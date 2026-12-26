@@ -7,8 +7,6 @@ const OUT_PATH = process.argv[2] || "headers.json";
 const TIMEOUT_MS = 15000;
 
 const TARGETS = [
-  { id: "site", name: "yongji.is-a.dev", url: "https://yongji.is-a.dev/" },
-  { id: "web", name: "스텔노트 웹", url: "https://yongji.is-a.dev/stelnote/" },
   { id: "api", name: "스텔노트 API", url: "https://stelnote-api.stelnote.workers.dev/api" },
   { id: "notify", name: "스텔노트 알림 봇", url: "https://stelnote-bot.stelnote.workers.dev/health" }
 ];
