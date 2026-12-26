@@ -288,7 +288,7 @@
       <li><strong>성공률</strong>은 완료된 실행 중 결론이 <code>success</code>인 비율이에요. 취소·건너뜀·실패는 성공이 아니에요.</li>
       <li><strong>평균 소요 시간</strong>은 완료된 실행의 시작부터 끝까지 걸린 시간의 평균이에요. 대기(queue) 시간은 빼요.</li>
       <li>막대 하나가 실행 하나예요. 높이는 그 워크플로 최근 실행 중 걸린 시간의 비율, 색은 결과(초록 성공 · 빨강 실패 · 회색 취소/건너뜀 · 노랑 진행 중)를 뜻해요. 막대를 누르면 자세히 보여 줘요.</li>
-      <li>로그인 없이 부르는 공개 API라 시간당 호출 한도(IP당 60회)가 있어요. 그래서 실행 기록을 <strong>5분 동안 브라우저에 캐시</strong>해 두고, 새로고침 버튼을 누를 때만 다시 불러와요.</li>
+      <li>로그인 없이 부르는 공개 API라 짧은 시간에 많이 부르면 요청 제한이 걸릴 수 있어요. 그래서 실행 기록을 <strong>5분 동안 브라우저에 캐시</strong>해 두고, 새로고침 버튼을 누를 때만 다시 불러와요.</li>
     </ul>
   </section>
 
@@ -682,10 +682,10 @@
         state.runs = cache.runs; state.fetchedAt = cache.fetchedAt; state.fromCache = true;
         render();
         var sub = document.getElementById("kTimeSub");
-        if (sub) sub.textContent = "새 다운로드 실패 · 직전 캐시 표시 중" + (err && err.status === 403 ? " · 호출 한도 초과" : "");
+        if (sub) sub.textContent = "새 다운로드 실패 · 직전 캐시 표시 중" + (err && err.status === 403 ? " · 요청 제한" : "");
       } else if (err && (err.status === 403 || err.status === 429)) {
         var resetMs = err.reset ? +err.reset * 1000 : 0;
-        showError("GitHub 공개 API 호출 한도에 걸렸어요. " + (resetMs ? fmtStamp(resetMs) + "쯤" : "잠시 뒤") + " 다시 시도해 주세요.");
+        showError("GitHub 공개 API 요청 제한에 걸렸어요. " + (resetMs ? fmtStamp(resetMs) + "쯤" : "잠시 뒤") + " 다시 시도해 주세요.");
       } else {
         showError("실행 기록을 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.");
       }

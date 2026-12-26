@@ -581,7 +581,7 @@
     <p class="ut-info" id="utInfo" aria-live="polite">칸을 누르면 그날의 점검 기록을 볼 수 있어요.</p>
   </section>
   <div class="ut-tip" id="utTip" hidden></div>
-  <p class="ut-note">점검 기록은 공개 데이터 브랜치에만 쌓이고, 비밀키나 내부 주소는 담지 않아요. 아직 기록이 없는 날은 회색 ‘수집 전’ 칸으로 비워 둬요.</p>
+  <p class="ut-note">점검 기록은 매시간 GitHub Actions가 쌓아요. 아직 기록이 없는 날은 회색 ‘수집 전’ 칸으로 비워 둬요.</p>
 
   <div class="sec-head">
     <h2 class="sec-title">메일 도메인 인증</h2>
@@ -666,7 +666,7 @@
       <li><strong>스텔노트 알림 봇</strong>의 <code>/health</code>는 응답에 CORS 헤더가 없어 브라우저가 본문을 읽지 못해요. 그래서 <strong>연결 여부와 응답 시간만</strong> 확인하고, 응답 코드가 오류인지까지는 이 페이지에서 구분하지 못해요.</li>
       <li><strong>자동클립 수집 봇</strong>은 스텔노트 API의 실시간 채팅 통계(<code>/api/live/chat-stats</code>)를 통해 응답 여부를 확인해요. 이 응답은 최대 20초 동안 캐시돼요.</li>
       <li>응답이 <strong>2,000ms</strong>를 넘으면 ‘지연’으로 표시하고, 응답이 없거나 상태 확인에 실패하면 ‘확인 불가’로 표시해요.</li>
-      <li><strong>30일 가동률</strong>은 이 브라우저가 아니라 GitHub Actions가 매시간 공개 주소 4곳을 점검해 공개 데이터 브랜치에 쌓은 기록이에요. 하루 기록 중 실패가 하나라도 있거나 지연 응답(2,000ms 이상)이 25% 이상이면 ‘저하’, 성공이 절반 미만이면 ‘장애’, 기록이 없는 날은 ‘수집 전’으로 표시해요.</li>
+      <li><strong>30일 가동률</strong>은 이 브라우저가 아니라 GitHub Actions가 매시간 공개 주소 4곳을 점검해 쌓은 기록이에요. 하루 기록 중 실패가 하나라도 있거나 지연 응답(2,000ms 이상)이 25% 이상이면 ‘저하’, 성공이 절반 미만이면 ‘장애’, 기록이 없는 날은 ‘수집 전’으로 표시해요.</li>
       <li><strong>응답 시간 기록</strong>은 이 브라우저의 <code>localStorage</code>에 서비스마다 최근 30회까지 쌓이고, 다른 기기와는 공유되지 않아요.</li>
       <li><strong>API 벤치마크</strong>는 버튼을 누를 때만 공개 엔드포인트를 차례로 호출해 응답 시간·HTTP 코드·응답 크기를 재요. 응답은 Cloudflare 캐시에서 나올 수 있어요.</li>
       <li>API가 점검 중 상태(<code>maintenance</code>)를 응답에 담아 보내면 페이지 맨 위에 안내 배너가 나타나요. 평소에는 숨겨져 있어요.</li>
