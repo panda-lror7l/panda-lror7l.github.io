@@ -6,7 +6,7 @@
 <title>스텔노트 서비스 상태 — 공개 봇 · API · 웹</title>
 <meta name="description" content="스텔노트 공개 디스코드 봇 2종과 팬 API, 웹의 실시간 응답 상태를 확인하는 페이지예요. 비공식 팬 프로젝트입니다.">
 <meta name="author" content="panda-lror7l">
-<meta name="theme-color" content="#09090b">
+<meta name="theme-color" content="#111216">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="website">
 <meta property="og:title" content="스텔노트 서비스 상태">
@@ -16,424 +16,392 @@
 <link rel="canonical" href="https://yongji.is-a.dev/status/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309090b'/%3E%3Crect x='.75' y='.75' width='62.5' height='62.5' rx='13.4' fill='none' stroke='%23ffffff' stroke-opacity='.16' stroke-width='1.5'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%233ecf8e'/%3E%3C/svg%3E">
 <style>
-  :root{
-    --bg:#09090b;
-    --panel:#0c0c10;
-    --panel-2:#101016;
-    --line:rgba(255,255,255,.08);
-    --line-2:rgba(255,255,255,.05);
-    --line-hi:rgba(255,255,255,.18);
-    --fg:#ededf0;
-    --dim:#a1a1aa;
-    --mute:#71717a;
-    --ok:#3ecf8e;
-    --warn:#f0b429;
-    --bad:#f87171;
-    --radius:14px;
-    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
-    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Helvetica,Arial,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR","Liberation Sans",system-ui,sans-serif;
-    color-scheme:dark;
-  }
-  *,*::before,*::after{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
-  html,body{margin:0;padding:0}
-  body{
-    min-height:100vh;
-    min-height:100dvh;
-    background:var(--bg);
-    color:var(--fg);
-    font-family:var(--sans);
-    font-size:15px;
-    line-height:1.65;
-    letter-spacing:-.011em;
-    -webkit-font-smoothing:antialiased;
-    text-rendering:optimizeLegibility;
-    word-break:keep-all;
-    overflow-wrap:break-word;
-    overflow-x:hidden;
-  }
-  ::selection{background:rgba(255,255,255,.16);color:#fff}
-  a{color:inherit;text-decoration:none}
-  button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
-  h1,h2,p,ul{margin:0}
-  ul{padding:0;list-style:none}
-  .mono{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:0}
-  .sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-  :focus-visible{outline:1px solid rgba(255,255,255,.55);outline-offset:2px;border-radius:8px}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{
+  color-scheme:dark;
+  --bg:#111216;--surface:#1a1b21;--tile:#1b1c22;--fg:#f4f4fa;--muted:#b1b2c1;--dim:#9698a8;
+  --rule:#303139;--rule-2:#32333d;--hover:#252632;--bar:rgba(17,18,22,.92);--tint:#c3bdff;
+  --ok:#71ecc0;--ok-2:#84d8b9;--ok-bd:#2e403e;
+  --warn:#f0b429;--bad:#fb8b8b;
+  --wide:1080px;--nav:72px;--sub:44px;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --gutter:clamp(24px,6.3vw,96px);--top:env(safe-area-inset-top,0px);
+}
+html{background:var(--bg);color:var(--fg);scroll-padding-top:calc(var(--nav) + var(--sub) + var(--top) + 20px);-webkit-text-size-adjust:100%}
+body{margin:0;padding:calc(var(--nav) + var(--sub) + var(--top)) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  font:15px/1.5 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,"Apple SD Gothic Neo","Noto Sans CJK KR",sans-serif;
+  letter-spacing:-.022em;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:anywhere;
+  background:radial-gradient(ellipse 65% 460px at 40% 8%,rgba(86,79,167,.115),transparent)}
+h1,h2,h3,p,figure{margin:0}
+ul{margin:0;padding:0;list-style:none}
+button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:color .16s,border-color .16s,background-color .16s}
+button{cursor:pointer;background:none;border:none;padding:0;font:inherit;letter-spacing:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+button:focus-visible,a:focus-visible{outline:2px solid var(--tint);outline-offset:3px}
+::selection{background:var(--fg);color:var(--bg)}
+.mono,.eyebrow,.counter,.clock,.tagline{font-family:var(--mono);font-weight:400;letter-spacing:0}
+.mono{font-variant-numeric:tabular-nums}
+svg{display:block;flex-shrink:0}
+.icon{height:18px;width:18px}
+.wrap{max-width:var(--wide);width:calc(100% - 2 * var(--gutter));margin-inline:auto}
 
-  /* backdrop */
-  .backdrop{position:fixed;inset:0;z-index:0;pointer-events:none}
-  .backdrop .ambient{
-    position:absolute;inset:0;
-    background:radial-gradient(900px 460px at 50% -6%,rgba(255,255,255,.055),transparent 72%);
-  }
-  .backdrop .grid{
-    position:absolute;inset:0;
-    background-image:
-      linear-gradient(to right,rgba(255,255,255,.028) 1px,transparent 1px),
-      linear-gradient(to bottom,rgba(255,255,255,.028) 1px,transparent 1px);
-    background-size:56px 56px;
-    -webkit-mask-image:radial-gradient(120% 78% at 50% 0%,#000 20%,transparent 82%);
-    mask-image:radial-gradient(120% 78% at 50% 0%,#000 20%,transparent 82%);
-  }
+/* top bar */
+.top{position:fixed;inset:0 0 auto;z-index:30;background:var(--bar);border-bottom:1px solid var(--rule);
+  padding:var(--top) env(safe-area-inset-right) 0 env(safe-area-inset-left);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.top > .wrap{display:grid;align-items:center;grid-template-columns:1fr auto;height:calc(var(--nav) - 1px)}
+.brand{justify-self:start;display:flex;align-items:center;gap:10px;font-size:22px;letter-spacing:-.063em;font-weight:700;height:44px;white-space:nowrap}
+.logo{width:29px;height:29px}
+.brand-sub{font-family:var(--mono);font-weight:400;font-size:13px;letter-spacing:0;color:var(--dim);margin-left:2px}
+.extras{display:flex;align-items:center;justify-self:end;gap:14px}
+.action{display:flex;align-items:center;justify-content:center;min-height:44px;gap:9px;border:1px solid var(--rule);font-size:14px;font-weight:550;letter-spacing:-.02em;padding:0 18px;border-radius:8px}
+.action.strong{color:var(--bg);background:var(--fg);border-color:transparent}
+.action.strong:hover{background:#d9d9d9}
+.action:not(.strong):hover{background:var(--hover);border-color:var(--dim)}
+.action .icon{width:16px;height:16px}
+.action.busy .icon{animation:spin .9s linear infinite}
+.action:disabled{opacity:.6;cursor:default}
+.divider{background:var(--rule);height:17px;width:1px}
+.icon-btn{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--rule);border-radius:7px;color:var(--muted)}
+.icon-btn:hover{color:var(--fg);background:var(--hover);border-color:var(--dim)}
+.icon-btn .icon{width:19px;height:19px}
 
-  /* topbar */
-  .topbar{
-    position:sticky;top:0;z-index:40;
-    background:rgba(9,9,11,.86);
-    -webkit-backdrop-filter:saturate(180%) blur(14px);
-    backdrop-filter:saturate(180%) blur(14px);
-    border-bottom:1px solid var(--line);
-  }
-  .wrap{width:min(760px,calc(100% - 32px));margin:0 auto}
-  .bar{height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-  .brand{display:flex;align-items:center;gap:9px;min-width:0}
-  .brand-mark{
-    width:22px;height:22px;flex:none;display:grid;place-items:center;border-radius:6px;
-    background:linear-gradient(160deg,#fafafa,#cfcfd6);color:#09090b;
-    font-size:12px;font-weight:700;letter-spacing:-.02em;
-    box-shadow:inset 0 0 0 1px rgba(0,0,0,.26),0 1px 2px rgba(0,0,0,.5);
-  }
-  .brand-text{font-family:var(--mono);font-size:13px;color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .brand-text .slash{color:var(--mute);margin:0 2px}
-  .brand-text .dim{color:var(--dim)}
-  .refresh{
-    flex:none;display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px;
-    border:1px solid var(--line);border-radius:9px;background:rgba(255,255,255,.025);
-    font-size:12.5px;color:var(--dim);
-    transition:border-color .16s,color .16s,background .16s,transform .1s;
-  }
-  .refresh svg{width:14px;height:14px;flex:none}
-  .refresh:hover:not(:disabled){color:var(--fg);border-color:var(--line-hi);background:rgba(255,255,255,.055)}
-  .refresh:active:not(:disabled){transform:scale(.97)}
-  .refresh:disabled{opacity:.6;cursor:default}
-  .refresh.busy svg{animation:spin .9s linear infinite}
+/* sub navigation */
+.suite{border-top:1px solid var(--rule)}
+.suite-in{display:flex;align-items:center;gap:2px;height:var(--sub);overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+.suite-in::-webkit-scrollbar{display:none}
+.suite-in a{flex:none;display:inline-flex;align-items:center;height:30px;padding:0 11px;border-radius:7px;font-size:13px;font-weight:500;color:var(--muted);white-space:nowrap}
+.suite-in a:hover{color:var(--fg)}
+.suite-in a[aria-current="page"]{background:#343443;color:#f4f1ff}
 
-  main{position:relative;z-index:1;padding:30px 0 46px}
-  .page-head{margin-bottom:20px}
-  h1{font-size:clamp(22px,4.6vw,28px);font-weight:600;letter-spacing:-.03em;line-height:1.25}
-  .lead{margin-top:7px;font-size:13.5px;color:var(--dim);max-width:52ch;text-wrap:pretty}
+/* page slate */
+.slate{padding-top:44px}
+.profile{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.identity{display:flex;align-items:center;gap:16px;min-width:0}
+.avatar{width:62px;height:62px;flex:none;overflow:hidden;display:grid;place-items:center;border-radius:18px;background:#29293f;box-shadow:inset 0 0 0 1px #454561}
+.avatar svg{height:48px;width:48px}
+.profile h1{font-size:34px;line-height:1.13;letter-spacing:-.055em;font-weight:700}
+.profile p{font-size:14px;line-height:1.6;color:var(--muted);margin-top:4px;text-wrap:pretty}
+.hero-tag{font-size:12px;color:var(--dim);white-space:nowrap}
 
-  /* summary */
-  .summary{
-    position:relative;overflow:hidden;
-    display:flex;align-items:flex-start;gap:13px;
-    padding:17px 18px;
-    border:1px solid var(--line);border-radius:16px;
-    background:linear-gradient(180deg,#101015 0%,#0b0b0e 100%);
-    box-shadow:0 24px 60px -32px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.05);
-  }
-  .summary::before{
-    content:"";position:absolute;inset:0 0 auto 0;height:120px;pointer-events:none;
-    background:radial-gradient(280px 110px at 18% 0%,rgba(255,255,255,.06),transparent 70%);
-  }
-  .summary > *{position:relative}
-  .big-dot{
-    width:11px;height:11px;flex:none;margin-top:6px;border-radius:50%;
-    background:var(--mute);transition:background .2s;
-  }
-  .summary[data-state="ok"] .big-dot{background:var(--ok);box-shadow:0 0 0 4px rgba(62,207,142,.14)}
-  .summary[data-state="slow"] .big-dot{background:var(--warn);box-shadow:0 0 0 4px rgba(240,180,41,.14)}
-  .summary[data-state="fail"] .big-dot{background:var(--bad);box-shadow:0 0 0 4px rgba(248,113,113,.14)}
-  .summary[data-state="pending"] .big-dot{animation:pulse 1.2s ease-in-out infinite}
-  .summary-body{flex:1;min-width:0}
-  .summary-title{font-size:15.5px;font-weight:600;letter-spacing:-.02em;line-height:1.4}
-  .summary-meta{margin-top:3px;font-size:12px;color:var(--mute)}
-  .pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-  .pill{
-    display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;
-    border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.025);
-    font-size:11.5px;color:var(--dim);
-  }
-  .pill b{font-weight:600;color:var(--fg);font-family:var(--mono)}
-  .pill .p-dot{width:6px;height:6px;border-radius:50%;flex:none}
-  .pill.ok .p-dot{background:var(--ok)}
-  .pill.warn .p-dot{background:var(--warn)}
-  .pill.bad .p-dot{background:var(--bad)}
+/* maintenance banner */
+.banner{display:flex;align-items:flex-start;gap:13px;margin-top:22px;padding:15px 18px;border:1px solid rgba(240,180,41,.36);border-radius:16px;
+  background:linear-gradient(180deg,rgba(240,180,41,.12),rgba(240,180,41,.04)),var(--surface)}
+.banner-ico{flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:rgba(240,180,41,.14);color:var(--warn)}
+.banner-ico svg{width:18px;height:18px}
+.banner-body{flex:1;min-width:0}
+.banner-title{font-size:15px;font-weight:600;color:#f6d27a;letter-spacing:-.02em;line-height:1.4}
+.banner-msg{margin-top:3px;font-size:13px;color:var(--muted);line-height:1.6}
+.banner-scope{margin-top:4px;font-size:11px;color:var(--dim)}
 
-  /* section head */
-  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:26px 2px 9px}
-  .sec-title{font-size:11px;font-weight:600;letter-spacing:.12em;color:var(--mute);text-transform:uppercase}
-  .sec-meta{font-size:11px;color:var(--mute);letter-spacing:.02em}
+/* section headings */
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;margin:44px 0 16px}
+.section-head h2{font-size:24px;font-weight:600;letter-spacing:-.045em;line-height:1.25}
+.section-head .eyebrow{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
 
-  /* service list */
-  .list{
-    border:1px solid var(--line);border-radius:16px;overflow:hidden;
-    background:linear-gradient(180deg,#0c0c10 0%,#0a0a0d 100%);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.04);
-  }
-  .svc{
-    display:flex;align-items:flex-start;gap:12px;
-    padding:15px 16px;
-    transition:background .16s;
-  }
-  .svc + .svc{border-top:1px solid var(--line-2)}
-  .svc:hover{background:rgba(255,255,255,.018)}
-  .dot{
-    width:8px;height:8px;flex:none;margin-top:7px;border-radius:50%;
-    background:var(--mute);transition:background .2s,box-shadow .2s;
-  }
-  .svc[data-state="ok"] .dot{background:var(--ok);box-shadow:0 0 0 3px rgba(62,207,142,.13)}
-  .svc[data-state="slow"] .dot{background:var(--warn);box-shadow:0 0 0 3px rgba(240,180,41,.13)}
-  .svc[data-state="fail"] .dot{background:var(--bad);box-shadow:0 0 0 3px rgba(248,113,113,.13)}
-  .svc[data-state="pending"] .dot{animation:pulse 1.2s ease-in-out infinite}
+/* bento tiles */
+.tile{position:relative;isolation:isolate;overflow:hidden;border-radius:18px;border:1px solid var(--rule-2);background:var(--tile);
+  box-shadow:inset 0 1px 0 #ffffff05;padding:24px;min-width:0}
 
-  .svc-info{flex:1;min-width:0}
-  .svc-head{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
-  .svc-name{font-size:14.5px;font-weight:600;letter-spacing:-.018em;line-height:1.4}
-  .chip{
-    display:inline-flex;align-items:center;height:19px;padding:0 7px;
-    border:1px solid var(--line);border-radius:6px;background:rgba(255,255,255,.03);
-    font-size:10.5px;color:var(--mute);letter-spacing:.01em;white-space:nowrap;
-  }
-  .svc-desc{margin-top:2px;font-size:12.5px;color:var(--dim);line-height:1.55}
-  .svc-ep{
-    margin-top:7px;display:flex;align-items:center;gap:5px;min-width:0;
-    font-size:11px;color:var(--mute);overflow-wrap:anywhere;
-  }
-  .svc-ep a{display:inline;transition:color .15s}
-  .svc-ep a:hover{color:var(--dim)}
-  .svc-ep .arrow{margin-left:3px;font-size:10px;line-height:1}
-  .svc-ep .nw{white-space:nowrap}
-  .svc-note{margin-top:3px;font-size:11px;color:var(--mute);line-height:1.5}
-  .svc[data-state="fail"] .svc-note{color:#d99a9a}
+/* overall status tile */
+.summary{display:flex;align-items:stretch;gap:28px;min-height:214px;padding:30px;margin-top:22px;border-color:var(--ok-bd);
+  background:radial-gradient(ellipse at 65% 90%,#1b3b33,transparent 72%),#191f21}
+.summary-body{flex:1 1 auto;display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.summary-kpi{flex:none;width:min(320px,38%);display:flex;flex-direction:column;justify-content:center;gap:10px;padding:26px 0 0 28px;border-left:1px solid rgba(255,255,255,.08);min-width:0}
+.kpi-label{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:#93b3ab;white-space:nowrap}
+.kpi-spark{height:36px}
+.kpi-foot{font-size:11px;line-height:1.4;color:#a6bfb9;white-space:nowrap}
+.summary-badge{position:absolute;top:28px;right:30px;z-index:1}
+.status-eyebrow{display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ok-2);margin-bottom:16px}
+.status-eyebrow .icon{height:16px;width:16px}
+.summary-line{display:flex;align-items:center;gap:12px;min-width:0}
+.big-dot{width:12px;height:12px;flex:none;border-radius:50%;background:var(--dim);transition:background .2s,box-shadow .2s}
+.summary[data-state="ok"] .big-dot{background:var(--ok);box-shadow:0 0 0 5px rgba(113,236,192,.16)}
+.summary[data-state="slow"] .big-dot{background:var(--warn);box-shadow:0 0 0 5px rgba(240,180,41,.16)}
+.summary[data-state="fail"] .big-dot{background:var(--bad);box-shadow:0 0 0 5px rgba(251,139,139,.16)}
+.summary[data-state="pending"] .big-dot{animation:pulse 1.2s ease-in-out infinite}
+.summary[data-state="slow"]{border-color:rgba(240,180,41,.42)}
+.summary[data-state="fail"]{border-color:rgba(251,139,139,.42)}
+.summary-title{font-size:28px;font-weight:600;letter-spacing:-.05em;line-height:1.25;color:var(--fg);text-wrap:balance}
+.summary-meta{margin-top:8px;font-size:12px;color:#a6bfb9}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.pill{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 12px;border:1px solid rgba(255,255,255,.09);border-radius:8px;background:rgba(17,18,22,.48);font-size:12.5px;color:#c3d6d2;white-space:nowrap}
+.pill b{font-family:var(--mono);font-weight:600;color:var(--fg)}
+.p-dot{width:7px;height:7px;border-radius:50%;flex:none}
+.pill.ok .p-dot{background:var(--ok)}
+.pill.warn .p-dot{background:var(--warn)}
+.pill.bad .p-dot{background:var(--bad)}
 
-  .svc-stat{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:5px;min-width:66px}
-  .badge{
-    display:inline-flex;align-items:center;height:22px;padding:0 8px;
-    border:1px solid var(--line);border-radius:7px;background:rgba(255,255,255,.03);
-    font-size:11px;font-weight:600;color:var(--dim);white-space:nowrap;
-    transition:color .2s,border-color .2s,background .2s;
-  }
-  .svc[data-state="ok"] .badge{color:var(--ok);border-color:rgba(62,207,142,.32);background:rgba(62,207,142,.09)}
-  .svc[data-state="slow"] .badge{color:var(--warn);border-color:rgba(240,180,41,.32);background:rgba(240,180,41,.09)}
-  .svc[data-state="fail"] .badge{color:var(--bad);border-color:rgba(248,113,113,.32);background:rgba(248,113,113,.09)}
-  .lat{font-size:12px;color:var(--dim);white-space:nowrap}
+/* real-data dot-bar sparkline */
+.spark{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:2.5px;align-items:end;height:26px}
+.spark:empty{display:none}
+.spark i{display:block;min-height:2px;border-radius:2px;background:#2e303c}
+.spark i[data-state="ok"]{background:rgba(113,236,192,.85)}
+.spark i[data-state="warn"]{background:rgba(240,180,41,.9)}
+.spark i[data-state="bad"]{background:rgba(251,139,139,.9)}
 
-  /* suite nav */
-  .suite{border-top:1px solid var(--line-2)}
-  .suite-in{display:flex;align-items:center;gap:4px;height:34px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
-  .suite-in::-webkit-scrollbar{display:none}
-  .suite-in a{
-    flex:none;display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:7px;
-    font-size:11.5px;color:var(--mute);letter-spacing:.01em;transition:color .15s,background .15s;
-  }
-  .suite-in a:hover{color:var(--dim)}
-  .suite-in a[aria-current="page"]{color:var(--fg);background:rgba(255,255,255,.06)}
+/* service tiles */
+.svc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.svc{display:flex;flex-direction:column;min-height:250px;padding:22px 24px 20px;transition:border-color .16s}
+.svc[data-state="ok"]{border-color:var(--ok-bd);background:radial-gradient(ellipse at 80% 115%,rgba(27,59,51,.6),transparent 66%),var(--tile)}
+.svc[data-state="slow"]{border-color:rgba(240,180,41,.34)}
+.svc[data-state="fail"]{border-color:rgba(251,139,139,.34)}
+.svc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:15px}
+.svc-ico{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;color:#a6c7fc;background:#252f42;border:1px solid #354360}
+.svc-ico .icon{width:22px;height:22px}
+.svc-ico.bot{color:#c1b5ff;background:#302942;border-color:#473a60}
+.svc-ico.mint{color:#8ee8c9;background:#1f3833;border-color:#2e4a44}
+.svc-top .badge{margin-top:1px}
+.svc-head{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.svc-name{font-size:21px;font-weight:600;letter-spacing:-.038em;line-height:1.25}
+.chip{display:inline-flex;align-items:center;height:22px;padding:0 8px;border:1px solid var(--rule);border-radius:6px;background:var(--surface);font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:0;white-space:nowrap}
+.svc-desc{margin-top:7px;font-size:14px;color:var(--muted);line-height:1.6;text-wrap:pretty}
+.svc-ep{margin-top:10px;font-size:11.5px;color:var(--dim);overflow-wrap:anywhere}
+.svc-ep a{display:inline;color:var(--dim);transition:color .15s}
+.svc-ep a:hover{color:var(--tint)}
+.svc-ep .arrow{margin-left:3px;font-size:10px;line-height:1}
+.svc-ep .nw{white-space:nowrap}
+.svc-note{margin-top:5px;font-size:12px;color:var(--dim);line-height:1.5}
+.svc[data-state="fail"] .svc-note{color:#e3a6a6}
+.svc-foot{margin-top:auto;padding-top:16px;display:flex;flex-direction:column;gap:10px}
+.svc-stat{display:flex;align-items:center;gap:8px}
+.dot{width:8px;height:8px;flex:none;border-radius:50%;background:var(--dim);transition:background .2s,box-shadow .2s}
+.svc[data-state="ok"] .dot{background:var(--ok);box-shadow:0 0 0 3px rgba(113,236,192,.15)}
+.svc[data-state="slow"] .dot{background:var(--warn);box-shadow:0 0 0 3px rgba(240,180,41,.15)}
+.svc[data-state="fail"] .dot{background:var(--bad);box-shadow:0 0 0 3px rgba(251,139,139,.15)}
+.svc[data-state="pending"] .dot{animation:pulse 1.2s ease-in-out infinite}
+.badge{display:inline-flex;align-items:center;height:24px;padding:0 9px;border:1px solid var(--rule);border-radius:7px;background:rgba(255,255,255,.03);font-family:var(--mono);font-size:11px;font-weight:500;color:var(--muted);white-space:nowrap;letter-spacing:0}
+.svc[data-state="ok"] .badge,.badge.ok{color:var(--ok);border-color:rgba(113,236,192,.32);background:rgba(113,236,192,.09)}
+.svc[data-state="slow"] .badge,.badge.warn{color:var(--warn);border-color:rgba(240,180,41,.32);background:rgba(240,180,41,.09)}
+.svc[data-state="fail"] .badge,.badge.bad{color:var(--bad);border-color:rgba(251,139,139,.32);background:rgba(251,139,139,.09)}
+.lat{margin-left:auto;font-family:var(--mono);font-size:12.5px;color:var(--muted);white-space:nowrap}
 
-  /* maintenance banner */
-  .banner{
-    display:flex;align-items:flex-start;gap:11px;margin-bottom:16px;padding:13px 15px;
-    border:1px solid rgba(240,180,41,.32);border-radius:14px;
-    background:linear-gradient(180deg,rgba(240,180,41,.11),rgba(240,180,41,.04));
-  }
-  .banner[hidden]{display:none}
-  .banner-ico{
-    flex:none;width:26px;height:26px;display:grid;place-items:center;margin-top:1px;border-radius:8px;
-    background:rgba(240,180,41,.16);color:var(--warn);
-  }
-  .banner-ico svg{width:15px;height:15px}
-  .banner-body{flex:1;min-width:0}
-  .banner-title{font-size:13.5px;font-weight:600;color:#f6d27a;letter-spacing:-.01em;line-height:1.4}
-  .banner-msg{margin-top:2px;font-size:12.5px;color:var(--dim);line-height:1.55}
-  .banner-scope{margin-top:4px;font-size:11px;color:var(--mute)}
+/* 30-day uptime heatmap */
+.uptime{padding:0}
+.ut-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:22px 24px 18px}
+.ut-title{font-size:19px;font-weight:600;letter-spacing:-.035em;line-height:1.3}
+.ut-sub{margin-top:5px;font-size:13px;line-height:1.55;color:var(--muted);text-wrap:pretty}
+.ut-head .badge{flex:none;margin-top:2px}
+.ut-body{padding:0 24px 18px}
+.ut-msg{padding:22px 0 10px;font-size:13px;line-height:1.6;color:var(--dim);text-align:center}
+.ut-row{padding:14px 0}
+.ut-row + .ut-row{border-top:1px solid var(--rule)}
+.ut-labels{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:9px}
+.ut-name{font-size:14px;font-weight:600;letter-spacing:-.012em;color:var(--fg);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ut-stat{flex:none;font-size:11.5px;color:var(--muted);white-space:nowrap}
+.ut-cells{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:4px}
+.ut-cell{display:block;width:100%;aspect-ratio:1/1;min-height:8px;padding:0;border:0;border-radius:4px;background:#262731;cursor:default;transition:transform .1s,box-shadow .12s}
+.ut-cell[data-state="ok"]{background:rgba(113,236,192,.82)}
+.ut-cell[data-state="warn"]{background:rgba(240,180,41,.88)}
+.ut-cell[data-state="bad"]{background:rgba(251,139,139,.88)}
+.ut-cell.is-today{box-shadow:0 0 0 1px rgba(255,255,255,.42)}
+.ut-cell[aria-pressed="true"]{box-shadow:0 0 0 1.5px rgba(244,244,250,.82)}
+.ut-cell:active{transform:scale(.92)}
+.ut-cell:focus-visible{outline:1px solid rgba(195,189,255,.85);outline-offset:1px;border-radius:4px}
+.ut-axis{display:flex;justify-content:space-between;margin-top:8px;font-size:10px;line-height:1;color:var(--dim)}
+.ut-axis span{white-space:nowrap}
+.ut-legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:14px 24px;border-top:1px solid var(--rule);font-size:12px;color:var(--muted)}
+.ut-lg{display:inline-flex;align-items:center;gap:6px}
+.ut-sw{width:10px;height:10px;border-radius:3px;background:#262731;display:inline-block}
+.ut-sw.ok{background:rgba(113,236,192,.82)}
+.ut-sw.warn{background:rgba(240,180,41,.88)}
+.ut-sw.bad{background:rgba(251,139,139,.88)}
+.ut-updated{margin-left:auto;font-size:11px;color:var(--dim);white-space:nowrap}
+.ut-info{margin:0;padding:12px 24px 14px;border-top:1px solid var(--rule);font-size:13px;line-height:1.55;color:var(--muted);min-height:45px}
+.ut-info b{color:var(--fg);font-weight:600}
+.ut-tip{position:fixed;z-index:40;pointer-events:none;max-width:260px;padding:9px 12px;border:1px solid var(--rule-2);border-radius:10px;background:#20212b;box-shadow:0 18px 40px -12px rgba(0,0,0,.85);font-size:12px;line-height:1.5;color:var(--fg)}
+.ut-tip .t-top{color:var(--dim)}
+.ut-tip .t-main{font-weight:600;margin-top:2px}
+.ut-tip .t-sub{color:var(--muted);margin-top:2px}
+.ut-note{margin-top:12px;font-size:12px;line-height:1.6;color:var(--dim)}
 
-  /* history charts */
-  .charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .chart{
-    border:1px solid var(--line);border-radius:14px;padding:13px 14px 11px;min-width:0;
-    background:linear-gradient(180deg,#0c0c10 0%,#0a0a0d 100%);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.04);
-  }
-  .chart-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
-  .chart-name{font-size:12.5px;font-weight:600;letter-spacing:-.01em;color:var(--fg)}
-  .chart-last{font-size:11px;color:var(--dim);white-space:nowrap}
-  .chart-svg{display:block;width:100%;height:46px;margin-top:9px}
-  .chart-empty{
-    display:flex;align-items:center;justify-content:center;height:46px;margin-top:9px;
-    border-radius:8px;background:rgba(255,255,255,.02);font-size:11px;color:var(--mute);
-  }
-  .chart-foot{margin-top:7px;font-size:10.5px;color:var(--mute);display:flex;flex-wrap:wrap;gap:2px 10px}
-  .chart-foot b{font-weight:600;color:var(--dim);font-family:var(--mono)}
+/* mail domain auth */
+.mailauth{padding:0}
+.ma-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:22px 24px 18px;border-bottom:1px solid var(--rule)}
+.ma-title{font-size:19px;font-weight:600;letter-spacing:-.035em;line-height:1.3}
+.ma-sub{margin-top:5px;font-size:13px;line-height:1.55;color:var(--muted)}
+.ma-sub code{font-family:var(--mono);font-size:12px;color:var(--tint);background:rgba(195,189,255,.09);padding:1px 5px;border-radius:5px}
+.ma-head .badge{flex:none;margin-top:2px}
+.ma-row{display:flex;align-items:flex-start;gap:12px;padding:14px 24px}
+.ma-row + .ma-row{border-top:1px solid var(--rule)}
+.ma-row .dot{margin-top:6px}
+.ma-row[data-state="ok"] .dot{background:var(--ok);box-shadow:0 0 0 3px rgba(113,236,192,.15)}
+.ma-row[data-state="pending"] .dot{background:var(--warn);box-shadow:0 0 0 3px rgba(240,180,41,.15)}
+.ma-row[data-state="fail"] .dot{background:var(--bad);box-shadow:0 0 0 3px rgba(251,139,139,.15)}
+.ma-info{flex:1;min-width:0}
+.ma-name{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:14.5px;font-weight:600;letter-spacing:-.015em;line-height:1.4}
+.ma-note{margin-top:3px;font-size:12.5px;line-height:1.55;color:var(--muted);overflow-wrap:anywhere}
+.ma-row[data-state="fail"] .ma-note{color:#e3a6a6}
+.ma-row .badge{flex:none;margin-top:1px}
 
-  /* benchmark */
-  .bench{
-    border:1px solid var(--line);border-radius:16px;overflow:hidden;
-    background:linear-gradient(180deg,#0c0c10 0%,#0a0a0d 100%);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.04);
-  }
-  .bench-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 15px;border-bottom:1px solid var(--line-2)}
-  .bench-title{font-size:13px;font-weight:600;letter-spacing:-.01em}
-  .bench-sub{margin-top:1px;font-size:11.5px;color:var(--mute);line-height:1.5}
-  .run-btn{
-    flex:none;display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px;
-    border:1px solid var(--line);border-radius:9px;background:rgba(255,255,255,.035);
-    font-size:12.5px;color:var(--fg);font-weight:500;
-    transition:border-color .16s,background .16s,transform .1s,opacity .16s;
-  }
-  .run-btn:hover:not(:disabled){border-color:var(--line-hi);background:rgba(255,255,255,.07)}
-  .run-btn:active:not(:disabled){transform:scale(.97)}
-  .run-btn:disabled{opacity:.6;cursor:default}
-  .run-btn.busy svg{animation:spin .9s linear infinite}
-  .run-btn svg{width:13px;height:13px}
-  .bench-list{padding:4px 0}
-  .bench-row{padding:8px 15px;display:grid;gap:5px}
-  .bench-row + .bench-row{border-top:1px solid var(--line-2)}
-  .bench-top{display:flex;align-items:baseline;justify-content:space-between;gap:2px 10px;flex-wrap:wrap}
-  .bench-path{font-size:11.5px;color:#c9c9d3;overflow-wrap:anywhere;transition:color .15s}
-  .bench-path:hover{color:#fff}
-  .bench-nums{font-size:11px;color:var(--dim);white-space:nowrap}
-  .bench-row[data-state="fail"] .bench-nums{color:#d99a9a}
-  .bench-track{height:5px;border-radius:999px;background:rgba(255,255,255,.055);overflow:hidden}
-  .bench-fill{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,rgba(62,207,142,.55),var(--ok));transition:width .35s cubic-bezier(.22,.61,.36,1)}
-  .bench-row[data-state="run"] .bench-fill{background:rgba(255,255,255,.25);width:35%}
-  .bench-row[data-state="fail"] .bench-fill{background:var(--bad);opacity:.7}
-  .bench-note{padding:10px 15px 13px;font-size:11px;color:var(--mute);line-height:1.55;border-top:1px solid var(--line-2)}
+/* latency history */
+.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.chart{border:1px solid var(--rule-2);border-radius:18px;padding:18px 20px 16px;min-width:0;background:var(--tile);box-shadow:inset 0 1px 0 #ffffff05}
+.chart-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.chart-name{font-size:15px;font-weight:600;letter-spacing:-.02em;color:var(--fg)}
+.chart-last{display:inline-flex;align-items:center;height:22px;padding:0 8px;border:1px solid var(--rule);border-radius:6px;background:rgba(255,255,255,.03);font-size:11px;color:var(--muted);white-space:nowrap}
+.chart-svg{display:block;width:100%;height:54px;margin-top:12px}
+.chart-empty{display:flex;align-items:center;justify-content:center;height:54px;margin-top:12px;border-radius:10px;background:rgba(255,255,255,.03);font-size:12px;color:var(--dim)}
+.chart-foot{margin-top:9px;font-size:11px;color:var(--dim);display:flex;flex-wrap:wrap;gap:2px 12px}
+.chart-foot b{font-weight:600;color:var(--muted)}
 
-  /* mail domain auth */
-  .mailauth{
-    border:1px solid var(--line);border-radius:16px;overflow:hidden;
-    background:linear-gradient(180deg,#0c0c10 0%,#0a0a0d 100%);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.04);
-  }
-  .ma-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:13px 16px;border-bottom:1px solid var(--line-2)}
-  .ma-title{font-size:13.5px;font-weight:600;letter-spacing:-.012em;line-height:1.4}
-  .ma-sub{margin-top:2px;font-size:11.5px;line-height:1.5;color:var(--mute)}
-  .ma-sub code{font-family:var(--mono);font-size:10.5px;color:#c9c9d3;background:rgba(255,255,255,.05);padding:1px 4px;border-radius:4px}
-  .ma-head .badge{flex:none;margin-top:1px}
-  .ma-row{display:flex;align-items:flex-start;gap:11px;padding:11px 16px}
-  .ma-row + .ma-row{border-top:1px solid var(--line-2)}
-  .ma-row .dot{margin-top:6px}
-  .ma-row[data-state="ok"] .dot{background:var(--ok);box-shadow:0 0 0 3px rgba(62,207,142,.13)}
-  .ma-row[data-state="pending"] .dot{background:var(--warn);box-shadow:0 0 0 3px rgba(240,180,41,.13)}
-  .ma-row[data-state="fail"] .dot{background:var(--bad);box-shadow:0 0 0 3px rgba(248,113,113,.13)}
-  .ma-info{flex:1;min-width:0}
-  .ma-name{display:flex;align-items:center;flex-wrap:wrap;gap:7px;font-size:13.5px;font-weight:600;letter-spacing:-.014em;line-height:1.4}
-  .ma-note{margin-top:2px;font-size:11.5px;line-height:1.55;color:var(--mute);overflow-wrap:anywhere}
-  .ma-row[data-state="fail"] .ma-note{color:#d99a9a}
-  .ma-row .badge{flex:none;margin-top:1px}
-  .badge.ok{color:var(--ok);border-color:rgba(62,207,142,.32);background:rgba(62,207,142,.09)}
-  .badge.warn{color:var(--warn);border-color:rgba(240,180,41,.32);background:rgba(240,180,41,.09)}
-  .badge.bad{color:var(--bad);border-color:rgba(248,113,113,.32);background:rgba(248,113,113,.09)}
+/* endpoint benchmark */
+.bench{padding:0}
+.bench-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:22px 24px 18px;border-bottom:1px solid var(--rule)}
+.bench-title{font-size:19px;font-weight:600;letter-spacing:-.035em;line-height:1.3}
+.bench-sub{margin-top:5px;font-size:13px;color:var(--muted);line-height:1.55;text-wrap:pretty}
+.run-btn{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border:1px solid #373842;border-radius:8px;background:var(--surface);font-size:13.5px;font-weight:550;letter-spacing:-.02em;color:#e3e2ee;transition:border-color .16s,background-color .16s,opacity .16s}
+.run-btn:hover:not(:disabled){background:var(--hover);border-color:var(--dim)}
+.run-btn:disabled{opacity:.6;cursor:default}
+.run-btn.busy svg{animation:spin .9s linear infinite}
+.run-btn svg{width:14px;height:14px}
+.bench-list{padding:6px 0}
+.bench-row{padding:11px 24px;display:grid;gap:7px}
+.bench-row + .bench-row{border-top:1px solid var(--rule)}
+.bench-top{display:flex;align-items:baseline;justify-content:space-between;gap:4px 12px;flex-wrap:wrap}
+.bench-path{font-size:12.5px;color:#c9c9d3;overflow-wrap:anywhere;transition:color .15s}
+.bench-path:hover{color:var(--tint)}
+.bench-nums{font-size:12px;color:var(--muted);white-space:nowrap}
+.bench-row[data-state="fail"] .bench-nums{color:#e3a6a6}
+.bench-track{height:6px;border-radius:999px;background:rgba(255,255,255,.07);overflow:hidden}
+.bench-fill{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,rgba(113,236,192,.5),var(--ok));transition:width .35s cubic-bezier(.22,.61,.36,1)}
+.bench-row[data-state="run"] .bench-fill{background:rgba(255,255,255,.28);width:35%}
+.bench-row[data-state="fail"] .bench-fill{background:var(--bad);opacity:.75}
+.bench-note{padding:14px 24px 18px;font-size:12px;color:var(--dim);line-height:1.6;border-top:1px solid var(--rule)}
 
-  /* 30-day uptime heatmap */
-  .uptime{
-    position:relative;
-    border:1px solid var(--line);border-radius:16px;overflow:hidden;
-    background:linear-gradient(180deg,#0c0c10 0%,#0a0a0d 100%);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.04);
-  }
-  .ut-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:13px 16px;border-bottom:1px solid var(--line-2)}
-  .ut-title{font-size:13.5px;font-weight:600;letter-spacing:-.012em;line-height:1.4}
-  .ut-sub{margin-top:2px;font-size:11.5px;line-height:1.5;color:var(--mute)}
-  .ut-head .badge{flex:none;margin-top:1px}
-  .ut-body{padding:4px 16px 12px}
-  .ut-msg{padding:18px 0 8px;font-size:12px;line-height:1.6;color:var(--mute);text-align:center}
-  .ut-row{padding:11px 0}
-  .ut-row + .ut-row{border-top:1px solid var(--line-2)}
-  .ut-labels{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:7px}
-  .ut-name{font-size:12.5px;font-weight:600;letter-spacing:-.01em;color:var(--fg);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .ut-stat{flex:none;font-size:10.5px;color:var(--dim);white-space:nowrap}
-  .ut-cells{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:3px}
-  .ut-cell{
-    display:block;width:100%;aspect-ratio:1/1;min-height:8px;padding:0;border:0;border-radius:3px;
-    background:rgba(255,255,255,.055);cursor:default;
-    transition:transform .1s,box-shadow .12s;
-  }
-  .ut-cell[data-state="ok"]{background:rgba(62,207,142,.78)}
-  .ut-cell[data-state="warn"]{background:rgba(240,180,41,.82)}
-  .ut-cell[data-state="bad"]{background:rgba(248,113,113,.82)}
-  .ut-cell.is-today{box-shadow:0 0 0 1px rgba(255,255,255,.42)}
-  .ut-cell[aria-pressed="true"]{box-shadow:0 0 0 1.5px rgba(255,255,255,.75)}
-  .ut-cell:active{transform:scale(.92)}
-  .ut-cell:focus-visible{outline:1px solid rgba(255,255,255,.7);outline-offset:1px;border-radius:3px}
-  .ut-axis{display:flex;justify-content:space-between;margin-top:7px;font-size:9px;line-height:1;color:var(--mute)}
-  .ut-axis span{white-space:nowrap}
-  .ut-legend{display:flex;flex-wrap:wrap;align-items:center;gap:5px 12px;padding:10px 16px 12px;border-top:1px solid var(--line-2);font-size:10.5px;color:var(--mute)}
-  .ut-lg{display:inline-flex;align-items:center;gap:5px}
-  .ut-sw{width:9px;height:9px;border-radius:2px;background:rgba(255,255,255,.055);display:inline-block}
-  .ut-sw.ok{background:rgba(62,207,142,.78)}
-  .ut-sw.warn{background:rgba(240,180,41,.82)}
-  .ut-sw.bad{background:rgba(248,113,113,.82)}
-  .ut-updated{margin-left:auto;font-size:10px;color:var(--mute);white-space:nowrap}
-  .ut-info{margin:0;padding:9px 16px 11px;border-top:1px solid var(--line-2);font-size:11.5px;line-height:1.55;color:var(--dim);min-height:40px}
-  .ut-info b{color:var(--fg);font-weight:600}
-  .ut-tip{
-    position:fixed;z-index:60;pointer-events:none;max-width:240px;
-    padding:7px 10px;border:1px solid var(--line-hi);border-radius:9px;
-    background:#141419;box-shadow:0 12px 30px -10px rgba(0,0,0,.9);
-    font-size:11px;line-height:1.5;color:var(--fg);
-  }
-  .ut-tip[hidden]{display:none}
-  .ut-tip .t-top{color:var(--dim)}
-  .ut-tip .t-main{font-weight:600;margin-top:1px}
-  .ut-tip .t-sub{color:var(--dim);margin-top:1px}
-  .ut-note{margin-top:8px;font-size:11px;line-height:1.6;color:var(--mute)}
+/* method */
+.method{padding:24px;background:var(--surface)}
+.method ul{display:grid;gap:10px}
+.method li{position:relative;padding-left:15px;font-size:12.5px;line-height:1.7;color:var(--muted)}
+.method li::before{content:"";position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:var(--dim)}
+.method code{font-family:var(--mono);font-size:11.5px;color:var(--tint);background:rgba(195,189,255,.09);padding:1px 5px;border-radius:5px}
+.method strong{color:var(--fg);font-weight:600}
 
-  /* method */
-  .method{
-    border:1px solid var(--line);border-radius:16px;padding:15px 17px;
-    background:rgba(255,255,255,.018);
-  }
-  .method ul{display:grid;gap:8px}
-  .method li{position:relative;padding-left:13px;font-size:12px;line-height:1.65;color:var(--dim)}
-  .method li::before{
-    content:"";position:absolute;left:0;top:.68em;width:4px;height:4px;border-radius:50%;
-    background:var(--mute);
-  }
-  .method code{font-family:var(--mono);font-size:11px;color:#c9c9d3;background:rgba(255,255,255,.05);padding:1px 4px;border-radius:4px}
-  .method strong{color:#d4d4d8;font-weight:600}
+/* footer */
+footer{margin-top:64px;padding:26px 0 36px;border-top:1px solid var(--rule);color:var(--dim);font-size:13px}
+.foot-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px 24px;flex-wrap:wrap}
+.foot-meta{display:flex;align-items:center;gap:8px;font-size:12px;white-space:nowrap}
+.foot-meta a:hover,.foot-links a:hover{color:var(--fg);text-decoration:underline}
+.foot-note{font-size:12px;line-height:1.6;color:var(--dim)}
+.foot-links{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:16px;padding-top:16px;border-top:1px solid var(--rule);font-size:12.5px}
 
-  .foot{
-    margin-top:26px;padding-top:16px;border-top:1px solid var(--line-2);
-    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;
-    font-size:11px;line-height:1.6;color:var(--mute);
-  }
-  .foot .links{display:flex;flex-wrap:wrap;gap:14px}
-  .foot a{transition:color .15s}
-  .foot a:hover{color:var(--dim)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
 
-  @keyframes spin{to{transform:rotate(360deg)}}
-  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
-
-  @media (max-width:430px){
-    .wrap{width:calc(100% - 24px)}
-    main{padding-top:22px}
-    .summary{padding:15px 15px}
-    .svc{padding:13px 13px;gap:10px}
-    .svc-stat{min-width:58px}
-    .svc-desc{font-size:12px}
-    .refresh span{display:none}
-    .refresh{padding:0 9px}
-    .charts{grid-template-columns:1fr}
-    .bench-head{padding:12px}
-    .bench-row{padding:9px 12px}
-    .bench-note{padding:9px 12px 12px}
-    .ma-head{padding:12px 13px}
-    .ma-row{padding:10px 13px}
-  }
-  @media (max-width:430px){
-    .suite-in{gap:2px}
-    .suite-in a{padding:0 7px;font-size:11px}
-  }
-  @media (prefers-reduced-motion:reduce){
-    *{animation:none !important;transition:none !important}
-  }
+@media(min-width:980px){
+  .method ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 32px;align-items:start}
+}
+@media(max-width:1000px){
+  :root{--gutter:4.6vw}
+  .svc{padding:20px 20px 18px}
+  .ut-head,.ma-head,.bench-head{padding:20px 20px 16px}
+  .ut-body{padding:0 20px 16px}
+  .ma-row{padding:13px 20px}
+  .bench-row{padding:10px 20px}
+  .bench-note{padding:13px 20px 16px}
+  .ut-legend,.ut-info{padding-left:20px;padding-right:20px}
+  .chart{padding:16px 18px 14px}
+}
+@media(max-width:720px){
+  :root{--nav:62px;--sub:42px;--gutter:clamp(18px,5.3vw,32px)}
+  .top .wrap{width:calc(100% - 32px)}
+  .brand{font-size:20px;height:44px}
+  .logo{width:26px;height:26px}
+  .brand-sub{display:none}
+  .extras{gap:10px}
+  .divider{display:none}
+  .action{padding:0 14px;font-size:13.5px}
+  .action.refresh{padding:0;width:44px}
+  .action.refresh span{display:none}
+  .icon-btn{width:44px;height:44px}
+  .suite-in a{padding:0 9px;font-size:12px}
+  .slate{padding-top:28px}
+  .identity{gap:12px}
+  .avatar{width:49px;height:49px;border-radius:14px}
+  .avatar svg{width:40px;height:40px}
+  .profile h1{font-size:26px}
+  .profile p{font-size:12.5px;margin-top:2px}
+  .hero-tag{font-size:11px}
+  .section-head{margin:34px 0 13px}
+  .section-head h2{font-size:21px}
+  .tile{border-radius:15px}
+  .summary{flex-direction:column;align-items:stretch;gap:16px;padding:22px 20px;min-height:178px}
+  .status-eyebrow{margin-bottom:12px}
+  .summary-title{font-size:21px}
+  .pills{margin-top:18px}
+  .summary-kpi{width:100%;padding:16px 0 0;border-left:0;border-top:1px solid rgba(255,255,255,.08);justify-content:flex-start;gap:8px}
+  .kpi-spark{height:30px}
+  .summary-badge{top:20px;right:18px}
+  .svc-grid{grid-template-columns:1fr;gap:12px}
+  .svc{min-height:0;padding:18px}
+  .svc-top{margin-bottom:13px}
+  .svc-ico{width:38px;height:38px;border-radius:11px}
+  .spark{gap:2px;height:22px}
+  .kpi-spark{gap:2px;height:30px}
+  .svc-ico .icon{width:20px;height:20px}
+  .svc-name{font-size:19px}
+  .svc-desc{font-size:13px}
+  .charts{grid-template-columns:1fr;gap:12px}
+  .ut-head,.ma-head,.bench-head{padding:18px 18px 14px}
+  .ut-body{padding:0 16px 14px}
+  .ut-legend{padding:12px 18px;gap:5px 12px}
+  .ut-info{padding:11px 18px 13px}
+  .ma-row{padding:12px 18px}
+  .bench-row{padding:10px 18px}
+  .bench-note{padding:12px 18px 16px}
+  .bench-head{flex-wrap:wrap}
+  .ut-cells{gap:2.5px}
+  .ut-row{padding:12px 0}
+  .method{padding:18px}
+  .method li{font-size:12px}
+  footer{margin-top:48px;padding:22px 0 30px}
+}
+@media(max-width:430px){
+  .ut-cells{gap:2px}
+  .ut-cell{border-radius:3px}
+  .ut-stat{font-size:10.5px}
+  .ut-name{font-size:13px}
+  .summary{padding:20px 16px}
+  .summary-badge{top:18px;right:16px}
+  .spark{gap:1.5px}
+  .pill{height:28px;padding:0 10px;font-size:12px}
+  .run-btn{padding:0 12px}
+}
+@media(max-width:374px){
+  .top .wrap{width:calc(100% - 24px)}
+  .svc{padding:16px}
+  .ut-head,.ma-head{padding:16px 14px 12px}
+  .ut-body{padding:0 12px 12px}
+  .ut-legend{padding:11px 14px}
+  .ut-info{padding:10px 14px 12px}
+  .ma-row{padding:11px 14px}
+  .bench-row,.bench-note{padding-left:14px;padding-right:14px}
+  .ut-cells{gap:1.5px}
+  .summary-title{font-size:19px}
+  .summary{padding:18px 14px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
 </style>
 </head>
 <body>
-<div class="backdrop" aria-hidden="true"><div class="ambient"></div><div class="grid"></div></div>
-
-<header class="topbar">
-  <div class="wrap bar">
+<header class="top">
+  <div class="wrap">
     <a class="brand" href="/" aria-label="yongji.is-a.dev 홈">
-      <span class="brand-mark" aria-hidden="true">Y</span>
-      <span class="brand-text">yongji<span class="dim">.is-a.dev</span><span class="slash">/</span>status</span>
+      <svg viewBox="0 0 32 32" class="logo" aria-hidden="true" fill="currentColor"><path d="M0 3h8.2l6.7 11.5-4.2 7.2zM22.5 3H31L16 29H7.5z"/></svg>
+      <span>yongji</span><span class="brand-sub">/ status</span>
     </a>
-    <button type="button" class="refresh" id="refresh" aria-label="지금 다시 확인">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.6-4.5L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.6 4.5L20 16"/><path d="M20 20v-4h-4"/></svg>
-      <span>새로고침</span>
-    </button>
+    <div class="extras">
+      <button type="button" class="action strong refresh" id="refresh" aria-label="지금 다시 확인">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.6-4.5L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.6 4.5L20 16"/><path d="M20 20v-4h-4"/></svg>
+        <span>새로고침</span>
+      </button>
+      <span class="divider" aria-hidden="true"></span>
+      <a class="icon-btn" href="https://github.com/panda-lror7l/panda-lror7l.github.io" target="_blank" rel="noopener noreferrer" aria-label="GitHub 저장소">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.58.1.8-.25.8-.56l-.01-2.2c-3.25.7-3.93-1.37-3.93-1.37-.53-1.36-1.3-1.72-1.3-1.72-1.07-.72.08-.71.08-.71 1.18.08 1.8 1.2 1.8 1.2 1.04 1.79 2.73 1.27 3.4.98.1-.75.41-1.26.74-1.55-2.59-.3-5.32-1.3-5.32-5.79 0-1.27.46-2.32 1.2-3.14-.12-.3-.52-1.48.12-3.09 0 0 .98-.32 3.22 1.2a11.2 11.2 0 0 1 5.85 0c2.23-1.52 3.21-1.2 3.21-1.2.64 1.61.24 2.8.12 3.09.76.82 1.21 1.87 1.21 3.14 0 4.5-2.74 5.48-5.35 5.78.43.37.8 1.08.8 2.18l-.01 3.2c0 .31.21.67.81.56A11.7 11.7 0 0 0 12 .6Z"/></svg>
+      </a>
+    </div>
   </div>
   <nav class="suite" aria-label="개발 도구">
     <div class="wrap suite-in">
@@ -455,14 +423,23 @@
   </nav>
 </header>
 
-<main class="wrap">
-  <div class="page-head">
-    <h1>스텔노트 서비스 상태</h1>
-    <p class="lead">공개 봇과 API, 웹이 지금 응답하는지 이 브라우저에서 직접 확인해요.</p>
-  </div>
+<main class="wrap slate">
+  <section class="profile between">
+    <div class="identity">
+      <div class="avatar"><svg viewBox="0 0 40 40" aria-hidden="true" fill="#b3acff" shape-rendering="crispEdges">
+     <path d="M11 5h3v4h3v4h6V9h3V5h3v5h-3v4h5v4h4v13h-4v-5h-3v6h-5v-3h-6v3h-5v-6H9v5H5V18h4v-4h5v-4h-3z"/>
+     <path fill="#25243b" d="M12 18h5v5h-5zm11 0h5v5h-5z"/>
+     <path fill="#e2dfff" d="M8 33h5v3H8zm19 0h5v3h-5zM9 14h5v2H9zm8-1h6v2h-6z"/></svg></div>
+      <div>
+        <h1>스텔노트 서비스 상태</h1>
+        <p>공개 봇과 API, 웹이 지금 응답하는지 이 브라우저에서 직접 확인해요.</p>
+      </div>
+    </div>
+    <span class="tagline hero-tag">비공식 팬 프로젝트</span>
+  </section>
 
   <section class="banner" id="maintBanner" role="status" aria-live="polite" hidden>
-    <span class="banner-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.3 2.3-2.4-2.4 2.3-2.3Z"/></svg></span>
+    <span class="banner-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.3 2.3-2.4-2.4 2.3-2.3Z"/></svg></span>
     <div class="banner-body">
       <p class="banner-title">일부 서비스가 점검 중이에요</p>
       <p class="banner-msg" id="maintMsg"></p>
@@ -470,10 +447,16 @@
     </div>
   </section>
 
-  <section class="summary" id="summary" data-state="pending" aria-label="전체 상태">
-    <span class="big-dot" aria-hidden="true"></span>
+  <section class="tile status summary" id="summary" data-state="pending" aria-label="전체 상태">
+    <span class="badge summary-badge" id="summaryUptimeBadge" hidden></span>
     <div class="summary-body">
-      <p class="summary-title" id="summaryTitle" aria-live="polite">상태를 확인하고 있어요</p>
+      <span class="eyebrow status-eyebrow">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12h5l4-9 4 18 4-9h5"/></svg>Overall status
+      </span>
+      <div class="summary-line">
+        <span class="big-dot" aria-hidden="true"></span>
+        <p class="summary-title" id="summaryTitle" aria-live="polite">상태를 확인하고 있어요</p>
+      </div>
       <p class="summary-meta mono" id="summaryMeta">확인 중…</p>
       <div class="pills" aria-hidden="true">
         <span class="pill ok"><span class="p-dot"></span>정상 <b id="countOk">0</b></span>
@@ -481,88 +464,109 @@
         <span class="pill bad"><span class="p-dot"></span>확인 불가 <b id="countFail">0</b></span>
       </div>
     </div>
+    <div class="summary-kpi" id="summaryKpi" hidden>
+      <span class="eyebrow kpi-label">최근 30일 · 일별 가동률</span>
+      <div class="spark kpi-spark" id="summarySpark" role="img" aria-label="최근 30일 일별 전체 가동률"></div>
+      <p class="kpi-foot mono" id="summaryKpiFoot"></p>
+    </div>
   </section>
 
-  <div class="sec-head">
-    <h2 class="sec-title">서비스</h2>
-    <span class="sec-meta mono">4 SERVICES · 60s AUTO</span>
+  <div class="section-head">
+    <h2>서비스</h2>
+    <span class="eyebrow">4 services · 60s auto</span>
   </div>
 
-  <ul class="list" id="list">
-    <li class="svc" data-id="api" data-state="pending">
-      <span class="dot" aria-hidden="true"></span>
-      <div class="svc-info">
-        <div class="svc-head">
-          <h3 class="svc-name">스텔노트 API</h3>
-          <span class="chip">공개 REST API</span>
-        </div>
-        <p class="svc-desc">카페 공지, 방송 상태, 곡 목록을 JSON으로 제공해요.</p>
-        <p class="svc-ep mono"><a href="https://stelnote-api.stelnote.workers.dev/" target="_blank" rel="noopener">stelnote-api.stelnote.workers.dev<span class="nw">/api <span class="arrow" aria-hidden="true">↗</span></span></a></p>
-        <p class="svc-note" data-role="note">확인 중…</p>
-      </div>
-      <div class="svc-stat">
+  <ul class="svc-grid" id="list">
+    <li class="tile svc" data-id="api" data-state="pending">
+      <div class="svc-top">
+        <span class="svc-ico" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg></span>
         <span class="badge" data-role="badge">확인 중</span>
-        <span class="lat mono" data-role="lat">—</span>
+      </div>
+      <div class="svc-head">
+        <h3 class="svc-name">스텔노트 API</h3>
+        <span class="chip">공개 REST API</span>
+      </div>
+      <p class="svc-desc">카페 공지, 방송 상태, 곡 목록을 JSON으로 제공해요.</p>
+      <p class="svc-ep mono"><a href="https://stelnote-api.stelnote.workers.dev/" target="_blank" rel="noopener">stelnote-api.stelnote.workers.dev<span class="nw">/api <span class="arrow" aria-hidden="true">↗</span></span></a></p>
+      <p class="svc-note" data-role="note">확인 중…</p>
+      <div class="svc-foot">
+        <div class="spark svc-spark" data-spark="api" role="img" aria-label="스텔노트 API 최근 30일 일별 가동률"></div>
+        <div class="svc-stat">
+          <span class="dot" aria-hidden="true"></span>
+          <span class="lat mono" data-role="lat">—</span>
+        </div>
       </div>
     </li>
 
-    <li class="svc" data-id="notify" data-state="pending">
-      <span class="dot" aria-hidden="true"></span>
-      <div class="svc-info">
-        <div class="svc-head">
-          <h3 class="svc-name">스텔노트 알림 봇</h3>
-          <span class="chip">디스코드 봇</span>
-        </div>
-        <p class="svc-desc">네이버 카페 새 공지와 생방송 시작을 디스코드로 알려 줘요.</p>
-        <p class="svc-ep mono">stelnote-bot.stelnote.workers.dev/health</p>
-        <p class="svc-note" data-role="note">확인 중…</p>
-      </div>
-      <div class="svc-stat">
+    <li class="tile svc" data-id="notify" data-state="pending">
+      <div class="svc-top">
+        <span class="svc-ico bot" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="6.8" width="17" height="13" rx="4"/><path d="M12 7V3H9m-8 9v3m22-3v3M9 12v2.5m6-2.5v2.5"/></svg></span>
         <span class="badge" data-role="badge">확인 중</span>
-        <span class="lat mono" data-role="lat">—</span>
+      </div>
+      <div class="svc-head">
+        <h3 class="svc-name">스텔노트 알림 봇</h3>
+        <span class="chip">디스코드 봇</span>
+      </div>
+      <p class="svc-desc">네이버 카페 새 공지와 생방송 시작을 디스코드로 알려 줘요.</p>
+      <p class="svc-ep mono">stelnote-bot.stelnote.workers.dev/health</p>
+      <p class="svc-note" data-role="note">확인 중…</p>
+      <div class="svc-foot">
+        <div class="spark svc-spark" data-spark="notify" role="img" aria-label="스텔노트 알림 봇 최근 30일 일별 가동률"></div>
+        <div class="svc-stat">
+          <span class="dot" aria-hidden="true"></span>
+          <span class="lat mono" data-role="lat">—</span>
+        </div>
       </div>
     </li>
 
-    <li class="svc" data-id="clip" data-state="pending">
-      <span class="dot" aria-hidden="true"></span>
-      <div class="svc-info">
-        <div class="svc-head">
-          <h3 class="svc-name">자동클립 수집 봇</h3>
-          <span class="chip">디스코드 봇</span>
-        </div>
-        <p class="svc-desc">방송 채팅 화력을 감지해 다시보기 하이라이트 시점을 알려 줘요.</p>
-        <p class="svc-ep mono">stelnote-api.stelnote.workers.dev/api/live/chat-stats</p>
-        <p class="svc-note" data-role="note">확인 중…</p>
-      </div>
-      <div class="svc-stat">
+    <li class="tile svc" data-id="clip" data-state="pending">
+      <div class="svc-top">
+        <span class="svc-ico mint" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12h5l4-9 4 18 4-9h5"/></svg></span>
         <span class="badge" data-role="badge">확인 중</span>
-        <span class="lat mono" data-role="lat">—</span>
+      </div>
+      <div class="svc-head">
+        <h3 class="svc-name">자동클립 수집 봇</h3>
+        <span class="chip">디스코드 봇</span>
+      </div>
+      <p class="svc-desc">방송 채팅 화력을 감지해 다시보기 하이라이트 시점을 알려 줘요.</p>
+      <p class="svc-ep mono">stelnote-api.stelnote.workers.dev/api/live/chat-stats</p>
+      <p class="svc-note" data-role="note">확인 중…</p>
+      <div class="svc-foot">
+        <div class="spark svc-spark" data-spark="clip" role="img" aria-label="자동클립 수집 봇 최근 30일 일별 가동률"></div>
+        <div class="svc-stat">
+          <span class="dot" aria-hidden="true"></span>
+          <span class="lat mono" data-role="lat">—</span>
+        </div>
       </div>
     </li>
 
-    <li class="svc" data-id="web" data-state="pending">
-      <span class="dot" aria-hidden="true"></span>
-      <div class="svc-info">
-        <div class="svc-head">
-          <h3 class="svc-name">스텔노트 웹</h3>
-          <span class="chip">웹 앱</span>
-        </div>
-        <p class="svc-desc">생일·기념일, 방송 기록, 도구를 모은 팬 포털이에요.</p>
-        <p class="svc-ep mono"><a href="https://yongji.is-a.dev/stelnote/" target="_blank" rel="noopener"><span class="nw">yongji.is-a.dev/stelnote/ <span class="arrow" aria-hidden="true">↗</span></span></a></p>
-        <p class="svc-note" data-role="note">확인 중…</p>
-      </div>
-      <div class="svc-stat">
+    <li class="tile svc" data-id="web" data-state="pending">
+      <div class="svc-top">
+        <span class="svc-ico" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>
         <span class="badge" data-role="badge">확인 중</span>
-        <span class="lat mono" data-role="lat">—</span>
+      </div>
+      <div class="svc-head">
+        <h3 class="svc-name">스텔노트 웹</h3>
+        <span class="chip">웹 앱</span>
+      </div>
+      <p class="svc-desc">생일·기념일, 방송 기록, 도구를 모은 팬 포털이에요.</p>
+      <p class="svc-ep mono"><a href="https://yongji.is-a.dev/stelnote/" target="_blank" rel="noopener"><span class="nw">yongji.is-a.dev/stelnote/ <span class="arrow" aria-hidden="true">↗</span></span></a></p>
+      <p class="svc-note" data-role="note">확인 중…</p>
+      <div class="svc-foot">
+        <div class="spark svc-spark" data-spark="web" role="img" aria-label="스텔노트 웹 최근 30일 일별 가동률"></div>
+        <div class="svc-stat">
+          <span class="dot" aria-hidden="true"></span>
+          <span class="lat mono" data-role="lat">—</span>
+        </div>
       </div>
     </li>
   </ul>
 
-  <div class="sec-head">
-    <h2 class="sec-title">30일 가동률</h2>
-    <span class="sec-meta mono">LAST 30 DAYS · KST</span>
+  <div class="section-head">
+    <h2>30일 가동률</h2>
+    <span class="eyebrow">Last 30 days · KST</span>
   </div>
-  <section class="uptime" id="uptime" aria-label="서비스별 30일 가동률 히트맵">
+  <section class="tile uptime" id="uptime" aria-label="서비스별 30일 가동률 히트맵">
     <div class="ut-head">
       <div>
         <p class="ut-title">매시간 자동 점검 잔디</p>
@@ -583,11 +587,11 @@
   <div class="ut-tip" id="utTip" hidden></div>
   <p class="ut-note">점검 기록은 매시간 GitHub Actions가 쌓아요. 아직 기록이 없는 날은 회색 ‘수집 전’ 칸으로 비워 둬요.</p>
 
-  <div class="sec-head">
-    <h2 class="sec-title">메일 도메인 인증</h2>
-    <span class="sec-meta mono">yongji.is-a.dev · DNS</span>
+  <div class="section-head">
+    <h2>메일 도메인 인증</h2>
+    <span class="eyebrow">yongji.is-a.dev · DNS</span>
   </div>
-  <section class="mailauth" id="mailAuth" aria-label="yongji.is-a.dev 메일 도메인 인증 상태">
+  <section class="tile mailauth" id="mailAuth" aria-label="yongji.is-a.dev 메일 도메인 인증 상태">
     <div class="ma-head">
       <div>
         <p class="ma-title">yongji.is-a.dev 메일 인증</p>
@@ -631,17 +635,17 @@
     </ul>
   </section>
 
-  <div class="sec-head">
-    <h2 class="sec-title">응답 시간 기록</h2>
-    <span class="sec-meta mono">LAST 30 · THIS BROWSER</span>
+  <div class="section-head">
+    <h2>응답 시간 기록</h2>
+    <span class="eyebrow">Last 30 · this browser</span>
   </div>
   <section class="charts" id="charts" aria-label="서비스별 응답 시간 기록"></section>
 
-  <div class="sec-head">
-    <h2 class="sec-title">API 벤치마크</h2>
-    <span class="sec-meta mono">STELNOTE-API · 6 ENDPOINTS</span>
+  <div class="section-head">
+    <h2>API 벤치마크</h2>
+    <span class="eyebrow">stelnote-api · 6 endpoints</span>
   </div>
-  <section class="bench" aria-label="API 엔드포인트 응답 시간 벤치마크">
+  <section class="tile bench" aria-label="API 엔드포인트 응답 시간 벤치마크">
     <div class="bench-head">
       <div>
         <p class="bench-title">엔드포인트별 응답 시간</p>
@@ -656,10 +660,10 @@
     <p class="bench-note" id="benchNote">아직 측정하지 않았어요. 측정은 이 브라우저에서 직접 요청을 보내고, 응답은 Cloudflare 캐시에서 나올 수 있어요.</p>
   </section>
 
-  <div class="sec-head">
-    <h2 class="sec-title">측정 방식</h2>
+  <div class="section-head">
+    <h2>측정 방식</h2>
   </div>
-  <section class="method" aria-label="측정 방식">
+  <section class="tile method" aria-label="측정 방식">
     <ul>
       <li>이 페이지는 방문한 브라우저에서 공개 주소로 <strong>직접 요청</strong>을 보내 결과를 보여 줘요. 서버 쪽 상시 모니터링이 아니라서 내 네트워크 상태에 따라 결과가 달라질 수 있어요.</li>
       <li>응답 내용까지 읽을 수 있는 서비스(<strong>스텔노트 API</strong>, <strong>스텔노트 웹</strong>)는 HTTP 상태 코드와 응답 값까지 확인해서 정상 여부를 판단해요.</li>
@@ -673,10 +677,19 @@
       <li><strong>메일 도메인 인증</strong>은 Google 공개 DNS(<code>dns.google/resolve</code>)로 <code>MX</code>·<code>SPF</code>·<code>DKIM</code>·<code>DMARC</code> 레코드를 직접 조회해 설정 여부만 확인해요. 레코드 값은 공개 DNS 정보예요.</li>
     </ul>
   </section>
+</main>
 
-  <footer class="foot">
-    <span>스텔노트는 스텔라이브와 관계없는 비공식 팬 프로젝트예요 · 개인 제작</span>
-    <span class="links">
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-meta mono">
+        <a href="/">© yongji</a><span>·</span>
+        <a href="https://github.com/panda-lror7l" target="_blank" rel="noopener noreferrer">GitHub</a><span>·</span>
+        <span class="clock" id="clock"></span>
+      </div>
+      <p class="foot-note">스텔노트는 스텔라이브와 관계없는 비공식 팬 프로젝트예요 · 개인 제작</p>
+    </div>
+    <nav class="foot-links" aria-label="관련 페이지">
       <a href="https://yongji.is-a.dev/stelnote/" target="_blank" rel="noopener">스텔노트</a>
       <a href="/bots/">봇 설치 가이드</a>
       <a href="/api-docs/">API 문서</a>
@@ -688,9 +701,9 @@
       <a href="/privacy/">개인정보</a>
       <a href="/contact/">문의</a>
       <a href="/">yongji.is-a.dev</a>
-    </span>
-  </footer>
-</main>
+    </nav>
+  </div>
+</footer>
 
 <script>
 (function(){
@@ -962,7 +975,7 @@
         var base = document.createElementNS(NS, "line");
         base.setAttribute("x1", 0); base.setAttribute("x2", W);
         base.setAttribute("y1", H - 0.5); base.setAttribute("y2", H - 0.5);
-        base.setAttribute("stroke", "rgba(255,255,255,.07)");
+        base.setAttribute("stroke", "rgba(255,255,255,.08)");
         base.setAttribute("stroke-width", "1");
         base.setAttribute("vector-effect", "non-scaling-stroke");
         svg.appendChild(base);
@@ -970,12 +983,12 @@
           var pts = arr.map(function(v, i){ return px(i).toFixed(2) + "," + py(v).toFixed(2); }).join(" ");
           var area = document.createElementNS(NS, "polygon");
           area.setAttribute("points", px(0).toFixed(2) + "," + H + " " + pts + " " + px(arr.length - 1).toFixed(2) + "," + H);
-          area.setAttribute("fill", "rgba(62,207,142,.10)");
+          area.setAttribute("fill", "rgba(113,236,192,.12)");
           svg.appendChild(area);
           var poly = document.createElementNS(NS, "polyline");
           poly.setAttribute("points", pts);
           poly.setAttribute("fill", "none");
-          poly.setAttribute("stroke", "#3ecf8e");
+          poly.setAttribute("stroke", "#71ecc0");
           poly.setAttribute("stroke-width", "1.6");
           poly.setAttribute("stroke-linejoin", "round");
           poly.setAttribute("stroke-linecap", "round");
@@ -986,7 +999,7 @@
         dot.setAttribute("cx", px(arr.length - 1).toFixed(2));
         dot.setAttribute("cy", py(arr[arr.length - 1]).toFixed(2));
         dot.setAttribute("r", "2.2");
-        dot.setAttribute("fill", "#3ecf8e");
+        dot.setAttribute("fill", "#71ecc0");
         svg.appendChild(dot);
         card.appendChild(svg);
       }
@@ -1400,11 +1413,18 @@
     bodyEl.appendChild(p);
   }
 
+  var summarySparkEl = document.getElementById("summarySpark");
+  var summaryKpiEl = document.getElementById("summaryKpi");
+  var summaryKpiFootEl = document.getElementById("summaryKpiFoot");
+  var summaryBadgeEl = document.getElementById("summaryUptimeBadge");
+
   function render(data){
     var days = data && data.days && typeof data.days === "object" ? data.days : {};
     var keys = state.keys;
     bodyEl.textContent = "";
     var recordedDays = 0;
+    var dayTotals = {};
+    keys.forEach(function(key){ dayTotals[key] = { checks: 0, ok: 0 }; });
 
     ORDER.forEach(function(id){
       var row = document.createElement("div");
@@ -1423,15 +1443,19 @@
       cells.className = "ut-cells";
 
       var checks = 0, ok = 0, msWeighted = 0, msCount = 0, daysWithData = 0;
+      var bars = [];
       keys.forEach(function(key){
         var day = days[key] && typeof days[key] === "object" ? days[key] : null;
         var st = day ? day[id] : null;
         var stt = dayState(st);
+        bars.push({ state: stt, ratio: stt !== "none" && st.checks ? st.ok / st.checks : 0 });
         if (stt !== "none") {
           daysWithData++;
           checks += st.checks || 0;
           ok += st.ok || 0;
           if (st.avgMs != null && st.ok) { msWeighted += st.avgMs * st.ok; msCount += st.ok; }
+          dayTotals[key].checks += st.checks || 0;
+          dayTotals[key].ok += st.ok || 0;
         }
         var btn = document.createElement("button");
         btn.type = "button";
@@ -1444,13 +1468,30 @@
         cells.appendChild(btn);
       });
 
-      if (id === ORDER[0]) recordedDays = daysWithData;
+      var pct = checks ? Math.round((ok / checks) * 1000) / 10 : 0;
+      var avg = msCount ? Math.round(msWeighted / msCount) : null;
       if (!daysWithData) {
         statEl.textContent = "기록 없음";
       } else {
-        var pct = checks ? Math.round((ok / checks) * 1000) / 10 : 0;
-        var avg = msCount ? Math.round(msWeighted / msCount) : null;
         statEl.textContent = (daysWithData < DAYS ? daysWithData + "일 · " : "") + "가동률 " + pct + "%" + (avg != null ? " · 평균 " + avg + "ms" : "");
+      }
+
+      var sparkEl = document.querySelector('.svc[data-id="' + id + '"] [data-spark="' + id + '"]');
+      if (sparkEl) {
+        sparkEl.textContent = "";
+        if (daysWithData) {
+          bars.forEach(function(b){
+            var bar = document.createElement("i");
+            bar.setAttribute("data-state", b.state);
+            bar.style.height = (b.state === "none" ? 16 : Math.max(14, Math.min(100, Math.round(b.ratio * 100)))) + "%";
+            sparkEl.appendChild(bar);
+          });
+          sparkEl.setAttribute("aria-label", svcName(id) + " 최근 30일 일별 가동률 " + pct + "%" + (avg != null ? " · 평균 " + avg + "ms" : ""));
+          sparkEl.setAttribute("title", svcName(id) + " 최근 30일 일별 가동률");
+        } else {
+          sparkEl.removeAttribute("aria-label");
+          sparkEl.removeAttribute("title");
+        }
       }
 
       labels.appendChild(nameEl);
@@ -1467,9 +1508,43 @@
     axis.appendChild(a1); axis.appendChild(a2);
     bodyEl.appendChild(axis);
 
+    var totalChecks = 0, totalOk = 0;
+    keys.forEach(function(key){
+      var t = dayTotals[key];
+      if (t.checks > 0) recordedDays++;
+      totalChecks += t.checks;
+      totalOk += t.ok;
+    });
+    var overallPct = totalChecks ? Math.round((totalOk / totalChecks) * 1000) / 10 : 0;
+
     if (badgeEl){
-      badgeEl.textContent = recordedDays + "일 기록";
-      badgeEl.className = "badge " + (recordedDays >= 7 ? "ok" : recordedDays > 0 ? "warn" : "bad");
+      badgeEl.textContent = recordedDays ? "가동률 " + overallPct + "% · " + recordedDays + "일" : "기록 없음";
+      badgeEl.className = "badge " + (recordedDays >= 7 && overallPct >= 99 ? "ok" : recordedDays > 0 ? "warn" : "bad");
+    }
+
+    if (totalChecks > 0 && summarySparkEl){
+      summarySparkEl.textContent = "";
+      keys.forEach(function(key){
+        var t = dayTotals[key];
+        var bar = document.createElement("i");
+        if (!t.checks) {
+          bar.setAttribute("data-state", "none");
+          bar.style.height = "16%";
+        } else {
+          var rate = t.ok / t.checks;
+          bar.setAttribute("data-state", rate >= 1 ? "ok" : rate >= 0.5 ? "warn" : "bad");
+          bar.style.height = Math.max(14, Math.min(100, Math.round(rate * 100))) + "%";
+        }
+        summarySparkEl.appendChild(bar);
+      });
+      summarySparkEl.setAttribute("aria-label", "최근 30일 일별 전체 가동률 평균 " + overallPct + "%");
+      if (summaryKpiFootEl) summaryKpiFootEl.textContent = "점검 " + totalChecks.toLocaleString("ko-KR") + "회 · 정상 " + totalOk.toLocaleString("ko-KR") + "회";
+      if (summaryKpiEl) summaryKpiEl.hidden = false;
+      if (summaryBadgeEl) {
+        summaryBadgeEl.textContent = "30일 " + overallPct + "%";
+        summaryBadgeEl.className = "badge summary-badge " + (overallPct >= 99 ? "ok" : overallPct >= 95 ? "warn" : "bad");
+        summaryBadgeEl.hidden = false;
+      }
     }
   }
 
@@ -1520,6 +1595,17 @@
       renderMessage("가동률 기록을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.");
       if (badgeEl){ badgeEl.textContent = "불러오기 실패"; badgeEl.className = "badge bad"; }
     });
+})();
+</script>
+<script>
+(function(){
+  var el = document.getElementById("clock");
+  if (!el) return;
+  function tick(){
+    el.textContent = "KST " + new Date(Date.now() + 9 * 3600000).toISOString().slice(11, 16);
+  }
+  tick();
+  setInterval(tick, 15000);
 })();
 </script>
 </body>
