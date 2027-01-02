@@ -1,0 +1,391 @@
+{
+  "version": 1,
+  "updatedAt": "2027-01-02T18:01:36.476Z",
+  "timezone": "Asia/Seoul",
+  "retentionDays": 30,
+  "slowThresholdMs": 2000,
+  "services": [
+    {
+      "id": "api",
+      "name": "스텔노트 API"
+    },
+    {
+      "id": "notify",
+      "name": "스텔노트 알림 봇"
+    },
+    {
+      "id": "clip",
+      "name": "자동클립 수집 봇"
+    },
+    {
+      "id": "web",
+      "name": "스텔노트 웹"
+    }
+  ],
+  "latest": {
+    "api": {
+      "ok": true,
+      "ms": 471,
+      "status": 200
+    },
+    "notify": {
+      "ok": true,
+      "ms": 181,
+      "status": 200
+    },
+    "clip": {
+      "ok": true,
+      "ms": 934,
+      "status": 200
+    },
+    "web": {
+      "ok": true,
+      "ms": 263,
+      "status": 200
+    }
+  },
+  "days": {
+    "2026-12-26": {
+      "api": {
+        "checks": 1,
+        "ok": 1,
+        "slow": 0,
+        "sumMs": 395,
+        "avgMs": 395,
+        "minMs": 395,
+        "maxMs": 395
+      },
+      "notify": {
+        "checks": 1,
+        "ok": 1,
+        "slow": 0,
+        "sumMs": 203,
+        "avgMs": 203,
+        "minMs": 203,
+        "maxMs": 203
+      },
+      "clip": {
+        "checks": 1,
+        "ok": 1,
+        "slow": 0,
+        "sumMs": 707,
+        "avgMs": 707,
+        "minMs": 707,
+        "maxMs": 707
+      },
+      "web": {
+        "checks": 1,
+        "ok": 1,
+        "slow": 0,
+        "sumMs": 193,
+        "avgMs": 193,
+        "minMs": 193,
+        "maxMs": 193
+      }
+    },
+    "2026-12-27": {
+      "api": {
+        "checks": 4,
+        "ok": 4,
+        "slow": 0,
+        "sumMs": 1757,
+        "avgMs": 439,
+        "minMs": 343,
+        "maxMs": 576
+      },
+      "notify": {
+        "checks": 4,
+        "ok": 4,
+        "slow": 0,
+        "sumMs": 591,
+        "avgMs": 148,
+        "minMs": 86,
+        "maxMs": 203
+      },
+      "clip": {
+        "checks": 4,
+        "ok": 4,
+        "slow": 0,
+        "sumMs": 3077,
+        "avgMs": 769,
+        "minMs": 693,
+        "maxMs": 886
+      },
+      "web": {
+        "checks": 4,
+        "ok": 4,
+        "slow": 0,
+        "sumMs": 755,
+        "avgMs": 189,
+        "minMs": 109,
+        "maxMs": 285
+      }
+    },
+    "2026-12-28": {
+      "api": {
+        "checks": 4,
+        "ok": 4,
+        "slow": 0,
+        "sumMs": 1947,
+        "avgMs": 487,
+        "minMs": 370,
+        "maxMs": 708
+      },
+      "notify": {
+        "checks": 4,
+        "ok": 4,
+        "slow": 0,
+        "sumMs": 710,
+        "avgMs": 178,
+        "minMs": 147,
+        "maxMs": 257
+      },
+      "clip": {
+        "checks": 4,
+        "ok": 4,
+        "slow": 0,
+        "sumMs": 3345,
+        "avgMs": 836,
+        "minMs": 676,
+        "maxMs": 1117
+      },
+      "web": {
+        "checks": 4,
+        "ok": 4,
+        "slow": 0,
+        "sumMs": 884,
+        "avgMs": 221,
+        "minMs": 141,
+        "maxMs": 345
+      }
+    },
+    "2026-12-29": {
+      "api": {
+        "checks": 3,
+        "ok": 3,
+        "slow": 0,
+        "sumMs": 1334,
+        "avgMs": 445,
+        "minMs": 381,
+        "maxMs": 497
+      },
+      "notify": {
+        "checks": 3,
+        "ok": 3,
+        "slow": 0,
+        "sumMs": 484,
+        "avgMs": 161,
+        "minMs": 135,
+        "maxMs": 209
+      },
+      "clip": {
+        "checks": 3,
+        "ok": 3,
+        "slow": 0,
+        "sumMs": 2490,
+        "avgMs": 830,
+        "minMs": 706,
+        "maxMs": 925
+      },
+      "web": {
+        "checks": 3,
+        "ok": 3,
+        "slow": 0,
+        "sumMs": 724,
+        "avgMs": 241,
+        "minMs": 142,
+        "maxMs": 304
+      }
+    },
+    "2026-12-30": {
+      "api": {
+        "checks": 3,
+        "ok": 3,
+        "slow": 0,
+        "sumMs": 1119,
+        "avgMs": 373,
+        "minMs": 295,
+        "maxMs": 414
+      },
+      "notify": {
+        "checks": 3,
+        "ok": 3,
+        "slow": 0,
+        "sumMs": 505,
+        "avgMs": 168,
+        "minMs": 124,
+        "maxMs": 211
+      },
+      "clip": {
+        "checks": 3,
+        "ok": 3,
+        "slow": 0,
+        "sumMs": 2433,
+        "avgMs": 811,
+        "minMs": 742,
+        "maxMs": 894
+      },
+      "web": {
+        "checks": 3,
+        "ok": 3,
+        "slow": 0,
+        "sumMs": 586,
+        "avgMs": 195,
+        "minMs": 160,
+        "maxMs": 239
+      }
+    },
+    "2026-12-31": {
+      "api": {
+        "checks": 4,
+        "ok": 4,
+        "slow": 0,
+        "sumMs": 2143,
+        "avgMs": 536,
+        "minMs": 355,
+        "maxMs": 621
+      },
+      "notify": {
+        "checks": 4,
+        "ok": 4,
+        "slow": 0,
+        "sumMs": 781,
+        "avgMs": 195,
+        "minMs": 158,
+        "maxMs": 217
+      },
+      "clip": {
+        "checks": 4,
+        "ok": 4,
+        "slow": 0,
+        "sumMs": 3702,
+        "avgMs": 926,
+        "minMs": 813,
+        "maxMs": 983
+      },
+      "web": {
+        "checks": 4,
+        "ok": 4,
+        "slow": 0,
+        "sumMs": 1352,
+        "avgMs": 338,
+        "minMs": 240,
+        "maxMs": 481
+      }
+    },
+    "2027-01-01": {
+      "api": {
+        "checks": 3,
+        "ok": 3,
+        "slow": 0,
+        "sumMs": 1511,
+        "avgMs": 504,
+        "minMs": 342,
+        "maxMs": 666
+      },
+      "notify": {
+        "checks": 3,
+        "ok": 3,
+        "slow": 0,
+        "sumMs": 516,
+        "avgMs": 172,
+        "minMs": 112,
+        "maxMs": 212
+      },
+      "clip": {
+        "checks": 3,
+        "ok": 3,
+        "slow": 0,
+        "sumMs": 3442,
+        "avgMs": 1147,
+        "minMs": 871,
+        "maxMs": 1678
+      },
+      "web": {
+        "checks": 3,
+        "ok": 3,
+        "slow": 0,
+        "sumMs": 778,
+        "avgMs": 259,
+        "minMs": 213,
+        "maxMs": 303
+      }
+    },
+    "2027-01-02": {
+      "api": {
+        "checks": 4,
+        "ok": 4,
+        "slow": 0,
+        "sumMs": 1890,
+        "avgMs": 473,
+        "minMs": 358,
+        "maxMs": 588
+      },
+      "notify": {
+        "checks": 4,
+        "ok": 4,
+        "slow": 0,
+        "sumMs": 590,
+        "avgMs": 148,
+        "minMs": 109,
+        "maxMs": 188
+      },
+      "clip": {
+        "checks": 4,
+        "ok": 4,
+        "slow": 0,
+        "sumMs": 2878,
+        "avgMs": 720,
+        "minMs": 591,
+        "maxMs": 918
+      },
+      "web": {
+        "checks": 4,
+        "ok": 4,
+        "slow": 0,
+        "sumMs": 847,
+        "avgMs": 212,
+        "minMs": 150,
+        "maxMs": 280
+      }
+    },
+    "2027-01-03": {
+      "api": {
+        "checks": 1,
+        "ok": 1,
+        "slow": 0,
+        "sumMs": 471,
+        "avgMs": 471,
+        "minMs": 471,
+        "maxMs": 471
+      },
+      "notify": {
+        "checks": 1,
+        "ok": 1,
+        "slow": 0,
+        "sumMs": 181,
+        "avgMs": 181,
+        "minMs": 181,
+        "maxMs": 181
+      },
+      "clip": {
+        "checks": 1,
+        "ok": 1,
+        "slow": 0,
+        "sumMs": 934,
+        "avgMs": 934,
+        "minMs": 934,
+        "maxMs": 934
+      },
+      "web": {
+        "checks": 1,
+        "ok": 1,
+        "slow": 0,
+        "sumMs": 263,
+        "avgMs": 263,
+        "minMs": 263,
+        "maxMs": 263
+      }
+    }
+  }
+}
